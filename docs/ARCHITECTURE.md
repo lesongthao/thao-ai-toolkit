@@ -48,8 +48,8 @@ Các bộ toolkit thông thường trên thị trường nhồi nhét hàng ngà
 ### 2.2. Giải Pháp Phân Tách Vi Mô Của Thao AI Toolkit
 Hệ thống giải quyết bài toán trên bằng cấu trúc cây 3 cấp:
 1. **Cấp 1 - Bộ Điều Phối Trung Tâm (`skills-router`):** 0 token dư thừa, nhận diện ý định và chuyển tiếp.
-2. **Cấp 2 - Kỹ Năng Cốt Lõi (`SKILL.md`):** Dưới 35 dòng, chỉ chứa bảng định tuyến nghiệp vụ và các bất biến an toàn (Invariants).
-3. **Cấp 3 - Cẩm Nang Vi Mô (`references/*.md`):** Đúng 100 tài liệu chuyên sâu, mỗi tệp từ 50 đến 120 dòng tập trung giải quyết đúng 1 vấn đề kỹ thuật duy nhất.
+2. **Cấp 2 - Kỹ Năng Cốt Lõi (`SKILL.md`):** Dưới 45 dòng, chỉ chứa bảng định tuyến nghiệp vụ và các bất biến an toàn (Invariants).
+3. **Cấp 3 - Cẩm Nang Vi Mô (`references/*.md`):** Đúng 125 tài liệu chuyên sâu, mỗi tệp từ 50 đến 120 dòng tập trung giải quyết đúng 1 vấn đề kỹ thuật duy nhất.
 
 $$\text{Tỷ lệ tiết kiệm Token} = \frac{\text{Token Cẩm Nang Vi Mô (}\approx 500\text{)}}{\text{Token Prompt Đơn Khối (}\approx 10.000\text{)}} \times 100\% \approx 95\%$$
 
@@ -68,22 +68,22 @@ Hệ thống tận dụng tối đa thế mạnh của hai nền tảng trí tu�
 
 ---
 
-## 4. CHI TIẾT CẤU TRÚC PHÂN CẤP 27 SKILLS & 100 REFERENCES
+## 4. CHI TIẾT CẤU TRÚC PHÂN CẤP 27 SKILLS & 125 REFERENCES
 
-### Nhóm A: Trí Tuệ Nhân Tạo & Xử Lý Biên (41 References)
-- **`super-ai-agentic-rag` (15 refs):** Vòng lặp ReAct, Hybrid RRF, Structured Output, GraphRAG KùzuDB, VLM Set-of-Mark SoM, Model Context Protocol (MCP), DPO Alignment, Reflexion LATS.
+### Nhóm A: Trí Tuệ Nhân Tạo & Học Máy Chuyên Sâu (42 References)
+- **`super-ai-agentic-rag` (16 refs):** ReAct Loop, Hybrid RRF, Structured Output, GraphRAG KùzuDB, VLM Set-of-Mark SoM, Model Context Protocol (MCP), DPO Alignment, Reflexion LATS, Mamba SSM tuyến tính O(N) & Mixture of Experts (MoE).
 - **`super-computer-vision` (11 refs):** Threaded Video Grabber, ByteTrack, Nhận diện biển số LPR đồ án 9.6, LiDAR 3D EKF Fusion, ORB-SLAM3, 3D Gaussian Splatting, Bird's Eye View (BEVFormer).
-- **`super-edge-ai-deployment` (11 refs):** Xuất ONNX/TFLite, INT8 PTQ Calibration, TensorRT Engine C++, CUDA C++ Tiled Kernel, Megatron-LM ZeRO-3, Triton Block-level, ONNX GraphSurgeon.
-- **`super-agent-harness` (4 refs):** Checkpoint rollback $\le 3$ vòng lặp, quản lý ngân sách Context Window, giao tiếp tối ưu nhận thức, kiểm chứng trước khi nghiệm thu.
+- **`super-edge-ai-deployment` (15 refs):** XGBoost/LightGBM Optuna, Data Drift KS-Test & MLflow Registry, PyTorch DataLoader pin_memory & AMP mixed precision, Focal Loss & CosineAnnealingLR, Xuất ONNX/TFLite, INT8 PTQ Calibration, TensorRT Engine C++, CUDA C++ Tiled Kernel, Megatron-LM ZeRO-3, Triton Block-level, ONNX GraphSurgeon.
 
-### Nhóm B: Kỹ Thuật Nhúng, Phần Cứng & Mạng Ô Tô (30 References)
-- **`super-embedded-firmware` (19 refs):** Ghép nối phần cứng ESP32/Arduino, FreeRTOS IPC, TWAI CAN Bus 2.0B xe VinFast, Kalman 1D, Deep Sleep, Ringbuffer UART, PCB 4 lớp, CISPR 25 EMI/EMC, Buck SMPS/LDO, AUTOSAR Classic/Adaptive, Automotive Ethernet 100BASE-T1, SOME/IP, UDS ISO 14229, ARM Cortex-M NVIC/HardFault, Embedded Linux Driver, RISC-V RVV NPU, Zephyr RTOS, TrustZone-M Secure Boot, Signal Integrity 90/100 Ohm, PDN Thermal Vias.
+### Nhóm B: Kỹ Thuật Nhúng, Phần Cứng & Mạng Ô Tô (38 References)
+- **`super-embedded-firmware` (24 refs):** Ghép nối ESP32/Arduino, FreeRTOS IPC, TWAI CAN Bus 2.0B xe VinFast, Kalman 1D, Deep Sleep, Ringbuffer UART, PCB 4 lớp, CISPR 25 EMI/EMC, Buck SMPS/LDO, AUTOSAR Classic/Adaptive, Automotive Ethernet 100BASE-T1, SOME/IP, UDS ISO 14229, ARM Cortex-M NVIC/HardFault, Embedded Linux Driver, RISC-V RVV NPU, Zephyr RTOS, TrustZone-M Secure Boot, Signal Integrity 90/100 Ohm, PDN Thermal Vias, Quản lý pin BMS đo SoC/SoH VinFast, FPGA Verilog FSM, Embedded Rust no_std memory-safe, CAN XL 20 Mbps & FlexRay, Audio DSP FFT & NVH rung động.
 - **`super-iot-telemetry` (6 refs):** MQTT tự phục hồi, LittleFS Offline-First, OTA Dual-bank Rollback-safe, ThingsBoard/EMQX JSON, LoRaWAN Class A/B/C ADR, OPC UA Industrial PubSub.
-- **`super-database-data` (5 refs):** PostgreSQL Prisma, SQLite WAL đa luồng, ChromaDB tuning, pgvector HNSW m/ef_construction, Apache Kafka & Flink Exactly-Once.
+- **`super-database-data` (8 refs):** PostgreSQL Prisma, SQLite WAL đa luồng, ChromaDB tuning, pgvector HNSW m/ef_construction, Apache Kafka & Flink Exactly-Once, Apache Airflow DAGs ETL, DuckDB in-memory OLAP Parquet, MinIO/S3 Presigned URLs.
 
-### Nhóm C: Kỹ Thuật Phần Mềm & Vận Hành Đa Dụng (29 References)
-- **`super-backend-api` (4 refs):** FastAPI Router, Pydantic v2 validation, JWT OAuth2 RBAC, WebSockets.
-- **`super-sdlc-spec-gate` (2 refs):** Quy trình OpenSpec Proposal, Kiểm chứng hình thức TLA+ Safety/Liveness.
+### Nhóm C: Hạ Tầng DevOps, Mạng & Bảo Mật Doanh Nghiệp (45 References)
+- **`super-sdlc-spec-gate` (10 refs):** OpenSpec Proposal, Kiểm chứng hình thức TLA+ Safety/Liveness, Docker Multi-stage < 90MB, Docker Compose Stack, NVIDIA Container Toolkit GPU passthrough, Kubernetes Pods/Services/Ingress/Helm, CI/CD GitHub Actions Pipeline, Prometheus & Grafana TSDB, k6/Locust Load Testing 10.000 CCU, Trivy Container CVE Scanning.
+- **`super-backend-api` (8 refs):** FastAPI Clean Architecture, Pydantic v2 schemas, JWT OAuth2 RBAC, WebSockets, Nginx Reverse Proxy & SSL Let's Encrypt, gRPC & Protocol Buffers HTTP/2, OWASP Top 10 API Security & Rate Limiting, HashiCorp Vault Secrets Management.
+- **`super-agent-harness` (4 refs):** Checkpoint rollback $\le 3$ vòng lặp, quản lý ngân sách Context Window, giao tiếp tối ưu nhận thức, kiểm chứng trước khi nghiệm thu.
 - **`super-office-docs` (3 refs):** MarkItDown parser, MinerU trích xuất bảng PDF, OpenPyXL tự động hóa.
 - **`super-personal-tutor` (3 refs):** Phương pháp Feynman, Second Brain Obsidian Graph, Anki Spaced Repetition.
 - **`super-frontend-ui` (2 refs):** Design System OKLCH High-Contrast, Dashboard Camera Grid.
