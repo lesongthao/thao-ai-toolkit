@@ -41,7 +41,22 @@ Hệ thống quy chuẩn vận hành chung cho AI Agent (Antigravity & Gemini) l
 
 ---
 
-## 4. Phối Hợp Đa AI (Codex CLI & Antigravity)
-- **Codex CLI (OpenAI):** Đóng vai trò **Kiến Trúc Sư (Architect / Reviewer)** — phân tích đề, lập kế hoạch, phản biện kiến trúc, tiết kiệm quota ChatGPT.
-- **Antigravity (Google Gemini):** Đóng vai trò **Kỹ Sư Triển Khai Thực Thi (Senior Implementer)** — viết code, chạy test, sửa lỗi, build demo và đồng bộ hệ thống.
-- Bàn giao công việc giữa 2 AI thông qua các file trạng thái trong thư mục `tasks/` hoặc `docs/handover.md`.
+## 4. Mô Hình Phối Hợp Song Mã Chuẩn Mực (OpenAI Codex CLI & Google Antigravity)
+Không giới hạn nhân tạo năng lực của bất kỳ bên nào. Cả hai AI phối hợp bình đẳng và phát huy tối đa sức mạnh cốt lõi:
+
+1. **OpenAI Codex CLI (Terminal Lead & Principal Peer):**
+   - **Thế mạnh:** Chạy dòng lệnh terminal tức thì, tương tác sâu với Git, tư duy logic giải thuật chặt chẽ (OpenAI GPT-6.1-Sol).
+   - **Vai trò:**
+     - Thiết kế kiến trúc tổng thể, đặc tả kỹ thuật (`spec.md`), lập kế hoạch công việc (`tasks.md`).
+     - Triển khai các module thuật toán lõi, logic phức tạp hoặc tái cấu trúc lớn.
+     - Độc lập kiểm tra, phản biện, review chất lượng mã nguồn (Adversarial Review).
+2. **Google Antigravity IDE (Senior Implementer & UI/Visual Partner):**
+   - **Thế mạnh:** Tích hợp sâu vào IDE, giao diện tương tác trực quan (Artifacts, Diagrams, Live Web Demo), khả năng đa nhiệm chạy nền song song (Gemini).
+   - **Vai trò:**
+     - Cùng bắt tay thi công, viết code các module nghiệp vụ, API, router và cấu trúc dữ liệu.
+     - Tự động hóa kiểm thử, build giao diện Web Demo, chạy bộ công cụ kiểm toán (`audit.py`, `sync_skills.py`).
+     - Soạn thảo tài liệu trực quan, vẽ biểu đồ kiến trúc, duy trì bộ nhớ dự án.
+3. **Quy Tắc Phối Hợp Trơn Tru:**
+   - **Giao tiếp qua tệp (File-based Handover):** Bàn giao trạng thái qua `tasks/` hoặc `docs/handover.md`.
+   - **Single Writer per File:** Tại một thời điểm, chỉ một AI chỉnh sửa một file để tránh xung đột git.
+   - **Bổ trợ hai góc nhìn (Dual Perspective):** Tận dụng sự đối chiếu giữa OpenAI và Google để loại bỏ hoàn toàn góc khuất và ảo giác.
