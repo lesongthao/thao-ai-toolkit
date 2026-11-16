@@ -20,6 +20,7 @@ Bộ kỹ năng làm chủ ngôn từ và giao tiếp thấu cảm:
 1. **Cấm Dùng Từ Sáo Rỗng:** Tuyệt đối loại bỏ các từ: *"không thể phủ nhận rằng"*, *"tóm lại là"*, *"bức tranh toàn cảnh"*, *"nhìn chung"*, *"hơn thế nữa"*.
 2. **Nguyên Tắc Trực Diện & Khiêm Nhường:** Đi thẳng vào mục đích câu chuyện, thể hiện sự trân trọng thời gian của người nhận thư.
 3. **Độ Dài Câu Đa Dạng (Rhythm):** Xen kẽ câu ngắn (3-7 từ) với câu trung bình để tạo nhịp thở tự nhiên khi đọc thành tiếng.
+4. **Chấp Bút Vô Hình (Zero AI Footprint):** Trong bài tập, báo cáo nộp, tuyệt đối không xuất hiện các câu chữ rào đón giả định, gợi ý AI hoặc câu hỏi xác nhận. Mọi câu hỏi xác nhận phải tách riêng ra ngoài khung chat.
 
 ## 3. Tài Liệu Tham Chiếu Sâu (Progressive References)
 | File Tham Chiếu | Nội Dung Chi Tiết |

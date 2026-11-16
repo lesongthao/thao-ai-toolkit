@@ -13,10 +13,7 @@ description: Kỹ thuật xây dựng hệ thống IoT công nghiệp và cảm 
 
 | Nghiệp vụ IoT | Tài liệu Reference Nạp Vào | Điểm kỹ thuật mấu chốt |
 | :--- | :--- | :--- |
-| **MQTT Client chống rớt mạng** | `references/mqtt-resilient-client.md` | Exponential Backoff reconnect, Keep-Alive, QoS 1, Lưu đệm Flash khi mất WiFi |
-| **Nạp Firmware từ xa an toàn (OTA)** | `references/ota-secure-firmware-update.md` | Phân vùng 2 Bank (ota_0 / ota_1), Rollback tự động nếu sau 30s không nối được mạng |
-| **Xử lý & Lọc nhiễu cảm biến** | `references/sensor-data-ingestion-pipeline.md` | Bộ lọc trung vị (Median Filter), Kalman 1D, Chuẩn hóa đơn vị đo, Đóng gói Protobuf |
-| **Tích hợp Cloud Dashboard** | `references/iot-cloud-dashboards.md` | Giao tiếp ThingsBoard telemetry format, EMQX broker cluster, WebSockets monitoring |
+| **MQTT Client chống rớt mạng & Lọc cảm biến** | `references/esp32-mqtt-telemetry.md` | Tự động kết nối lại khi mất mạng, lọc nhiễu trung vị Median Filter, JSON Telemetry |
 
 ---
 

@@ -13,10 +13,8 @@ description: Cẩm nang kỹ thuật hệ thống nhúng, lập trình vi điề
 
 | Vấn đề Kỹ Thuật | Tài liệu Reference Nạp Vào | Nội dung cốt lõi |
 | :--- | :--- | :--- |
+| **Phần cứng bàn làm việc ESP32 & Arduino** | `references/esp32-arduino-hardware-specs.md` | Ghép nối ESP32-WROOM và Arduino Uno, mức áp 3.3V/5V, chân strapping, ADC1 WiFi safe |
 | **Đồng bộ hóa tác vụ & Tránh Deadlock** | `references/freertos-task-synchronization.md` | Queue, Semaphore, Mutex, tránh Priority Inversion, Stack size allocation |
-| **Quản trị bộ nhớ RAM & Chống tràn Stack** | `references/memory-budget-embedded.md` | Static Memory vs Dynamic Heap, DMA buffer alignment, Stack Overflow hook |
-| **Tiết kiệm điện & Chế độ ngủ sâu** | `references/low-power-and-sleep-modes.md` | Light/Deep Sleep, Wakeup qua GPIO/RTC Timer, đo dòng tiêu thụ uA |
-| **Giao tiếp phần cứng (I2C, SPI, UART)** | `references/hardware-protocols-i2c-spi-uart.md` | Ringbuffer UART với DMA, I2C bus recovery khi treo, SPI tốc độ cao |
 
 ---
 

@@ -25,3 +25,4 @@ Kỹ năng đồng hành học tập và phát triển bản thân toàn diện:
 | File Tham Chiếu | Nội Dung Chi Tiết |
 |:---|:---|
 | `references/feynman-learning-second-brain.md` | Phương pháp giảng dạy Feynman, cấu trúc ghi chú Obsidian và kỹ thuật luyện tiếng Anh phản xạ |
+| `references/vietnamese-tech-glossary.md` | Từ điển thuật ngữ AI & Hệ thống nhúng song ngữ Anh - Việt giải thích bản chất |

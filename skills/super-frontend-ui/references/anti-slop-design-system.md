@@ -36,3 +36,20 @@ Không gian màu OKLCH giúp các tông màu giữ nguyên độ sáng thị gi�
 1. **Responsive:** Kiểm tra trên 3 kích thước màn hình: Mobile (375px), Tablet (768px), Desktop (1440px).
 2. **Focus State:** Nút bấm và ô nhập liệu phải có trạng thái `:focus-visible` rõ ràng phục vụ người dùng phím.
 3. **Hierarchy:** Tiêu đề H1 lớn nhất, H2 nhỏ hơn 25%, text nội dung giữ kích thước 14-16px để đọc thoải mái.
+
+---
+
+## 4. Chuẩn Thiết Kế Tươi Sáng & Nịnh Mắt (Clean Bright High-Contrast Slate)
+
+Phong cách thiết kế ưu tiên hàng đầu dành riêng cho anh Thao:
+- **Tông nền sáng sủa:** Dùng `bg-slate-50` cho trang chủ và `bg-white` cho các thẻ nội dung (Card).
+- **Phân khối rành mạch:** Mỗi cụm chức năng (Camera Feed, Bảng cảm biến, Hàng đợi lệnh) nằm trọn trong một Card có viền rõ `border border-slate-200/90`, bo góc mềm `rounded-xl`, đổ bóng tinh tế `shadow-sm hover:shadow-md transition-shadow`.
+- **Màu sắc trạng thái nịnh mắt:**
+  - Hoạt động tốt / Bình thường: `bg-emerald-50 text-emerald-800 border-emerald-200` (Xanh ngọc lục bảo tươi tắn).
+  - Cảnh báo ngưỡng: `bg-amber-50 text-amber-800 border-amber-200` (Vàng hổ phách rõ nét).
+  - Lỗi khẩn / Ngắt kết nối: `bg-rose-50 text-rose-800 border-rose-200` (Đỏ hồng nổi bật).
+  - Nút bấm chính (CTA): `bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-sm active:scale-95 transition-all` (Xanh công nghệ dứt khoát).
+- **Tương phản văn bản cao (High-Contrast Text):**
+  - Tiêu đề: `text-slate-900 font-bold tracking-tight`.
+  - Nội dung mô tả: `text-slate-700 font-normal`.
+  - Tuyệt đối cấm dùng chữ xám mờ `text-slate-400` trên nền trắng gây mỏi mắt.

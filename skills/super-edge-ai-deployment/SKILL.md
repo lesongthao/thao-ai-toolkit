@@ -13,10 +13,7 @@ description: Kỹ thuật nén, tối ưu hóa và triển khai mô hình Deep L
 
 | Nền tảng Triển khai | Tài liệu Reference Nạp Vào | Điểm kỹ thuật mấu chốt |
 | :--- | :--- | :--- |
-| **Lượng tử hóa mô hình (Quantization)**| `references/model-quantization-int8.md` | Post-Training Quantization (PTQ), hiệu chuẩn phân phối (Calibration Dataset), ép cân INT8 |
-| **Chuẩn hóa đồ thị bằng ONNX** | `references/onnx-runtime-optimization.md` | Export PyTorch -> ONNX, cắt gọt đồ thị (Graph Pruning), Execution Providers (OpenVINO/DirectML) |
-| **Tăng tốc NVIDIA Jetson** | `references/tensorrt-jetson-acceleration.md` | Xây dựng TensorRT `.engine`, bật FP16/INT8, tận dụng nhân Tensor Cores tăng tốc gấp 5 lần |
-| **Nhúng AI vào ESP32-S3 & K210** | `references/tflite-micro-esp32.md` | Tính toán kích thước Tensor Arena, ánh xạ thư viện ESP-NN tối ưu tập lệnh SIMD |
+| **Xuất mô hình tối ưu ONNX & TFLite** | `references/edge-ai-model-export-onnx-tflite.md` | Tối ưu hóa đồ thị đồ thị ONNX Runtime, Benchmark đo Latency ms & FPS, Lượng tử hóa INT8 |
 
 ---
 

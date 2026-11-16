@@ -13,10 +13,7 @@ description: Kỹ thuật xây dựng pipeline thị giác máy tính và phân 
 
 | Tác vụ Thị Giác | Tài liệu Reference Nạp Vào | Điểm kỹ thuật mấu chốt |
 | :--- | :--- | :--- |
-| **Đọc luồng RTSP không bị delay** | `references/opencv-realtime-optimization.md` | Tách luồng đọc khung hình (Frame Grabber Thread), giải mã phần cứng VAAPI/CUDA |
-| **Nhận diện vật thể bằng YOLO** | `references/yolo-detection-pipeline.md` | Batching, Non-Maximum Suppression (NMS), lọc theo ngưỡng tự tin (Confidence > 0.6) |
-| **Kiểm tra khuyết tật & Ngoại quan xe** | `references/defect-inspection-algorithms.md` | Thuật toán trừ nền, phát hiện vết trầy xước bề mặt, khoanh vùng bất thường |
-| **Theo dõi đối tượng (Object Tracking)** | `references/object-tracking-sort-bytetrack.md` | Thuật toán ByteTrack / BoT-SORT, đếm xe ra vào cổng, chống nhảy ID khi bị che khuất |
+| **Xử lý Webcam USB & YOLOv8 thời gian thực** | `references/webcam-yolo-pipeline.md` | Bộ đọc đa luồng (Threaded Grabber) chống trễ đệm buffer, YOLOv8n CPU > 25 FPS |
 
 ---
 
