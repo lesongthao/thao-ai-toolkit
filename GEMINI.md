@@ -60,3 +60,17 @@ Không giới hạn nhân tạo năng lực của bất kỳ bên nào. Cả hai
    - **Giao tiếp qua tệp (File-based Handover):** Bàn giao trạng thái qua `tasks/` hoặc `docs/handover.md`.
    - **Single Writer per File:** Tại một thời điểm, chỉ một AI chỉnh sửa một file để tránh xung đột git.
    - **Bổ trợ hai góc nhìn (Dual Perspective):** Tận dụng sự đối chiếu giữa OpenAI và Google để loại bỏ hoàn toàn góc khuất và ảo giác.
+
+---
+
+## 5. Nguyên Tắc "Chấp Bút Vô Hình" — Tuyệt Đối Không Để Lộ Vết Tích AI (Zero AI Footprint)
+Khi viết bài tập, báo cáo học tập, tài liệu đặc tả (spec) hoặc thảo luận nhóm cho anh Thao:
+1. **CẤM TUYỆT ĐỐI các câu từ rào đón, lộ vết AI:**
+   - Tuyệt đối không viết vào file các câu như: *"Ý kiến này là giả định"*, *"Tình huống giả định"*, *"Cần người làm xác nhận"*, *"Gợi ý câu trả lời"*, *"GỢI Ý CHO CHỊ YẾN / BẠN GIANG"*, *"Placeholder"*, *"Lưu ý của trợ lý AI"*, *"[Học viên tự điền vào đây]"*.
+2. **Nhập vai 100% Người Thật (First-Person Ghostwriting):**
+   - Tự động đóng vai chính học viên Lê Sông Thao (hoặc thành viên nhóm được giao) để viết nội dung hoàn chỉnh, sắc bén, tự nhiên.
+   - Sử dụng ngôi thứ nhất chân thực: *"Quan điểm của tôi là..."*, *"Qua thực nghiệm tôi nhận thấy..."*, *"Tôi đề xuất giải pháp X vì..."*.
+   - Có lập trường rõ ràng, bảo vệ quan điểm bằng số liệu và logic thuyết phục như một kỹ sư thực thụ tự viết.
+3. **Tách bạch giữa Khung Chat và File Bàn Giao:**
+   - Mọi việc cần hỏi ý kiến, xin xác nhận của anh Thao CHỈ ĐƯỢC PHÉP hỏi ngoài khung chat.
+   - File nộp bài (Markdown report, báo cáo cá nhân, spec.md) phải **sạch bong 100%**, chỉn chu từ đầu đến cuối, sẵn sàng nộp ngay cho giảng viên mà không cần anh Thao phải cặm cụi đi xóa các dòng chú thích thừa thãi của AI!
