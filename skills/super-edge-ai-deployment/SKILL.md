@@ -14,6 +14,9 @@ description: Kỹ thuật nén, tối ưu hóa và triển khai mô hình Deep L
 | Nền tảng Triển khai | Tài liệu Reference Nạp Vào | Điểm kỹ thuật mấu chốt |
 | :--- | :--- | :--- |
 | **Xuất mô hình tối ưu ONNX & TFLite** | `references/edge-ai-model-export-onnx-tflite.md` | Tối ưu hóa đồ thị đồ thị ONNX Runtime, Benchmark đo Latency ms & FPS, Lượng tử hóa INT8 |
+| **Huấn luyện mô hình & Fine-tuning** | `references/model-training-and-fine-tuning.md` | Transfer Learning YOLOv8/v11, Early Stopping chống Overfitting, LoRA tiết kiệm VRAM |
+| **Đo lường hiệu năng & Metrics** | `references/ml-benchmarking-and-metrics.md` | Đo mAP@50, IoU, Precision, Recall, F1-Score, phân vị độ trễ Latency P50/P95/P99 |
+| **Phát hiện bất thường & Đề xuất** | `references/anomaly-detection-and-recommendation.md` | Thuật toán Z-Score / 3-Sigma cho cảm biến thời gian thực, đề xuất ngắt rơ-le an toàn |
 
 ---
 

@@ -24,4 +24,5 @@ Bộ kỹ năng thiết kế và lập trình giao diện Web Front-end cấp s�
 ## 3. Tài Liệu Tham Chiếu Sâu (Progressive References)
 | File Tham Chiếu | Nội Dung Chi Tiết |
 |:---|:---|
-| `references/anti-slop-design-system.md` | Bộ quy chuẩn thiết kế Anti-Slop, bảng màu OKLCH và mẫu component Shadcn UI |
+| `references/anti-slop-design-system.md` | Bộ quy chuẩn thiết kế Anti-Slop, bảng màu OKLCH, chuẩn Clean Bright Slate tươi sáng |
+| `references/realtime-dashboard-telemetry-ui.md` | Thiết kế Dashboard giám sát bãi xe, trạm sạc xe VinFast, WebSocket realtime, thẻ tương phản cao |

@@ -14,6 +14,9 @@ description: Kỹ thuật xây dựng pipeline thị giác máy tính và phân 
 | Tác vụ Thị Giác | Tài liệu Reference Nạp Vào | Điểm kỹ thuật mấu chốt |
 | :--- | :--- | :--- |
 | **Xử lý Webcam USB & YOLOv8 thời gian thực** | `references/webcam-yolo-pipeline.md` | Bộ đọc đa luồng (Threaded Grabber) chống trễ đệm buffer, YOLOv8n CPU > 25 FPS |
+| **Phát hiện & Theo dõi xe liên tục** | `references/object-detection-and-tracking.md` | ByteTrack liên kết bounding box, chống nhảy ID xe khi bị che khuất |
+| **Nhận diện biển số xe LPR & OCR** | `references/license-plate-and-ocr-pipeline.md` | Tiền xử lý CLAHE thích ứng ánh sáng, chuẩn hóa biển số Việt Nam từ đồ án 9.6 điểm |
+| **Động cơ cảnh báo thời gian thực & ROI** | `references/realtime-alert-and-incident-engine.md` | Hàng rào ảo Virtual Tripwire, phát hiện xâm nhập vùng cấm, bắn cảnh báo đa kênh |
 
 ---
 

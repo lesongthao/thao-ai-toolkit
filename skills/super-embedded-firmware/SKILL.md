@@ -15,6 +15,8 @@ description: Cẩm nang kỹ thuật hệ thống nhúng, lập trình vi điề
 | :--- | :--- | :--- |
 | **Phần cứng bàn làm việc ESP32 & Arduino** | `references/esp32-arduino-hardware-specs.md` | Ghép nối ESP32-WROOM và Arduino Uno, mức áp 3.3V/5V, chân strapping, ADC1 WiFi safe |
 | **Đồng bộ hóa tác vụ & Tránh Deadlock** | `references/freertos-task-synchronization.md` | Queue, Semaphore, Mutex, tránh Priority Inversion, Stack size allocation |
+| **Giao thức mạng ô tô CAN Bus 2.0B** | `references/can-bus-and-automotive-protocols.md` | Bộ thu phát TWAI trên ESP32 đọc dữ liệu xe điện VinFast, trở đầu cuối 120 ohm |
+| **Lọc nhiễu cảm biến Kalman 1D & DSP** | `references/sensor-filtering-kalman-dsp.md` | Bộ lọc Kalman 1 chiều siêu nhẹ khử nhiễu dao động cho góc nghiêng IMU, cảm biến |
 
 ---
 

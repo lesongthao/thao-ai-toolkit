@@ -14,9 +14,11 @@ description: Kỹ thuật phát triển hệ thống AI Agentic, RAG Pipeline v�
 | Nghiệp vụ Agentic | Tài liệu Reference Nạp Vào | Điểm kỹ thuật mấu chốt |
 | :--- | :--- | :--- |
 | **Kiến trúc Vòng lặp ReAct** | `references/react-loop-architecture.md` | Chu trình Thought -> Action -> Observation, kiểm soát số bước `max_iterations`, trace logging |
-| **Cơ sở dữ liệu Vector & RAG** | `references/vector-database-chroma.md` | Chunking văn bản thông minh (Semantic Chunking), Vector Embedding, lọc Metadata |
 | **Tìm kiếm lai kết hợp Rerank** | `references/hybrid-search-reranking.md` | Phối hợp BM25 (từ khóa chính xác) + Dense Vectors (ngữ nghĩa) bằng Reciprocal Rank Fusion (RRF) |
-| **Bảo vệ an toàn khi gọi Tool** | `references/tool-calling-guardrails.md` | Kiểm định JSON Schema nghiêm ngặt, tự sửa khi LLM sinh sai tham số, cơ chế Fallback |
+| **Gọi API LLM & Structured Outputs** | `references/llm-api-orchestration.md` | Temperature, Top-P, ép kiểu JSON Pydantic v2 chuẩn xác không lỗi cú pháp |
+| **Workflow Tác Tử & Máy Trạng Thái** | `references/agent-workflows-and-state-machine.md` | Chu trình đa bước, Finite State Machine, trần ngân sách vòng lặp, phối hợp Song Mã |
+| **Định Tuyến Ý Định Ngữ Nghĩa** | `references/semantic-intent-routing.md` | Phân loại câu hỏi kết hợp Rule-based Keywords và Cosine Similarity Embeddings |
+| **Chấm Điểm Tự Động Autograder** | `references/evaluation-and-autograder.md` | Đo lường Faithfulness, Answer Relevance, Context Precision theo chuẩn VinUni Day 03-04 |
 
 ---
 

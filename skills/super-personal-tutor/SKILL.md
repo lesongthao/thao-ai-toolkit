@@ -26,3 +26,4 @@ Kỹ năng đồng hành học tập và phát triển bản thân toàn diện:
 |:---|:---|
 | `references/feynman-learning-second-brain.md` | Phương pháp giảng dạy Feynman, cấu trúc ghi chú Obsidian và kỹ thuật luyện tiếng Anh phản xạ |
 | `references/vietnamese-tech-glossary.md` | Từ điển thuật ngữ AI & Hệ thống nhúng song ngữ Anh - Việt giải thích bản chất |
+| `references/feynman-mental-models-ai-engineer.md` | 10 Mô hình tư duy Feynman trực giác: Gradient Descent, Attention, RAG, ReAct, Quantization |
