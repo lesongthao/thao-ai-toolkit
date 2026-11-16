@@ -19,6 +19,14 @@ description: Cẩm nang kỹ thuật hệ thống nhúng, lập trình vi điề
 | **Lọc nhiễu cảm biến Kalman 1D & DSP** | `references/sensor-filtering-kalman-dsp.md` | Bộ lọc Kalman 1 chiều siêu nhẹ khử nhiễu dao động cho góc nghiêng IMU, cảm biến |
 | **Tiết kiệm pin & Ngủ sâu Deep Sleep** | `references/low-power-deep-sleep-esp32.md` | Chế độ ngủ sâu dưới 10uA, đánh thức định kỳ bằng RTC Timer và ngắt nút bấm GPIO |
 | **Truyền thông UART & Bộ đệm vòng Ringbuffer** | `references/uart-dma-ringbuffer-protocols.md` | Triển khai Circular Buffer không đánh rơi byte khi nhận dữ liệu tốc độ cao baud 115200 |
+| **Thiết kế mạch in PCB Altium & KiCad** | `references/pcb-design-kicad-altium-rules.md` | Quy chuẩn PCB 4-6 lớp, kiểm soát trở kháng 50/90 ohm, phân tầng Ground Plane |
+| **Chống nhiễu điện từ EMI/EMC Ô tô** | `references/emc-emi-high-speed-routing.md` | Chuẩn CISPR 25, vòng lặp dòng hồi tiếp Return Path, bảo vệ phóng tĩnh điện TVS ESD |
+| **Thiết kế khối nguồn SMPS Buck & LDO** | `references/power-management-smps-ldo.md` | Hạ áp 12V xe hơi hiệu suất 92%, kết hợp LDO siêu sạch nuôi cảm biến ADC |
+| **Kiến trúc phần mềm ô tô AUTOSAR** | `references/autosar-classic-and-adaptive.md` | Mô hình 4 tầng Classic MCAL/RTE/BSW/SWC và Adaptive Platform trên nền Linux |
+| **Mạng Automotive Ethernet & SOME/IP** | `references/automotive-ethernet-and-someip.md` | Chuẩn 100BASE-T1 1 cặp dây xoắn đôi, kiến trúc dịch vụ SOME/IP, đồng bộ TSN |
+| **Chẩn đoán lỗi ô tô UDS & OBD-II** | `references/uds-diagnostic-protocol-iso14229.md` | Giao thức ISO 14229 qua cổng OBD-II, đọc mã lỗi DTC, freeze frame và nạp lại ECU |
+| **Kiến trúc vi xử lý ARM Cortex-M** | `references/arm-cortex-m-architecture-internals.md` | Khối ngắt NVIC, hàm bắt vết sập nguồn HardFault Handler, bộ nhớ thời gian thực TCM |
+| **Lập trình nhúng Linux & Kernel Driver** | `references/embedded-linux-kernel-and-device-drivers.md` | Cây thiết bị Device Tree (.dts), viết module nhân Linux (.ko), character device driver |
 
 ---
 
