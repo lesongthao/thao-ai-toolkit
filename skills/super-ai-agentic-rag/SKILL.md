@@ -28,6 +28,7 @@ description: Kỹ thuật phát triển hệ thống AI Agentic, RAG Pipeline v�
 | **RAG Đồ Thị Tri Thức GraphRAG** | `references/graph-rag-and-knowledge-graphs.md` | Trích xuất thực thể, quan hệ, phân cụm Leiden, truy vấn lai ghép Cypher + Vector |
 | **Căn Chỉnh Mô Hình & Phòng Vệ Bẻ Khóa** | `references/model-alignment-dpo-rlhf.md` | Tối ưu hóa DPO, PPO, Constitutional AI, chống tấn công Prompt Injection |
 | **Tác Tử Tự Phản Tư & LATS** | `references/self-correction-and-reflection-agents.md` | Vòng lặp Reflexion, cây tìm kiếm tác tử Language Agent Tree Search, tự sửa mã nguồn |
+| **Kiến Trúc Mamba SSM & Hỗn Hợp MoE** | `references/mamba-ssm-and-moe-architectures.md` | Mô hình không gian trạng thái tuyến tính O(N), MoE định tuyến Top-K chuyên gia |
 
 ---
 

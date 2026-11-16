@@ -29,3 +29,7 @@ Bộ kỹ năng thiết kế, xây dựng và tối ưu hóa hệ thống Backen
 | `references/pydantic-v2-validation-and-schemas.md` | Xác thực dữ liệu đầu vào Pydantic v2 chuẩn xác, chuẩn hóa biển số xe Việt Nam |
 | `references/jwt-auth-and-rbac-security.md` | Xác thực JWT Token và chốt chặn phân quyền theo vai trò (RBAC) Admin / Operator |
 | `references/websocket-realtime-streaming.md` | Kênh WebSocket hai chiều thời gian thực, quản lý ConnectionManager broadcast không nghẽn |
+| `references/nginx-reverse-proxy-ssl.md` | Cổng chuyển tiếp ngược Nginx, nén Gzip, cân bằng tải Load Balancing, chứng chỉ SSL Let's Encrypt |
+| `references/grpc-protobuf-microservices.md` | Giao tiếp nhị phân siêu tốc gRPC & Protocol Buffers HTTP/2 cho Microservices bãi đỗ xe |
+| `references/owasp-top-10-api-security.md` | Phòng vệ 10 lỗ hổng nguy hiểm nhất OWASP API, chống BOLA, Rate Limiting Token Bucket qua Redis |
+| `references/secrets-management-vault.md` | Quản lý thông tin mật HashiCorp Vault, tự động cấp tài nguyên động Dynamic Secrets và xoay vòng khóa |

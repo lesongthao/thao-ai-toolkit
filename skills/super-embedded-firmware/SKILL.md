@@ -32,6 +32,11 @@ description: Cẩm nang kỹ thuật hệ thống nhúng, lập trình vi điề
 | **Bảo mật phần cứng & Khởi động an toàn** | `references/hardware-security-secure-boot-trustzone.md` | Root of Trust, ARM TrustZone-M, sinh số PUF, mã hóa Flash chống trích xuất |
 | **Toàn vẹn tín hiệu mạch in cao tần (SI)** | `references/high-speed-pcb-signal-integrity.md` | Đường truyền vi sai 90/100 ohm USB3/PCIe, phân tích S-parameters, khử crosstalk |
 | **Mạng phân phối nguồn PDN & Tản nhiệt** | `references/power-delivery-network-and-thermal.md` | Trở kháng mục tiêu Target Impedance, tầng tụ giải ghép, ma trận lỗ tản nhiệt Thermal Vias |
+| **Quản lý pin ô tô điện VinFast BMS** | `references/bms-battery-management-system.md` | Giám sát pack pin cao áp 400V/800V, thuật toán Coulomb Counting đo SoC/SoH, cân bằng cell |
+| **Lập trình phần cứng số FPGA Verilog** | `references/fpga-verilog-digital-design.md` | Thiết kế mạch số chạy song song phần cứng, máy trạng thái FSM, đếm xung encoder động cơ |
+| **Lập trình nhúng an toàn Embedded Rust** | `references/embedded-rust-no-std-safety.md` | Ngôn ngữ Rust bare-metal no_std, Ownership & Borrowing triệt tiêu rò rỉ bộ nhớ ARM/ESP32 |
+| **Mạng ô tô tốc độ cao CAN XL & FlexRay** | `references/automotive-can-xl-and-flexray.md` | Chuẩn CAN XL 20 Mbps payload 2048 bytes, FlexRay song kênh cho lái điện tử Steer-by-Wire |
+| **Xử lý tín hiệu âm thanh & DSP rung động** | `references/audio-dsp-fft-vibration-nvh.md` | Biến đổi FFT nhanh, ảnh phổ Mel-Spectrogram, phân tích rung lắc động cơ chẩn đoán hỏng hóc |
 
 ---
 

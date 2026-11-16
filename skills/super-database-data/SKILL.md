@@ -31,3 +31,6 @@ Bộ kỹ năng thiết kế, tối ưu hóa và vận hành cơ sở dữ liệ
 | `references/chromadb-vector-store-tuning.md` | Quản trị ChromaDB Persistent Client, cấu hình HNSW M/efConstruction và bộ lọc metadata |
 | `references/pgvector-hnsw-deepdive-and-tuning.md` | Tối ưu hóa chỉ mục HNSW trên pgvector, căn chỉnh m/ef_construction, phân vùng Partitioning |
 | `references/distributed-streaming-kafka-flink.md` | Xử lý dòng dữ liệu phân tán Kafka & Flink, cam kết duy nhất Exactly-Once Semantics, Backpressure |
+| `references/data-engineering-airflow-dags.md` | Lập lịch điều phối luồng dữ liệu lớn Apache Airflow DAGs, xử lý luồng ETL tự động |
+| `references/duckdb-inmemory-olap-analytics.md` | Cơ sở dữ liệu phân tích dạng cột DuckDB OLAP in-memory, đọc trực tiếp Parquet siêu tốc |
+| `references/object-storage-s3-minio.md` | Lưu trữ đối tượng phân tán MinIO tương thích AWS S3, đường dẫn tải an toàn Presigned URLs |

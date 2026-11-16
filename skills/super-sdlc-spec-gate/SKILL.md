@@ -30,6 +30,11 @@ graph LR
 | **Đóng gói Docker Multi-Stage tối ưu** | `references/docker-containerization-multi-stage.md` | Tách biệt Build/Runtime, tối ưu hóa kích thước image < 90MB, non-root user an toàn |
 | **Điều phối cụm dịch vụ Docker Compose** | `references/docker-compose-production-stack.md` | Phối hợp FastAPI + Postgres pgvector + Redis + ChromaDB, mạng bridge nội bộ, Healthcheck |
 | **Cấu hình GPU Passthrough NVIDIA Docker** | `references/nvidia-docker-gpu-passthrough.md` | NVIDIA Container Toolkit, GPU reservation, cấu hình shm-size cho PyTorch & TensorRT |
+| **Điều phối cụm Kubernetes & Helm Charts** | `references/kubernetes-helm-orchestration.md` | Khai báo Pods, Service ClusterIP, Ingress, HPA co giãn tự động theo tải CPU/RAM |
+| **Tự động hóa CI/CD GitHub Actions** | `references/ci-cd-github-actions-pipeline.md` | Đường ống Lint, Unit Test, Coverage > 80%, tự động đóng gói và đẩy Docker Hub |
+| **Giám sát hệ thống Prometheus & Grafana** | `references/system-observability-prometheus-grafana.md` | Đo đạc nhiệt độ GPU, tỷ lệ lỗi HTTP, Histogram độ trễ suy luận, cảnh báo Telegram |
+| **Kiểm thử tải & Chịu đựng k6 & Locust** | `references/load-testing-k6-locust.md` | Giả lập 10.000 kết nối đồng thời, đo phân vị độ trễ P95/P99, phát hiện cạn kiệt pool DB |
+| **Quét lỗ hổng DevSecOps Trivy** | `references/devsecops-trivy-vulnerability-scanning.md` | Quét tự động CVE trong Docker image và thư viện, chặn đứng CI/CD khi có lỗi Critical |
 
 ---
 
