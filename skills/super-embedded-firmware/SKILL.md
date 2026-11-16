@@ -27,6 +27,11 @@ description: Cẩm nang kỹ thuật hệ thống nhúng, lập trình vi điề
 | **Chẩn đoán lỗi ô tô UDS & OBD-II** | `references/uds-diagnostic-protocol-iso14229.md` | Giao thức ISO 14229 qua cổng OBD-II, đọc mã lỗi DTC, freeze frame và nạp lại ECU |
 | **Kiến trúc vi xử lý ARM Cortex-M** | `references/arm-cortex-m-architecture-internals.md` | Khối ngắt NVIC, hàm bắt vết sập nguồn HardFault Handler, bộ nhớ thời gian thực TCM |
 | **Lập trình nhúng Linux & Kernel Driver** | `references/embedded-linux-kernel-and-device-drivers.md` | Cây thiết bị Device Tree (.dts), viết module nhân Linux (.ko), character device driver |
+| **Kiến trúc tập lệnh RISC-V & Tăng tốc AI** | `references/riscv-and-hardware-accelerators.md` | Tập lệnh véc-tơ RVV, thiết kế bộ đồng xử lý NPU Systolic Array trên chip FPGA |
+| **Hệ điều hành công nghiệp Zephyr RTOS** | `references/zephyr-rtos-industrial-architecture.md` | Device Tree, Kconfig, lập lịch đa nhiệm tiền định, hàng đợi IPC, meta-tool west |
+| **Bảo mật phần cứng & Khởi động an toàn** | `references/hardware-security-secure-boot-trustzone.md` | Root of Trust, ARM TrustZone-M, sinh số PUF, mã hóa Flash chống trích xuất |
+| **Toàn vẹn tín hiệu mạch in cao tần (SI)** | `references/high-speed-pcb-signal-integrity.md` | Đường truyền vi sai 90/100 ohm USB3/PCIe, phân tích S-parameters, khử crosstalk |
+| **Mạng phân phối nguồn PDN & Tản nhiệt** | `references/power-delivery-network-and-thermal.md` | Trở kháng mục tiêu Target Impedance, tầng tụ giải ghép, ma trận lỗ tản nhiệt Thermal Vias |
 
 ---
 

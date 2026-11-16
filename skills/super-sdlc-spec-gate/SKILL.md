@@ -25,10 +25,8 @@ graph LR
 
 | Giai đoạn SDLC | Tài liệu Reference Nạp Vào | Điểm kỹ thuật mấu chốt |
 | :--- | :--- | :--- |
-| **Giai đoạn 1 & 2: Phân tích & Đặc tả** | `references/openspec-proposal-format.md` | Viết file `proposal.md` nêu rõ: Động lực, Tiêu chí nghiệm thu, Rủi ro, Giới hạn |
-| **Giai đoạn 3 & 4: Kế hoạch triển khai** | `references/planning-with-files.md` | Chia nhỏ công việc thành các task độc lập dưới 300 dòng code trong thư mục `tasks/` |
-| **Giai đoạn 5 & 6: Code & Kiểm thử** | `references/tdd-red-green-refactor.md` | Viết test trước -> Chạy test fail (Red) -> Viết code vừa đủ -> Chạy test pass (Green) |
-| **Giai đoạn 7: Bàn giao & Đóng gói** | `references/clean-release-checklist.md` | Kiểm toán bảo mật, chặn secret `.env`, tài liệu hóa README và commit sạch sẽ |
+| **Phát triển định hướng đặc tả OpenSpec** | `references/openspec-specification-driven-development.md` | Bản đề xuất Proposal, Design Spec, Ma trận kiểm thử tình huống biên và nghiệm thu |
+| **Kiểm chứng hình thức & Mô hình TLA+** | `references/formal-verification-and-tla-plus.md` | Chứng minh toán học đặc tính Safety & Liveness, triệt tiêu Deadlock hệ thống xe tự hành |
 
 ---
 

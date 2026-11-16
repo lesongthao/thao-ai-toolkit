@@ -20,6 +20,10 @@ description: Kỹ thuật xây dựng pipeline thị giác máy tính và phân 
 | **Hiệu chuẩn Camera & Đo khoảng cách mét** | `references/camera-calibration-perspective.md` | Ma trận phối cảnh Homography góc nhìn chim bay (Bird's Eye), đo khoảng cách xe theo mét |
 | **Kiểm tra khuyết tật ngoại quan Visual QA** | `references/defect-inspection-visual-qa.md` | Phát hiện vết trầy xước bề mặt sơn vỏ xe, trừ ảnh và lọc hình thái học Morphology |
 | **Đọc luồng Camera RTSP độ trễ siêu thấp** | `references/rtsp-zero-latency-streaming.md` | Ép bộ đệm BUFFERSIZE = 1, xả sạch khung hình trễ, tự kết nối lại khi mất sóng |
+| **Đám Mây Điểm LiDAR 3D & Dung Hợp Cảm Biến** | `references/lidar-point-cloud-and-sensor-fusion.md` | Lọc VoxelGrid, PointNet++, dung hợp Camera + LiDAR bằng Extended Kalman Filter (EKF) |
+| **Visual SLAM & Đo Đạc Quang Học** | `references/visual-slam-and-odometry.md` | ORB-SLAM3, trích xuất điểm đặc trưng, Bundle Adjustment và đóng vòng lặp Loop Closure |
+| **Tái Tạo 3D NeRF & 3D Gaussian Splatting** | `references/nerf-and-3d-gaussian-splatting.md` | Trường bức xạ nơ-ron NeRF, 3DGS rasterization thời gian thực 100+ FPS không gian bãi đỗ |
+| **Thị Giác Toàn Cảnh Bird's Eye View (BEV)** | `references/bev-perception-autonomous-driving.md` | BEVFormer, Lift-Splat-Shoot, lưới chiếm chỗ 3D Occupancy Grid cho xe tự hành VinFast |
 
 ---
 

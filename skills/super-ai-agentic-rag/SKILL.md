@@ -23,6 +23,11 @@ description: Kỹ thuật phát triển hệ thống AI Agentic, RAG Pipeline v�
 | **Biến Đổi Truy Vấn HyDE & Multi-Query** | `references/query-transformation-hyde-multi-query.md` | Sinh câu trả lời giả định HyDE và mở rộng truy vấn đa chiều tăng độ bao phủ Recall |
 | **Nén Ngữ Cảnh Context Compression** | `references/context-compression-and-rerank.md` | Cắt gọt 70% câu rườm rà, chống hiện tượng Lost in the Middle, tiết kiệm token LLM |
 | **Tự Sửa Sai Self-RAG & CRAG** | `references/self-rag-and-corrective-rag.md` | Đánh giá độ tự tin tài liệu, kích hoạt cơ chế từ chối trả lời Abstention khi thiếu căn cứ |
+| **Tác Tử Thị Giác Đa Phương Thức** | `references/multimodal-vision-agents.md` | VLM thị giác, phân tích giao diện UI/Web/App, tọa độ Set-of-Mark SoM |
+| **Chuẩn Giao Thức Model Context (MCP)** | `references/mcp-protocol-specification-deepdive.md` | JSON-RPC 2.0, Resources, Prompts, Tools, vận hành kết nối máy chủ qua Stdio & SSE |
+| **RAG Đồ Thị Tri Thức GraphRAG** | `references/graph-rag-and-knowledge-graphs.md` | Trích xuất thực thể, quan hệ, phân cụm Leiden, truy vấn lai ghép Cypher + Vector |
+| **Căn Chỉnh Mô Hình & Phòng Vệ Bẻ Khóa** | `references/model-alignment-dpo-rlhf.md` | Tối ưu hóa DPO, PPO, Constitutional AI, chống tấn công Prompt Injection |
+| **Tác Tử Tự Phản Tư & LATS** | `references/self-correction-and-reflection-agents.md` | Vòng lặp Reflexion, cây tìm kiếm tác tử Language Agent Tree Search, tự sửa mã nguồn |
 
 ---
 

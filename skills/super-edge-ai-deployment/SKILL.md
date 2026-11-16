@@ -20,6 +20,10 @@ description: Kỹ thuật nén, tối ưu hóa và triển khai mô hình Deep L
 | **Lượng tử hóa INT8 & Calibration Data** | `references/int8-ptq-calibration-dataset.md` | Post-Training Quantization (PTQ) với tập hiệu chuẩn 100 ảnh, sai số mAP dưới 1.5% |
 | **Tăng tốc GPU bằng NVIDIA TensorRT** | `references/tensorrt-engine-optimization.md` | Xây dựng TensorRT engine, kích hoạt FP16/INT8, tối ưu hóa suy luận camera < 15ms |
 | **Nhúng AI vi điều khiển TFLite Micro** | `references/tflite-micro-esp32-deployment.md` | Khởi tạo Tensor Arena tĩnh < 120KB trên ESP32-S3, kích hoạt tập lệnh SIMD ESP-NN |
+| **Lập Trình Nhân Tính Toán GPU CUDA C++** | `references/cuda-cpp-kernel-programming.md` | Shared Memory Tiling, Warp Shuffle, Tensor Cores MMA, tối ưu hóa ma trận song song |
+| **Huấn Luyện Phân Tán Megatron & DeepSpeed** | `references/distributed-training-megatron-deepspeed.md` | Tensor/Pipeline Parallelism, DeepSpeed ZeRO-3, Bfloat16, FlashAttention-3 |
+| **Tối Ưu Nhân OpenAI Triton Python** | `references/triton-kernel-optimization.md` | Lập trình cấp khối Block-level, Memory Coalescing, Fused Softmax Attention |
+| **Phẫu Thuật Đồ Thị ONNX & Custom Plugin** | `references/onnx-graph-surgeon-and-custom-ops.md` | ONNX GraphSurgeon, cắt ghép node tùy biến, viết Plugin C++ cho TensorRT |
 
 ---
 
