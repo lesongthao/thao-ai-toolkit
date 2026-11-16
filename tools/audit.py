@@ -1,0 +1,138 @@
+"""Kiểm cấu trúc toolkit, không xác nhận skill đúng hoặc an toàn về hành vi."""
+
+import argparse
+import ast
+import json
+from datetime import date
+from pathlib import Path
+
+try:
+    from .common import check_links, configure_output, inside, reject_symlinks, skill_metadata
+except ImportError:
+    from common import check_links, configure_output, inside, reject_symlinks, skill_metadata
+
+
+def audit(root: Path) -> dict:
+    root = root.absolute()
+    errors = []
+    skills = []
+    try:
+        reject_symlinks(root)
+        skill_root = root / "skills"
+        if not skill_root.is_dir():
+            raise ValueError("Thiếu thư mục skills/")
+        reject_symlinks(skill_root)
+        for folder in sorted(skill_root.iterdir()):
+            reject_symlinks(folder)
+            if not folder.is_dir():
+                continue
+            metadata = folder / "SKILL.md"
+            if not metadata.is_file():
+                errors.append(f"{folder}: thiếu SKILL.md")
+                continue
+            try:
+                reject_symlinks(metadata)
+                skills.append(skill_metadata(metadata)["name"])
+            except (OSError, ValueError) as exc:
+                errors.append(str(exc))
+        if not skills:
+            errors.append("Không tìm thấy skill hợp lệ")
+        for path in sorted(root.rglob("*")):
+            parts = path.relative_to(root).parts
+            if parts[0] in {".runs", ".agents", ".audit", ".ruff_cache"} or any(
+                part in {".git", ".venv", "__pycache__", ".review"} for part in parts
+            ):
+                continue
+            try:
+                reject_symlinks(path)
+                if not path.is_file():
+                    continue
+                if path.suffix.lower() == ".md":
+                    errors.extend(check_links(path, root))
+                elif path.suffix == ".py":
+                    content = path.read_text(encoding="utf-8-sig")
+                    if len(content.splitlines()) > 300:
+                        errors.append(f"{path}: vượt 300 dòng")
+                    ast.parse(content, filename=str(path))
+            except (OSError, ValueError, SyntaxError) as exc:
+                errors.append(str(exc))
+    except (OSError, ValueError) as exc:
+        errors.append(str(exc))
+    errors.extend(check_sources(root))
+    return {
+        "ok": not errors,
+        "root": str(root),
+        "skills": skills,
+        "errors": errors,
+        "scope": "Cấu trúc, inline Markdown links, cú pháp Python và registry nguồn; "
+                 "không đánh giá hành vi, độ an toàn hay hiệu quả của skill.",
+    }
+
+
+def check_sources(root: Path) -> list[str]:
+    errors = []
+    try:
+        registry = root / "sources.json"
+        reject_symlinks(registry)
+        data = json.loads(registry.read_text(encoding="utf-8-sig"))
+        if not isinstance(data, dict) or data.get("schema_version") != 1:
+            raise ValueError("sources.json: schema_version phải là 1")
+        if not isinstance(data.get("checked_on"), str):
+            errors.append("sources.json: thiếu checked_on")
+        else:
+            try:
+                date.fromisoformat(data["checked_on"])
+            except ValueError:
+                errors.append("sources.json: checked_on phải có định dạng YYYY-MM-DD")
+        sources = data.get("sources")
+        if not isinstance(sources, list) or not sources:
+            raise ValueError("sources.json: sources phải là danh sách không rỗng")
+        seen = set()
+        for source in sources:
+            if not isinstance(source, dict):
+                errors.append("sources.json: mỗi source phải là object")
+                continue
+            required = ("id", "title", "url", "kind", "license", "revision")
+            for key in required:
+                if not isinstance(source.get(key), str) or not source[key].strip():
+                    errors.append(f"sources.json: thiếu {key} trong {source.get('id')}")
+            source_id = source.get("id")
+            if isinstance(source_id, str):
+                if source_id in seen:
+                    errors.append(f"sources.json: id bị lặp {source_id}")
+                seen.add(source_id)
+            if not str(source.get("url", "")).startswith("https://"):
+                errors.append(f"sources.json: URL phải dùng https trong {source_id}")
+            if "license_file" in source:
+                value = source["license_file"]
+                if not isinstance(value, str) or not value:
+                    errors.append(f"sources.json: license_file sai trong {source_id}")
+                    continue
+                path = root / value
+                reject_symlinks(path)
+                if not inside(path.resolve(), root.resolve()) or not path.is_file():
+                    errors.append(f"sources.json: license_file không tồn tại trong root: {value}")
+    except (OSError, ValueError, TypeError) as exc:
+        errors.append(str(exc))
+    return errors
+
+
+def main() -> int:
+    configure_output()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+    result = audit(args.root)
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    else:
+        print(f"Audit {'ĐẠT' if result['ok'] else 'CHƯA ĐẠT'}: {len(result['skills'])} skills")
+        print(result["scope"])
+        for error in result["errors"]:
+            print(f"- {error}")
+    return 0 if result["ok"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

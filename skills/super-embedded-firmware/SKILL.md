@@ -1,0 +1,27 @@
+---
+name: super-embedded-firmware
+description: Cẩm nang kỹ thuật hệ thống nhúng, lập trình vi điều khiển cấp sản xuất (ESP32, STM32, ARM Cortex-M) bằng C/C++, FreeRTOS, PlatformIO. Quản trị bộ nhớ nghiêm ngặt, ngắt cứng và tối ưu năng lượng.
+---
+
+# ⚡ Super Skill: Embedded Firmware Engineering (v2.0)
+
+> **Mục tiêu:** Xây dựng firmware vi điều khiển ổn định 24/7, không rò rỉ bộ nhớ (Zero Memory Leak), không nghẽn ngắt, kiểm soát chặt chẽ tài nguyên RAM/Flash trên chip.
+
+---
+
+## 📑 Bảng Định Tuyến References Chuyên Sâu (Nạp On-Demand)
+
+| Vấn đề Kỹ Thuật | Tài liệu Reference Nạp Vào | Nội dung cốt lõi |
+| :--- | :--- | :--- |
+| **Đồng bộ hóa tác vụ & Tránh Deadlock** | `references/freertos-task-synchronization.md` | Queue, Semaphore, Mutex, tránh Priority Inversion, Stack size allocation |
+| **Quản trị bộ nhớ RAM & Chống tràn Stack** | `references/memory-budget-embedded.md` | Static Memory vs Dynamic Heap, DMA buffer alignment, Stack Overflow hook |
+| **Tiết kiệm điện & Chế độ ngủ sâu** | `references/low-power-and-sleep-modes.md` | Light/Deep Sleep, Wakeup qua GPIO/RTC Timer, đo dòng tiêu thụ uA |
+| **Giao tiếp phần cứng (I2C, SPI, UART)** | `references/hardware-protocols-i2c-spi-uart.md` | Ringbuffer UART với DMA, I2C bus recovery khi treo, SPI tốc độ cao |
+
+---
+
+## 🛡️ Bộ Quy Tắc Bất Biến (Embedded Invariants)
+
+1. **Tuyệt đối cấm cấp phát động tự do (`malloc`/`new`) trong vòng lặp chính:** Mọi buffer cho mạng, cảm biến hoặc màn hình phải được cấp phát tĩnh (Static Allocation) tại thời điểm khởi động để chống phân mảnh RAM.
+2. **Hàm xử lý ngắt (ISR) phải chạy trong nano-giây:** Không bao giờ gọi hàm `printf`, `delay`, hay ghi Flash trong ISR. Chỉ set cờ (Flag) hoặc đẩy dữ liệu vào FreeRTOS Queue (`FromISR`).
+3. **Luôn bật Watchdog Timer (WDT):** Mọi tác vụ dài hạn bắt buộc phải reset watchdog định kỳ để tự khởi động lại khi chip bị treo do sốc điện hoặc nhiễu điện từ (EMI).

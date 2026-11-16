@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-14",
+  "sources": [
+    {
+      "id": "openai-skills",
+      "title": "OpenAI Build skills",
+      "url": "https://learn.chatgpt.com/docs/build-skills",
+      "kind": "official-doc",
+      "license": "Reference only; not redistributed",
+      "revision": "live documentation"
+    },
+    {
+      "id": "openai-cli",
+      "title": "Codex CLI reference",
+      "url": "https://learn.chatgpt.com/docs/cli/reference",
+      "kind": "official-doc",
+      "license": "Reference only; not redistributed",
+      "revision": "local CLI 0.169.0 verified"
+    },
+    {
+      "id": "antigravity-cli",
+      "title": "Antigravity headless mode",
+      "url": "https://antigravity.google/docs/cli/headless/",
+      "kind": "official-doc",
+      "license": "Reference only; not redistributed",
+      "revision": "local CLI 1.5.8 verified"
+    },
+    {
+      "id": "antigravity-skills",
+      "title": "Antigravity Agent skills",
+      "url": "https://antigravity.google/docs/skills",
+      "kind": "official-doc",
+      "license": "Reference only; not redistributed",
+      "revision": "live documentation"
+    },
+    {
+      "id": "agentskills",
+      "title": "Agent Skills specification",
+      "url": "https://agentskills.io/specification",
+      "kind": "specification",
+      "license": "Code Apache-2.0; documentation CC-BY-4.0; reference only",
+      "revision": "83021e2be457a9b6679148719c1f6074f0ad975e"
+    },
+    {
+      "id": "superpowers",
+      "title": "Superpowers verification-before-completion example",
+      "url": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion",
+      "kind": "vendored-example",
+      "license": "MIT",
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "license_file": "vendor/superpowers/LICENSE"
+    },
+    {
+      "id": "anthropic-web-testing",
+      "title": "Anthropic webapp-testing",
+      "url": "https://github.com/anthropics/skills/tree/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/webapp-testing",
+      "kind": "upstream-reference",
+      "license": "Apache-2.0; reference only",
+      "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579"
+    },
+    {
+      "id": "fastapi",
+      "title": "FastAPI testing",
+      "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+      "kind": "official-doc",
+      "license": "Repository MIT; reference only",
+      "revision": "5758a9c8347d911444dca97a55b708cc4a8de4f8"
+    },
+    {
+      "id": "pydantic",
+      "title": "Pydantic settings",
+      "url": "https://docs.pydantic.dev/latest/concepts/pydantic_settings/",
+      "kind": "official-doc",
+      "license": "Reference only; not redistributed",
+      "revision": "live documentation"
+    },
+    {
+      "id": "react",
+      "title": "React managing state",
+      "url": "https://react.dev/learn/managing-state",
+      "kind": "official-doc",
+      "license": "Documentation CC-BY-4.0; reference only",
+      "revision": "46a54e0592729712b7640308b53268e84fdc7c9f"
+    },
+    {
+      "id": "playwright",
+      "title": "Playwright best practices",
+      "url": "https://playwright.dev/docs/best-practices",
+      "kind": "official-doc",
+      "license": "Reference only; not redistributed",
+      "revision": "live documentation"
+    },
+    {
+      "id": "owasp-auth",
+      "title": "OWASP Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "kind": "official-doc",
+      "license": "CC-BY-SA-4.0; reference only",
+      "revision": "ef7070e672ad3791b6cbad20491a29b9abe01a82"
+    },
+    {
+      "id": "pytest",
+      "title": "pytest good practices",
+      "url": "https://docs.pytest.org/en/stable/explanation/goodpractices.html",
+      "kind": "official-doc",
+      "license": "Reference only; not redistributed",
+      "revision": "live documentation"
+    }
+  ]
+}
