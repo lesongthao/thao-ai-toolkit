@@ -24,6 +24,10 @@ description: Kỹ thuật nén, tối ưu hóa và triển khai mô hình Deep L
 | **Huấn Luyện Phân Tán Megatron & DeepSpeed** | `references/distributed-training-megatron-deepspeed.md` | Tensor/Pipeline Parallelism, DeepSpeed ZeRO-3, Bfloat16, FlashAttention-3 |
 | **Tối Ưu Nhân OpenAI Triton Python** | `references/triton-kernel-optimization.md` | Lập trình cấp khối Block-level, Memory Coalescing, Fused Softmax Attention |
 | **Phẫu Thuật Đồ Thị ONNX & Custom Plugin** | `references/onnx-graph-surgeon-and-custom-ops.md` | ONNX GraphSurgeon, cắt ghép node tùy biến, viết Plugin C++ cho TensorRT |
+| **Học Máy Dữ Liệu Bảng XGBoost & Optuna** | `references/classical-machine-learning-xgboost-optuna.md` | Tabular ML với Scikit-learn, XGBoost/LightGBM, Feature Engineering, Bayesian Optuna |
+| **Giám Sát Độ Lệch Dữ Liệu Data Drift & MLOps** | `references/data-drift-and-mlops-monitoring.md` | Kiểm định KS-Test phát hiện trôi dạt dữ liệu cảm biến, quản lý vòng đời mô hình MLflow |
+| **PyTorch Deep Learning & Tăng Tốc AMP** | `references/pytorch-deep-learning-internals-amp.md` | Custom Dataset/DataLoader pin_memory chống nghẽn I/O, Autocast Mixed Precision tiết kiệm 50% VRAM |
+| **Hàm Mất Mát Nâng Cao Focal Loss & LR Schedulers** | `references/advanced-loss-functions-and-schedulers.md` | Focal Loss trị mất cân bằng nhãn Class Imbalance, Cosine Annealing LR Warmup |
 
 ---
 

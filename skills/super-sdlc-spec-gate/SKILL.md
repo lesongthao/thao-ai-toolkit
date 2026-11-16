@@ -27,6 +27,9 @@ graph LR
 | :--- | :--- | :--- |
 | **Phát triển định hướng đặc tả OpenSpec** | `references/openspec-specification-driven-development.md` | Bản đề xuất Proposal, Design Spec, Ma trận kiểm thử tình huống biên và nghiệm thu |
 | **Kiểm chứng hình thức & Mô hình TLA+** | `references/formal-verification-and-tla-plus.md` | Chứng minh toán học đặc tính Safety & Liveness, triệt tiêu Deadlock hệ thống xe tự hành |
+| **Đóng gói Docker Multi-Stage tối ưu** | `references/docker-containerization-multi-stage.md` | Tách biệt Build/Runtime, tối ưu hóa kích thước image < 90MB, non-root user an toàn |
+| **Điều phối cụm dịch vụ Docker Compose** | `references/docker-compose-production-stack.md` | Phối hợp FastAPI + Postgres pgvector + Redis + ChromaDB, mạng bridge nội bộ, Healthcheck |
+| **Cấu hình GPU Passthrough NVIDIA Docker** | `references/nvidia-docker-gpu-passthrough.md` | NVIDIA Container Toolkit, GPU reservation, cấu hình shm-size cho PyTorch & TensorRT |
 
 ---
 
