@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "version": "2.0.0",
+  "name": "Thao AI Toolkit MCP Catalog",
+  "description": "Danh mục công cụ kết nối ngoài (Model Context Protocol - MCP) chuẩn hóa cho môi trường Windows, tối ưu cho AI, Nhúng, IoT, Computer Vision và Tự động hóa.",
+  "servers": {
+    "chrome-devtools": {
+      "name": "Chrome DevTools MCP",
+      "repository": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "category": "Testing & UI",
+      "description": "Điều khiển trình duyệt Chrome để chụp ảnh màn hình, kiểm tra giao diện Web Demo và đọc thông báo lỗi Console thời gian thực.",
+      "command": "npx",
+      "args": ["-y", "@chrome-devtools/mcp-server"],
+      "recommended_for": ["thao-web-ui", "super-computer-vision", "super-ai-agentic-rag"]
+    },
+    "playwright": {
+      "name": "Playwright MCP",
+      "repository": "https://github.com/microsoft/playwright-mcp",
+      "category": "Testing & Automation",
+      "description": "Tự động hóa kiểm thử web: click nút, điền form, kiểm tra luồng hoạt động của hệ thống từ đầu đến cuối (E2E).",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp-server"],
+      "recommended_for": ["thao-qa", "super-sdlc-spec-gate"]
+    },
+    "codebase-memory": {
+      "name": "Codebase Memory MCP",
+      "repository": "https://github.com/DeusData/codebase-memory-mcp",
+      "category": "Code Intelligence",
+      "description": "Quét nhanh mã nguồn dự án thành sơ đồ cấu trúc AST chỉ trong vài ms, giúp AI hiểu liên kết giữa các file mà không tốn context window.",
+      "command": "npx",
+      "args": ["-y", "codebase-memory-mcp"],
+      "recommended_for": ["super-agent-harness", "super-embedded-firmware"]
+    },
+    "notebooklm": {
+      "name": "NotebookLM MCP",
+      "repository": "https://github.com/google/notebooklm-mcp",
+      "category": "Research & Learning",
+      "description": "Kết nối với Google NotebookLM để nạp giáo trình VinUni, tài liệu datasheet vi điều khiển và tóm tắt kiến thức chuyên sâu.",
+      "command": "python",
+      "args": ["-m", "notebooklm_mcp"],
+      "recommended_for": ["thao-source-research", "super-ai-agentic-rag"]
+    },
+    "windows-computer-use": {
+      "name": "Windows Computer Use MCP",
+      "repository": "https://github.com/CursorTouch/Windows-MCP",
+      "category": "OS Automation",
+      "description": "Cho phép AI tương tác với giao diện Windows, chụp màn hình phần mềm nạp vi điều khiển (STM32CubeIDE, PlatformIO, Logic Analyzer).",
+      "command": "python",
+      "args": ["-m", "windows_mcp"],
+      "recommended_for": ["super-embedded-firmware", "super-iot-telemetry"]
+    },
+    "github": {
+      "name": "GitHub MCP",
+      "repository": "https://github.com/modelcontextprotocol/servers/tree/main/src/github",
+      "category": "DevOps & SCM",
+      "description": "Quản lý kho mã nguồn GitHub, tạo pull request, theo dõi issues và commit bài tập/dự án an toàn.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "recommended_for": ["super-sdlc-spec-gate", "thao-handoff"]
+    },
+    "sqlite-postgres": {
+      "name": "Database MCP (SQLite / Postgres)",
+      "repository": "https://github.com/modelcontextprotocol/servers/tree/main/src/postgres",
+      "category": "Database & Telemetry",
+      "description": "Truy vấn cơ sở dữ liệu cảm biến IoT, lưu trữ vector embeddings và kiểm tra schema ở chế độ an toàn chỉ đọc.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres"],
+      "recommended_for": ["super-iot-telemetry", "super-ai-agentic-rag"]
+    }
+  }
+}
