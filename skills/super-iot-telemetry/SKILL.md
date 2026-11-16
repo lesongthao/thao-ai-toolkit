@@ -14,6 +14,9 @@ description: Kỹ thuật xây dựng hệ thống IoT công nghiệp và cảm 
 | Nghiệp vụ IoT | Tài liệu Reference Nạp Vào | Điểm kỹ thuật mấu chốt |
 | :--- | :--- | :--- |
 | **MQTT Client chống rớt mạng & Lọc cảm biến** | `references/esp32-mqtt-telemetry.md` | Tự động kết nối lại khi mất mạng, lọc nhiễu trung vị Median Filter, JSON Telemetry |
+| **Lưu đệm Flash Offline & Đồng bộ bù** | `references/resilient-mqtt-offline-storage.md` | Nguyên tắc Offline-First, lưu hàng đợi LittleFS khi mất sóng, tự động flush khi có mạng |
+| **Cập nhật Firmware OTA Rollback an toàn** | `references/ota-dual-bank-rollback-safe.md` | Phân vùng 2 Bank (ota_0 / ota_1), tự động quay về bản cũ nếu sau 40s không ping được mạng |
+| **Định dạng Telemetry ThingsBoard & EMQX** | `references/thingsboard-emqx-telemetry-schema.md` | Đóng gói JSON chuẩn ts và values, QoS 1 tin cậy, xử lý lệnh điều khiển ngược RPC |
 
 ---
 

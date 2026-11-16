@@ -17,6 +17,9 @@ description: Kỹ thuật xây dựng pipeline thị giác máy tính và phân 
 | **Phát hiện & Theo dõi xe liên tục** | `references/object-detection-and-tracking.md` | ByteTrack liên kết bounding box, chống nhảy ID xe khi bị che khuất |
 | **Nhận diện biển số xe LPR & OCR** | `references/license-plate-and-ocr-pipeline.md` | Tiền xử lý CLAHE thích ứng ánh sáng, chuẩn hóa biển số Việt Nam từ đồ án 9.6 điểm |
 | **Động cơ cảnh báo thời gian thực & ROI** | `references/realtime-alert-and-incident-engine.md` | Hàng rào ảo Virtual Tripwire, phát hiện xâm nhập vùng cấm, bắn cảnh báo đa kênh |
+| **Hiệu chuẩn Camera & Đo khoảng cách mét** | `references/camera-calibration-perspective.md` | Ma trận phối cảnh Homography góc nhìn chim bay (Bird's Eye), đo khoảng cách xe theo mét |
+| **Kiểm tra khuyết tật ngoại quan Visual QA** | `references/defect-inspection-visual-qa.md` | Phát hiện vết trầy xước bề mặt sơn vỏ xe, trừ ảnh và lọc hình thái học Morphology |
+| **Đọc luồng Camera RTSP độ trễ siêu thấp** | `references/rtsp-zero-latency-streaming.md` | Ép bộ đệm BUFFERSIZE = 1, xả sạch khung hình trễ, tự kết nối lại khi mất sóng |
 
 ---
 

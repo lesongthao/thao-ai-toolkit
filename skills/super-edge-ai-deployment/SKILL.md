@@ -17,6 +17,9 @@ description: Kỹ thuật nén, tối ưu hóa và triển khai mô hình Deep L
 | **Huấn luyện mô hình & Fine-tuning** | `references/model-training-and-fine-tuning.md` | Transfer Learning YOLOv8/v11, Early Stopping chống Overfitting, LoRA tiết kiệm VRAM |
 | **Đo lường hiệu năng & Metrics** | `references/ml-benchmarking-and-metrics.md` | Đo mAP@50, IoU, Precision, Recall, F1-Score, phân vị độ trễ Latency P50/P95/P99 |
 | **Phát hiện bất thường & Đề xuất** | `references/anomaly-detection-and-recommendation.md` | Thuật toán Z-Score / 3-Sigma cho cảm biến thời gian thực, đề xuất ngắt rơ-le an toàn |
+| **Lượng tử hóa INT8 & Calibration Data** | `references/int8-ptq-calibration-dataset.md` | Post-Training Quantization (PTQ) với tập hiệu chuẩn 100 ảnh, sai số mAP dưới 1.5% |
+| **Tăng tốc GPU bằng NVIDIA TensorRT** | `references/tensorrt-engine-optimization.md` | Xây dựng TensorRT engine, kích hoạt FP16/INT8, tối ưu hóa suy luận camera < 15ms |
+| **Nhúng AI vi điều khiển TFLite Micro** | `references/tflite-micro-esp32-deployment.md` | Khởi tạo Tensor Arena tĩnh < 120KB trên ESP32-S3, kích hoạt tập lệnh SIMD ESP-NN |
 
 ---
 

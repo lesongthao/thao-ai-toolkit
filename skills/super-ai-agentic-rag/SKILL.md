@@ -19,6 +19,10 @@ description: Kỹ thuật phát triển hệ thống AI Agentic, RAG Pipeline v�
 | **Workflow Tác Tử & Máy Trạng Thái** | `references/agent-workflows-and-state-machine.md` | Chu trình đa bước, Finite State Machine, trần ngân sách vòng lặp, phối hợp Song Mã |
 | **Định Tuyến Ý Định Ngữ Nghĩa** | `references/semantic-intent-routing.md` | Phân loại câu hỏi kết hợp Rule-based Keywords và Cosine Similarity Embeddings |
 | **Chấm Điểm Tự Động Autograder** | `references/evaluation-and-autograder.md` | Đo lường Faithfulness, Answer Relevance, Context Precision theo chuẩn VinUni Day 03-04 |
+| **Phân Đoạn Semantic Chunking** | `references/semantic-chunking-and-metadata.md` | Tách văn bản theo biến thiên ngữ nghĩa, làm giàu metadata và khử trùng lặp ChromaDB |
+| **Biến Đổi Truy Vấn HyDE & Multi-Query** | `references/query-transformation-hyde-multi-query.md` | Sinh câu trả lời giả định HyDE và mở rộng truy vấn đa chiều tăng độ bao phủ Recall |
+| **Nén Ngữ Cảnh Context Compression** | `references/context-compression-and-rerank.md` | Cắt gọt 70% câu rườm rà, chống hiện tượng Lost in the Middle, tiết kiệm token LLM |
+| **Tự Sửa Sai Self-RAG & CRAG** | `references/self-rag-and-corrective-rag.md` | Đánh giá độ tự tin tài liệu, kích hoạt cơ chế từ chối trả lời Abstention khi thiếu căn cứ |
 
 ---
 

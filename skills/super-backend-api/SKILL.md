@@ -25,4 +25,7 @@ Bộ kỹ năng thiết kế, xây dựng và tối ưu hóa hệ thống Backen
 ## 3. Tài Liệu Tham Chiếu Sâu (Progressive References)
 | File Tham Chiếu | Nội Dung Chi Tiết |
 |:---|:---|
-| `references/fastapi-enterprise-architecture.md` | Cấu trúc thư mục dự án FastAPI chuẩn doanh nghiệp, Pydantic v2 và bảo mật JWT |
+| `references/fastapi-enterprise-architecture.md` | Cấu trúc thư mục dự án FastAPI chuẩn doanh nghiệp, Clean Architecture 3 tầng |
+| `references/pydantic-v2-validation-and-schemas.md` | Xác thực dữ liệu đầu vào Pydantic v2 chuẩn xác, chuẩn hóa biển số xe Việt Nam |
+| `references/jwt-auth-and-rbac-security.md` | Xác thực JWT Token và chốt chặn phân quyền theo vai trò (RBAC) Admin / Operator |
+| `references/websocket-realtime-streaming.md` | Kênh WebSocket hai chiều thời gian thực, quản lý ConnectionManager broadcast không nghẽn |

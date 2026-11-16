@@ -27,3 +27,5 @@ Bộ kỹ năng thiết kế, tối ưu hóa và vận hành cơ sở dữ liệ
 | File Tham Chiếu | Nội Dung Chi Tiết |
 |:---|:---|
 | `references/postgresql-prisma-bullmq.md` | Hướng dẫn tối ưu hóa PostgreSQL, viết schema Prisma chuẩn mực và cấu hình Redis BullMQ |
+| `references/sqlite-wal-concurrency-embedded.md` | Cấu hình SQLite chế độ WAL (Write-Ahead Logging), đọc ghi đa luồng bãi xe không khóa tệp |
+| `references/chromadb-vector-store-tuning.md` | Quản trị ChromaDB Persistent Client, cấu hình HNSW M/efConstruction và bộ lọc metadata |

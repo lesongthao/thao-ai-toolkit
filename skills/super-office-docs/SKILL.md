@@ -22,3 +22,5 @@ Bộ kỹ năng đọc hiểu, bóc tách và chuyển đổi tài liệu văn p
 | File Tham Chiếu | Nội Dung Chi Tiết |
 |:---|:---|
 | `references/markitdown-pdf-pipeline.md` | Hướng dẫn trích xuất tài liệu đa định dạng bằng MarkItDown và MinerU cho RAG Pipeline |
+| `references/pdf-table-and-formula-extraction.md` | Trích xuất bảng biểu đa trang và công thức toán học từ PDF datasheet sang Markdown |
+| `references/automated-excel-report-openpyxl.md` | Tự động hóa xuất báo cáo thống kê bãi xe và kiểm định ra Excel chuẩn Clean Bright |

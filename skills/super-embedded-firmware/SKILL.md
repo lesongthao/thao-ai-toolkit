@@ -17,6 +17,8 @@ description: Cẩm nang kỹ thuật hệ thống nhúng, lập trình vi điề
 | **Đồng bộ hóa tác vụ & Tránh Deadlock** | `references/freertos-task-synchronization.md` | Queue, Semaphore, Mutex, tránh Priority Inversion, Stack size allocation |
 | **Giao thức mạng ô tô CAN Bus 2.0B** | `references/can-bus-and-automotive-protocols.md` | Bộ thu phát TWAI trên ESP32 đọc dữ liệu xe điện VinFast, trở đầu cuối 120 ohm |
 | **Lọc nhiễu cảm biến Kalman 1D & DSP** | `references/sensor-filtering-kalman-dsp.md` | Bộ lọc Kalman 1 chiều siêu nhẹ khử nhiễu dao động cho góc nghiêng IMU, cảm biến |
+| **Tiết kiệm pin & Ngủ sâu Deep Sleep** | `references/low-power-deep-sleep-esp32.md` | Chế độ ngủ sâu dưới 10uA, đánh thức định kỳ bằng RTC Timer và ngắt nút bấm GPIO |
+| **Truyền thông UART & Bộ đệm vòng Ringbuffer** | `references/uart-dma-ringbuffer-protocols.md` | Triển khai Circular Buffer không đánh rơi byte khi nhận dữ liệu tốc độ cao baud 115200 |
 
 ---
 
