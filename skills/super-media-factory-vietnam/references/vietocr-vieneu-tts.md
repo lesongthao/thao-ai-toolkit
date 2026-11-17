@@ -1,5 +1,7 @@
 # Tích Hợp VietOCR & VieNeu-TTS Cho Đồ Án Tiếng Việt
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > Nguồn tham chiếu: [pbcquoc/vietocr](https://github.com/pbcquoc/vietocr) · [pnnbao97/VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS)  
 > Áp dụng thực tế: Xử lý tài liệu tiếng Việt, demo sản phẩm thực chiến
 

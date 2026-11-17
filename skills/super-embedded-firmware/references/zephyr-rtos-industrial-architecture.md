@@ -1,5 +1,7 @@
 # Cẩm Nang Hệ Điều Hành Nhúng Công Nghiệp Zephyr RTOS
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Hệ điều hành thời gian thực Zephyr (Zephyr RTOS):** Là hệ điều hành nhúng mã nguồn mở của Linux Foundation, được thiết kế cho các thiết bị công nghiệp siêu nhỏ với yêu cầu bảo mật và an toàn tối đa.
 - **Ẩn dụ đời sống:** Nếu FreeRTOS giống như một chiếc xe máy đơn giản dễ độ nhưng thiếu trang bị, thì Zephyr RTOS giống như một chiếc xe hơi châu Âu hiện đại: có sẵn hệ thống dây điện quy chuẩn (Device Tree), công tắc tùy biến (Kconfig), và chuẩn bị sẵn túi khí bảo vệ an toàn.

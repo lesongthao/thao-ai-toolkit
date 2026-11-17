@@ -1,5 +1,7 @@
 # Lượng Tử Hóa INT8 Sau Huấn Luyện (PTQ) & Tập Hiệu Chuẩn (Calibration Dataset)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Nén kích thước mô hình Deep Learning giảm 4 lần (ví dụ từ 20MB xuống 5MB) và tăng tốc suy luận gấp 2-3 lần trên CPU/Edge AI bằng lượng tử hóa số nguyên 8-bit mà không làm tụt độ chính xác mAP.
 
 ---

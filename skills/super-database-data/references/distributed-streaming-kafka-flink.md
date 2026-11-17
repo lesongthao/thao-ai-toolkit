@@ -1,5 +1,7 @@
 # Cẩm Nang Xử Lý Dòng Dữ Liệu Phân Tán (Kafka & Flink)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Hệ thống xử lý dòng dữ liệu (Real-time Stream Processing):** Khả năng tiếp nhận, xử lý và phân tích hàng triệu gói tin dữ liệu cảm biến đo xa mỗi giây ngay khi sự kiện vừa xảy ra mà không cần chờ lưu xuống đĩa cứng.
 - **Ẩn dụ đời sống:** Xử lý lô (Batch Processing) giống như việc gom rác cả tuần rồi mới đem đi xử lý một lần; Xử lý dòng (Stream Processing) giống như một dòng sông cuộn chảy liên tục qua một nhà máy thủy điện: nước chảy đến đâu thì turbin phát điện ngay đến đó.

@@ -1,5 +1,7 @@
 # Định Tuyến Ý Định Ngữ Nghĩa (Semantic Intent Routing)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Nhận diện chính xác mục đích câu hỏi của người dùng bằng sự kết hợp giữa so khớp từ khóa quy tắc *(Rule-based Keywords)* và độ tương đồng ngữ nghĩa *(Cosine Similarity Embeddings)*, từ đó kích hoạt đúng công cụ hoặc tác tử chuyên biệt.
 
 ---

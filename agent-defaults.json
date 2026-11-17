@@ -1,0 +1,6 @@
+{
+  "codex_model": "gpt-6.1-sol",
+  "codex_reasoning_effort": "high",
+  "antigravity_model": "gemini-3.8-flash-high",
+  "antigravity_effort": "high"
+}

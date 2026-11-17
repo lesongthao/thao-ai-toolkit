@@ -1,5 +1,7 @@
 # Đo Lường Hiệu Năng Mô Hình Học Máy (ML Benchmarking & Evaluation Metrics)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Định lượng độ chính xác toán học (mAP, IoU, Precision, Recall, F1-Score) và hiệu năng phần cứng thực tế (Độ trễ Latency P95/P99, Tốc độ khung hình FPS, Bộ nhớ RAM/VRAM tiêu thụ).
 
 ---

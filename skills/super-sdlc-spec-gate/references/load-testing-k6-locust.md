@@ -1,5 +1,7 @@
 # Cẩm Nang Kiểm Thử Tải & Sức Chịu Đựng (k6 & Locust)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Kiểm thử tải (Load Testing & Stress Testing):** Giả lập hàng ngàn người dùng ảo (Virtual Users - VUs) đồng thời gửi yêu cầu vào hệ thống để tìm ra giới hạn chịu đựng tối đa và điểm nghẽn cổ chai (Bottleneck).
 - **Ẩn dụ đời sống:** Giống như thử tải một cây cầu mới xây: cho 100 chiếc xe tải chở đầy đất đá cùng chạy lên cầu để đo độ võng; nếu cầu vẫn vững chắc thì xe con chạy qua hàng ngày sẽ an toàn tuyệt đối.

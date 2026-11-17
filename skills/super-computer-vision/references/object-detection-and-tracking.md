@@ -1,5 +1,7 @@
 # Phát Hiện & Theo Dõi Đối Tượng Thời Gian Thực (Object Detection & ByteTrack)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Nhận diện và theo dõi liên tục các đối tượng (xe hơi, xe máy, người đi bộ) trong luồng video mà không bị nhảy ID khi vật thể bị che khuất tạm thời hoặc di chuyển nhanh.
 
 ---

@@ -53,7 +53,7 @@ def load_manifest(target: Path) -> dict:
     return data
 
 
-def source_snapshot(source: Path) -> dict[str, dict[str, bytes]]:
+def source_snapshot(source: Path, selected: set[str] | None = None) -> dict[str, dict[str, bytes]]:
     if not source.is_dir():
         raise ValueError(f"Không có thư mục nguồn: {source}")
     reject_symlinks(source)
@@ -61,6 +61,8 @@ def source_snapshot(source: Path) -> dict[str, dict[str, bytes]]:
     for folder in sorted(source.iterdir()):
         reject_symlinks(folder)
         if not folder.is_dir():
+            continue
+        if selected is not None and folder.name not in selected:
             continue
         metadata = folder / "SKILL.md"
         if not metadata.is_file():
@@ -90,7 +92,8 @@ def source_snapshot(source: Path) -> dict[str, dict[str, bytes]]:
     return snapshot
 
 
-def prepare(root: Path, target: Path) -> tuple[list[tuple[Path, bytes]], dict, list[dict[str, str]]]:
+def prepare(root: Path, target: Path, selected: set[str] | None = None
+            ) -> tuple[list[tuple[Path, bytes]], dict, list[dict[str, str]]]:
     root, target = root.absolute(), target.absolute()
     source = root / "skills"
     reject_symlinks(source)
@@ -100,7 +103,7 @@ def prepare(root: Path, target: Path) -> tuple[list[tuple[Path, bytes]], dict, l
         raise ValueError("Thư mục nguồn và đích không được trùng hoặc lồng nhau")
     if target.exists() and not target.is_dir():
         raise ValueError("Đích phải là thư mục")
-    snapshot = source_snapshot(source)
+    snapshot = source_snapshot(source, selected)
     manifest = load_manifest(target)
     changes, actions = [], []
     for name, files in snapshot.items():
@@ -144,10 +147,13 @@ def prepare(root: Path, target: Path) -> tuple[list[tuple[Path, bytes]], dict, l
 def apply_changes(changes: list[tuple[Path, bytes]]) -> None:
     """Stage trước, rồi thay từng tệp nguyên tử; không phải transaction nhiều tệp."""
     staged = []
+    originals = {}
+    replaced = []
     try:
         for destination, data in changes:
             destination.parent.mkdir(parents=True, exist_ok=True)
             reject_symlinks(destination)
+            originals[destination] = destination.read_bytes() if destination.exists() else None
             fd, temp_name = tempfile.mkstemp(prefix=".thao-sync-", dir=destination.parent)
             temp_path = Path(temp_name)
             staged.append((temp_path, destination))
@@ -158,15 +164,40 @@ def apply_changes(changes: list[tuple[Path, bytes]]) -> None:
         for temporary, destination in staged:
             reject_symlinks(destination)
             os.replace(temporary, destination)
+            replaced.append(destination)
+    except OSError:
+        # Khôi phục lỗi có thể bắt được; không cam kết chống mất điện giữa nhiều tệp.
+        for destination in reversed(replaced):
+            original = originals[destination]
+            if original is None:
+                destination.unlink(missing_ok=True)
+            else:
+                destination.write_bytes(original)
+        raise
     finally:
         for temporary, _ in staged:
             temporary.unlink(missing_ok=True)
 
 
-def sync(root: Path, target: Path, apply: bool = False) -> dict:
-    changes, manifest, actions = prepare(root, target)
+def sync(root: Path, target: Path, apply: bool = False,
+         selected: set[str] | None = None) -> dict:
+    changes, manifest, actions = prepare(root, target, selected)
     if apply:
-        apply_changes(changes)
+        target.mkdir(parents=True, exist_ok=True)
+        lock = target / ".thao-sync.lock"
+        reject_symlinks(lock)
+        try:
+            handle = lock.open("x", encoding="utf-8")
+        except FileExistsError as exc:
+            raise ValueError("Có lượt sync khác hoặc khóa cũ; kiểm tra trước khi chạy lại") from exc
+        try:
+            with handle:
+                handle.write(str(os.getpid()))
+                handle.flush()
+                changes, manifest, actions = prepare(root, target, selected)
+                apply_changes(changes)
+        finally:
+            lock.unlink(missing_ok=True)
     return {
         "ok": True,
         "mode": "apply" if apply else "dry-run",
@@ -184,9 +215,14 @@ def main() -> int:
     parser.add_argument("--target-dir", type=Path, required=True)
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--pack", action="append", help="Chọn gói; có thể lặp, luôn kèm core")
     args = parser.parse_args()
     try:
-        result = sync(args.root, args.target_dir, args.apply)
+        try:
+            from .packs import select_skills
+        except ImportError:
+            from packs import select_skills
+        result = sync(args.root, args.target_dir, args.apply, select_skills(args.root, args.pack))
     except (OSError, ValueError) as exc:
         result = {"ok": False, "error": str(exc), "mode": "apply" if args.apply else "dry-run"}
     if args.json:

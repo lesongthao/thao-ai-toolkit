@@ -1,5 +1,7 @@
 # Cẩm Nang Điều Phối Cụm Kubernetes & Đóng Gói Helm Charts
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Hệ thống điều phối Kubernetes (K8s Orchestration):** Nền tảng tự động hóa việc triển khai, mở rộng quy mô (Scaling) và quản lý hàng trăm container ứng dụng trên cụm máy chủ vật lý.
 - **Ẩn dụ đời sống:** Docker giống như một chiếc container chở hàng; Kubernetes là toàn bộ cảng biển quốc tế: tự động điều động cần cẩu bốc dỡ, xếp container vào đúng kho bãi, và tự động thay thế ngay một container mới nếu container cũ bị hỏng hóc.

@@ -1,34 +1,66 @@
-# Kết quả kiểm tra — 2026-11-14
+# Kết quả kiểm tra 0.2.0 — 2026-11-17
 
-## Kết quả cuối của lượt xây dựng
+## Đã thực hiện trên bản nâng cấp
+| Kiểm tra | Kết quả |
+| --- | --- |
+| python -X utf8 -B -m unittest discover -s tests -q | 52 ca: 50 đạt, 2 bỏ qua do Windows không cho tạo symlink; mã thoát 0 |
+| tools/audit.py --root . | Đạt: 27 skill, links/code-span reference, cú pháp/giới hạn Python, nguồn và danh mục |
+| Đồng bộ vào thư mục tạm | 153 tệp (152 tệp skill/reference + manifest); lần hai actions=[] |
+| tools/sync_skills.py --pack core (dry-run) | Chỉ chọn 6 skill lõi; chưa ghi đích |
+| tools/workflow.py với tasks/example-workflow.json | Preview hợp đồng hợp lệ, chưa gọi model hoặc checks |
 
-| Kiểm tra | Kết quả và phạm vi |
-|---|---|
-| python -X utf8 -B -m unittest discover -s tests -v | 33 ca: 31 đạt, 2 bỏ qua do Windows không cho tạo symlink thật |
-| Ruff 0.17.5 trên tools/ và tests/ | All checks passed; không cài package toàn máy |
-| tools/audit.py --root . --json | ok=true, 8 skill, không lỗi cấu trúc/link/cú pháp/registry |
-| quick_validate.py của skill-creator | Cả 8 skill hợp lệ; dùng -X utf8 để validator đọc tiếng Việt đúng trên Windows |
-| Sync áp dụng vào .agents/skills | 16 tệp skill/reference và 1 manifest đã ghi |
-| Sync chạy lại | actions=[]; không thay đổi tệp |
-| Doctor | Python 3.12.10, Git 2.56.0.windows.4, Node 26.13.1, Codex 0.169.0, agy 1.5.9 ở lần kiểm tra cuối |
-| Antigravity CLI thực | Một lượt ngắn hoàn tất, có response và exit 0 |
-| Codex CLI thực | Đọc response Antigravity làm context và trả nhận xét, exit 0 |
+Các ca mới thực sự kiểm hành vi: traversal, ghi đè, thiếu SKILL, URL không hợp lệ,
+reference code-span hỏng, gói thiếu skill, khóa sync, phục hồi lỗi ghi, hợp đồng tự sửa,
+checks lỗi, model lỗi, thiếu artifact, sửa ngoài scope, review sai/hết vòng.
+Các check subprocess trong test có chạy thực và đối chiếu mã thoát.
+Agent trong test workflow là mô phỏng; không giả định model luôn làm đúng.
 
-Công cụ offline không cần credentials. Các lượt CLI thực dùng phiên đăng nhập sẵn có và hạn mức của người dùng sau phê duyệt đúng lệnh.
-Chi tiết trao đổi, lần OS chặn CLI và lần timeout thật có trong [báo cáo CLI](AGENT-EXCHANGE-RESULTS.md).
+## Chưa kiểm chứng
+- Đã chạy trọn một task ví dụ trên hai backend thật; chưa đánh giá task lớn.
+- Chưa chạy camera/phần cứng/YOLO, chưa đo FPS hoặc độ chính xác.
+- Chưa xác minh toàn bộ nội dung/nguồn của 125 references; xem reference-index.json.
+- Chưa cài/chạy các mục MCP. Hai lệnh package và repo GitHub đã đối chiếu tài liệu chính thức.
+- Chưa chạy CI trên GitHub/Linux. Tệp workflow CI mới được chuẩn bị.
+- Ruff chưa cài trong môi trường này nên chưa chạy lint; không coi audit là thay thế lint.
 
-## Review và sửa lỗi
+## Giới hạn vận hành
+Scope phát hiện sau khi ghi, không ngăn hành động ở cấp OS. Thư mục runtime bị loại khỏi snapshot.
+Checks là lệnh đáng tin do người vận hành khai báo; chạy task không tin cậy có thể gây hại.
+Khóa không chặn IDE bên ngoài; phải bảo đảm một người sửa cùng tệp.
+Sync phục hồi lỗi bắt được, chưa chống mất điện giữa nhiều tệp.
+Secret scanner chỉ nhận một số mẫu; log cục bộ không tự an toàn vì được Git bỏ qua.
+Timeout/max_rounds không phải trần chi phí cứng.
 
-Reviewer nguồn kiểm chứng license/revision bằng GitHub connector.
-Reviewer code độc lập kiểm tra tooling/skills, sau đó tìm ra ba lỗi trong công cụ nối CLI.
-Đã sửa và thêm ca hồi quy cho: đường dẫn bí mật viết hoa trên Windows, tool soft-denial trong stdout và lỗi taskkill.
-Thêm kiểm tra transcript sinh trong .runs không bị coi là tài liệu nguồn, trong khi Python lỗi nằm trong skill vẫn bị audit phát hiện.
-Không đổi toàn bộ test thành PASS: hai ca symlink thật vẫn SKIP. Có kiểm tra mô phỏng nhánh chặn symlink.
+## Kiểm tra sau áp dụng
+Lần áp dụng đầu audit quét cả .upgrade-backups và báo lỗi từ tài liệu cũ; unit tests vẫn đạt.
+Đã sửa loại trừ backup ở gốc, thêm hồi quy xác nhận thư mục cùng tên nằm trong skill vẫn được kiểm tra.
+Bản sửa đã chạy 52 ca: 50 đạt, 2 bỏ qua; audit đạt trước khi áp dụng bổ sung.
 
-## Giới hạn
-- Skill chưa có benchmark so sánh năng suất hoặc chi phí trên nhiều dự án.
-- Sync thay từng tệp; chưa phải transaction nhiều tệp và chưa khóa hai tiến trình đồng thời.
-- Bộ nhận diện secret và parser Markdown/YAML là subset được mô tả trong tài liệu.
-- Không đánh giá kết quả phát hiện sự kiện camera, triển khai production hay thông tin cá nhân thật.
-- Mỗi lượt CLI chỉ là phản hồi kỹ thuật; result.json vẫn verified=false. Bằng chứng nghiệm thu do các kiểm tra ở bảng trên cung cấp.
-- Preview mặc định và timeout không tạo giới hạn cứng về token/chi phí của nhà cung cấp.
+## Workflow thật — 2026-11-17
+- Run: .runs/EXAMPLE-WORKFLOW-9fc7031c.
+- Codex plan → Antigravity implement → unittest ví dụ → Codex review.
+- Kết quả: DONE, verified=true, 1 vòng; chỉ sửa examples/generated/hello.py.
+- Check exit 0; reviewer trả decision=approved, findings=[].
+- Đồng bộ .agents của toolkit: 145 tệp cập nhật, preview sau đó actions=[].
+- Antigravity báo input_tokens=37535, output_tokens=2098, total_tokens=39633;
+  đây là usage một lượt do CLI trả về, chưa phải tổng tiền hay tổng hai CLI.
+- Kết quả chứng minh một nhiệm vụ nhỏ trên máy này, không bảo đảm mọi task/model.
+- Audit tại toolkit gốc sau task: đạt 27 skill.
+# Kiểm chứng mở rộng toàn AI_Workspace — 18/11/2026
+
+Thực hiện trên bản staging trước khi cập nhật toolkit dùng chung:
+
+- Unittest: 67 bài, 65 đạt và 2 bài symlink bị bỏ qua do quyền Windows.
+- Audit: ok=true, errors=[]; sync dry-run: ok=true, files_changed=0.
+- Thử hai AI thật trên dự án mẫu riêng: Codex GPT-6.1 Sol high lập kế hoạch,
+  Antigravity Gemini 3.8 Flash high tạo duy nhất demo.py, kiểm thử thật qua và
+  Codex review chấp nhận. Kết quả DONE, verified=true sau 1 vòng.
+- Hồi quy mô phỏng kiểm tra pinned models cho hai project root, check_cwd,
+  chặn workflow lồng, từ chối quyền và chuẩn hóa lệnh Windows.
+
+Bằng chứng live lưu cục bộ trong dự án Lab 9:
+`.workspace-rollout/demo-project/.runs/WORKSPACE-LIVE-DEMO-*/result.json`.
+Đây là ví dụ nhỏ chứng minh đường thực thi; chưa chứng minh chất lượng trên
+mọi dự án hoặc mọi loại tác vụ. Các bài kiểm thử của từng dự án vẫn cần được
+chọn riêng.
+

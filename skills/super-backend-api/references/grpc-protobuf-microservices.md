@@ -1,5 +1,7 @@
 # Cẩm Nang Giao Tiếp Vi Dịch Vụ Siêu Tốc gRPC & Protocol Buffers
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Gọi hàm từ xa của Google (gRPC - Google Remote Procedure Call):** Chuẩn giao tiếp nhị phân siêu tốc hoạt động trên nền giao thức HTTP/2, cho phép ứng dụng này gọi trực tiếp hàm của một ứng dụng khác trên máy chủ khác giống như đang gọi hàm nội bộ.
 - **Đệm giao thức (Protocol Buffers - Protobuf):** Định dạng tuần tự hóa dữ liệu nhị phân cực nhỏ gọn của Google, thay thế hoàn toàn cho văn bản JSON cồng kềnh.

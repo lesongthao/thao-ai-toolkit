@@ -1,5 +1,7 @@
 # Cẩm Nang Tác Tử Tự Phản Tư & Sửa Lỗi (Reflexion & LATS Agents)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Tác tử tự phản tư (Reflection Agent):** Cơ chế giúp mô hình AI tự xem lại kết quả vừa tạo ra của mình, phát hiện chỗ sai sót và tự sửa lại trước khi đưa cho người dùng.
 - **Cây tìm kiếm tác tử ngôn ngữ (Language Agent Tree Search - LATS):** Kết hợp khả năng suy luận của LLM với thuật toán tìm kiếm cây Monte Carlo (MCTS), cho phép Agent thử nghiệm nhiều phương án trong đầu, chấm điểm từng bước và chỉ chọn lộ trình tối ưu nhất.

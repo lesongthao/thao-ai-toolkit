@@ -1,5 +1,7 @@
 # Kiến Trúc Ứng Dụng Di Động Đa Nền Tảng (Expo & React Native)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > Nguồn tham chiếu: [expo/expo](https://github.com/expo/expo) · [jsuarezruiz/mobile-dev-mcp-server](https://github.com/jsuarezruiz/mobile-dev-mcp-server)  
 > Mục tiêu: Phát triển ứng dụng iOS/Android nhanh chóng, mượt mà và ổn định
 

@@ -1,5 +1,7 @@
 # Nén Ngữ Cảnh (Context Compression) & Tái Xếp Hạng Bằng Reranker
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Cắt gọt 70% các câu văn rườm rà trong tài liệu truy xuất ra, chỉ giữ lại các câu trực tiếp trả lời câu hỏi, giúp tiết kiệm token đầu vào LLM và chống hiện tượng AI bị "lạc lối ở giữa" *(Lost in the Middle)*.
 
 ---

@@ -1,5 +1,7 @@
 # Cập Nhật Firmware Từ Xa (OTA) An Toàn Với Cơ Chế Tự Động Lùi Bản (Rollback)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Nạp phần mềm từ xa qua Wi-Fi cho hàng trăm thiết bị IoT / trạm sạc VinFast mà không bao giờ sợ bị "biến thành cục gạch" *(Bricked)* nếu bản firmware mới bị lỗi logic hoặc treo mạng.
 
 ---

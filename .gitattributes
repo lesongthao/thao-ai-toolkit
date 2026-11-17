@@ -1,0 +1,6 @@
+# Keep skill files, fixtures and Python scripts byte-identical across Windows and Linux
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.svg text eol=lf
+*.pdf binary

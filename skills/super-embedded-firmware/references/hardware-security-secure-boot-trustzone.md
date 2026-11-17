@@ -1,5 +1,7 @@
 # Cẩm Nang Bảo Mật Phần Cứng & Khởi Động An Toàn (Secure Boot)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Khởi động an toàn (Secure Boot):** Chuỗi tin cậy phần cứng (Root of Trust) đảm bảo chỉ có firmware đã được ký số bằng khóa bí mật của nhà sản xuất mới được phép chạy trên vi điều khiển.
 - **ARM TrustZone-M:** Phân chia chip vi điều khiển thành hai thế giới vật lý riêng biệt: Thế giới an toàn (Secure World - nơi giữ khóa mật mã và bộ giải mã) và Thế giới thông thường (Non-Secure World - nơi chạy ứng dụng người dùng và kết nối mạng).

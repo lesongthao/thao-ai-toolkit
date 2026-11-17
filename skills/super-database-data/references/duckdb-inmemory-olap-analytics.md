@@ -1,5 +1,7 @@
 # Cẩm Nang Phân Tích Dữ Liệu Bảng Siêu Tốc Bằng DuckDB
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **DuckDB (SQLite dành cho phân tích dữ liệu lớn - OLAP):** Động cơ cơ sở dữ liệu phân tích dạng cột (Columnar Database) nhúng trực tiếp trong bộ nhớ RAM, cho phép truy vấn hàng chục triệu bản ghi dữ liệu chỉ trong vài mili-giây mà không cần dựng cụm server phức tạp.
 - **Ẩn dụ đời sống:** SQLite lưu dữ liệu theo từng hàng (tốt cho việc thêm xóa từng xe một cách nhanh chóng); DuckDB lưu dữ liệu theo từng cột: khi cần tính "trung bình thời gian đỗ của 1 triệu lượt xe", DuckDB chỉ quét đúng duy nhất cột thời gian mà không cần đọc tên xe, biển số hay ảnh chụp, giúp tốc độ nhanh gấp 100 lần.

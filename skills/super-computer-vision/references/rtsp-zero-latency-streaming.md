@@ -1,5 +1,7 @@
 # Đọc Luồng Camera IP RTSP Độ Trễ Siêu Thấp (Zero-Latency RTSP)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Kết nối và giải mã luồng video RTSP từ các camera an ninh công nghiệp (Hikvision, Dahua, Camera trạm sạc VinFast) với độ trễ tối thiểu (< 50ms) bằng GStreamer và cơ chế bỏ rơi khung hình trễ (Drop Old Frames).
 
 ---

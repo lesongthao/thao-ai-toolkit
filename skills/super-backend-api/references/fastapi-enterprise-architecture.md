@@ -1,5 +1,7 @@
 # Kiến Trúc Dự Án FastAPI Chuẩn Sản Xuất (Clean Architecture)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > Nguồn tham chiếu: [tiangolo/fastapi](https://github.com/tiangolo/fastapi) · [pydantic/pydantic](https://github.com/pydantic/pydantic)  
 > Mục tiêu: Xây dựng hệ thống Backend ổn định, dễ bảo trì và chịu tải cao
 

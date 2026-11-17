@@ -1,5 +1,7 @@
 # Cẩm Nang Học Máy Dữ Liệu Bảng & Tối Ưu Siêu Tham Số (XGBoost & Optuna)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Học máy cổ điển cho dữ liệu bảng (Tabular Machine Learning):** Với các bài toán dữ liệu dạng bảng có cấu trúc (ví dụ: lịch sử cảm biến nhiệt độ, nhật ký xe ra vào bãi đỗ, phân tích lỗi thiết bị), các thuật toán Cây quyết định tăng cường (Gradient Boosted Trees như XGBoost, LightGBM) vượt trội hơn hẳn Deep Learning cả về tốc độ lẫn độ chính xác.
 - **Tối ưu hóa siêu tham số kiểu Bayes (Bayesian Optimization with Optuna):** Thay vì mò mẫm thử nghiệm ngẫu nhiên (Random Search) hoặc vét cạn mù quáng (Grid Search), Optuna học từ các lần thử thất bại trước đó để dự đoán vùng không gian siêu tham số nào có xác suất thành công cao nhất.

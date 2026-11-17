@@ -1,5 +1,7 @@
 # Cẩm Nang Huấn Luyện Phân Tán Mô Hình Lớn (Megatron & DeepSpeed)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Huấn luyện phân tán (Distributed Training):** Chia sẻ khối lượng tính toán khổng lồ của mô hình AI hàng chục tỷ tham số ra hàng trăm card đồ họa GPU liên kết qua mạng tốc độ cao (InfiniBand / RoCE).
 - **Ẩn dụ đời sống:** Một cuốn bách khoa toàn thư nặng 100kg không thể nhét vừa vào ba lô của một người (tràn bộ nhớ VRAM). Ta phải xé cuốn sách thành nhiều tập nhỏ, giao cho 8 người mang vác cùng lúc và đồng bộ thông tin qua bộ đàm.

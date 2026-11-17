@@ -1,5 +1,7 @@
 # Xác Thực JWT & Phân Quyền Vai Trò (RBAC) Trong FastAPI
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Bảo vệ hệ thống API bằng mã thông báo JSON Web Token (JWT), phân quyền chi tiết theo vai trò *(RBAC - Role-Based Access Control)*: Người quản trị (Admin), Nhân viên trực ca (Operator), và Khách hàng (User).
 
 ---
@@ -27,7 +29,8 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 import jwt
 
 security = HTTPBearer()
-SECRET_KEY = "CHUOI_BI_MAT_KHONG_BAO_GIO_DE_LO_RA_NGOAI"
+import os
+SECRET_KEY = os.environ["JWT_SECRET_KEY"]
 ALGORITHM = "HS256"
 
 

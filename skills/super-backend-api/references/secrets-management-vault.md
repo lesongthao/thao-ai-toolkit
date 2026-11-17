@@ -1,5 +1,7 @@
 # Cẩm Nang Quản Lý Khóa Bí Mật & Mã Hóa HashiCorp Vault
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Quản lý thông tin mật (Secrets Management):** Giải pháp tập trung hóa việc lưu trữ, kiểm soát truy cập và luân chuyển (Rotation) các API Keys, mật khẩu cơ sở dữ liệu và chứng chỉ mã hóa.
 - **Ẩn dụ đời sống:** Giống như két sắt thông minh trong ngân hàng: thay vì mỗi nhân viên cầm một chiếc chìa khóa riêng (dễ bị rơi mất hoặc sao chép trộm), toàn bộ chìa khóa được cất vào két sắt trung tâm; mỗi khi cần dùng, két sắt chỉ cấp một chiếc thẻ tạm thời tự hủy sau 1 giờ.

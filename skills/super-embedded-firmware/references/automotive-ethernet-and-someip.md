@@ -1,5 +1,7 @@
 # Mạng Ethernet Ô Tô (100BASE-T1) & Giao Thức Dịch Vụ SOME/IP
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Nắm vững mạng Ethernet trên ô tô hiện đại (VinFast VF8/VF9) truyền dữ liệu camera và cảm biến tốc độ cao $100\text{Mbps} - 1\text{Gbps}$ trên 1 cặp dây xoắn đôi duy nhất và giao thức SOME/IP *(Scalable service-Oriented MiddlewarE over IP)*.
 
 ---

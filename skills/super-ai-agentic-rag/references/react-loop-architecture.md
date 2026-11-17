@@ -1,5 +1,7 @@
 # Kiến Trúc Vòng Lặp ReAct Tự Chủ & Đánh Giá Chất Lượng Agent
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > Kế thừa từ thực nghiệm: VinUni Day 04 (ReAct Loop Agent, 99.77/100 điểm)  
 > Mục tiêu: Tự code vòng lặp Agent bằng Python thuần, xử lý timeout, tracing và đánh giá tự động qua Judge Model
 

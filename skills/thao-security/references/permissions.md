@@ -1,5 +1,7 @@
 # Mẫu bảng quyền và kiểm chứng
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 Lập bảng resource x action x role: xem camera, đọc ảnh cảnh báo, xác nhận, phê duyệt escalation, thay luật, xem nhật ký.
 Các quyền cụ thể phải được chốt theo yêu cầu; không tự suy ra mọi quản lý đều được làm mọi việc.
 Tách actor do server xác thực khỏi dữ liệu người dùng gửi.

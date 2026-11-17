@@ -1,5 +1,7 @@
 # Cẩm Nang Đóng Gói Docker Tối Ưu Đa Tầng (Multi-Stage Dockerfile)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Đóng gói Docker (Containerization):** Đóng gói toàn bộ ứng dụng, thư viện phụ thuộc và môi trường chạy vào một chiếc "thùng hàng tiêu chuẩn" (Container), đảm bảo chạy đồng nhất trên mọi máy chủ mà không sợ lỗi "trên máy tôi vẫn chạy bình thường".
 - **Kỹ thuật xây dựng đa tầng (Multi-Stage Build):** Tách biệt quy trình xây dựng làm 2 giai đoạn:

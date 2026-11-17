@@ -1,5 +1,7 @@
 # Kỷ Luật Trực Diện & Loại Bỏ Văn Phong Lan Man (Output Discipline)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Buộc câu trả lời của AI luôn đi thẳng vào kết quả, cấu trúc gạch đầu dòng rõ ràng, giải thích cặn kẽ bản chất nhưng tuyệt đối không dùng từ ngữ rào đón, sáo rỗng hay lan man.
 
 ---

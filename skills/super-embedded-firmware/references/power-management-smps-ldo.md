@@ -1,5 +1,7 @@
 # Thiết Kế Khối Nguồn Hạ Áp: Nguồn Xung (SMPS Buck) vs. Nguồn Tuyến Tính (LDO)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Tính toán và thiết kế hệ thống cấp nguồn điện áp ổn định, hiệu suất cao (>90%) cho chip xử lý AI và vi điều khiển từ nguồn ắc-quy 12V/24V xe hơi hoặc cổng USB 5V.
 
 ---

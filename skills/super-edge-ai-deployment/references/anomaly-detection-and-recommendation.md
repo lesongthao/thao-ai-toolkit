@@ -1,5 +1,7 @@
 # Phát Hiện Bất Thường Cảm Biến (Anomaly Detection) & Đề Xuất Hành Động
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Phát hiện sớm các dấu hiệu hỏng hóc của động cơ xe, trạm pin, hoặc cảm biến IoT bằng thuật toán học máy không giám sát (Isolation Forest / Statistical Z-Score) và tự động đưa ra đề xuất xử lý tối ưu.
 
 ---

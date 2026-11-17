@@ -1,5 +1,7 @@
 # Cẩm Nang Ghép Nối Phần Cứng ESP32 & Arduino Uno Chuẩn Xác
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Dành riêng cho bàn làm việc kỹ sư:** Hướng dẫn kết nối chân GPIO, nguồn điện, chống cháy chip và code mẫu tối ưu trên ESP32-WROOM và Arduino Uno.
 
 ---

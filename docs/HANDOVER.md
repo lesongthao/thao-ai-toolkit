@@ -1,22 +1,11 @@
-# Bàn giao toolkit
+# Bàn giao 0.2.0
+- Task ID: TOOLKIT-UPGRADE-002.
+- Mục tiêu: dùng chung, gói tùy chọn, học/làm việc và tự động hóa có kiểm chứng.
+- Người triển khai: Codex, theo yêu cầu cải tiến diện rộng.
+- Git base ban đầu: 871cf6e; working tree sạch lúc bắt đầu.
+- Phạm vi: tài liệu, skills, profiles, packs, tools, tests, ví dụ, CI.
+- Trạng thái: DONE (đã áp dụng và qua kiểm tra offline). Kết quả nghiệm thu thực tế ở VALIDATION.md.
+- Không sửa plugin toàn máy, không commit/push/deploy.
+- Một bên sửa cùng tệp mỗi thời điểm; người nhận đọc lại task và kiểm bằng chứng.
 
-## Trạng thái
-Bản 0.1.0 đã có artifacts và trao đổi CLI thật; kết quả chi tiết và giới hạn trong docs/VALIDATION.md.
-
-## Phân công
-- Codex hiện tại: đặc tả, skill và references, công cụ nối CLI, tích hợp, kiểm tra.
-- Worker Codex tooling: audit, sync, doctor và unit tests độc lập.
-- Worker Codex source_review: kiểm chứng nguồn/giấy phép, không sửa cấu hình.
-- Antigravity CLI: lượt phản biện độc lập sau khi artifacts đủ để đọc; kết quả giữ trong .runs/ và được tổng hợp vào VALIDATION.md.
-
-## Bàn giao hiện tại
-- Tám skill và references đã tạo, đã sync vào .agents/skills của dự án này.
-- Công cụ audit/sync/doctor và agent_exchange dùng standard library.
-- Nguồn chính thức và một ví dụ MIT upstream được ghi trong sources.json, NOTICE.md và vendor/.
-- Hai CLI đã hoàn tất lượt trao đổi ngắn; chi tiết trong docs/AGENT-EXCHANGE-RESULTS.md.
-- Bước tiếp theo: dùng một task nhỏ, xác minh artifact và kiểm thử hành vi; chỉ một bên sửa cùng code.
-
-## Quy tắc bàn giao
-Mỗi task ghi mục tiêu, đường dẫn được sửa, tiêu chí nghiệm thu, lệnh kiểm tra, trạng thái và việc tiếp theo.
-Reviewer nêu vị trí, tác động, cách tái hiện. Implementer chỉ sửa nhận xét đã xác minh.
-Nếu một CLI không hoạt động, ghi lý do và dùng hướng dẫn hai terminal; không tạo báo cáo giả cho agent đó.
+- Đã thử task thật: EXAMPLE-WORKFLOW-9fc7031c, DONE sau một vòng; xem VALIDATION.md.

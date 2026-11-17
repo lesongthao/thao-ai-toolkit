@@ -1,5 +1,7 @@
 # Kiểm Tra Khuyết Tật Bề Mặt & Ngoại Quan Sản Phẩm (Defect Inspection Visual QA)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Phát hiện các vết trầy xước trên thân vỏ xe, biến dạng kim loại hoặc khuyết tật bề mặt bằng thuật toán trừ nền thích nghi và khoanh vùng đường bao *(Contour Analysis)*.
 
 ---

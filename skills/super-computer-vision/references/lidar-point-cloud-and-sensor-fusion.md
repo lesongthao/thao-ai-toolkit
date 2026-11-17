@@ -1,5 +1,7 @@
 # Cẩm Nang Đám Mây Điểm LiDAR 3D & Dung Hợp Cảm Biến (Sensor Fusion)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Đám mây điểm LiDAR 3D (3D Point Cloud):** Là tập hợp hàng triệu điểm tọa độ không gian $(x, y, z)$ cùng cường độ phản xạ được bắn ra bởi cảm biến quét laser.
 - **Dung hợp cảm biến (Sensor Fusion):** Kết hợp ưu điểm của Camera (giàu thông tin màu sắc, phân loại vật thể tốt) với LiDAR (đo khoảng cách và kích thước 3D cực kỳ chuẩn xác, không bị ảnh hưởng bởi bóng đêm hay ánh sáng chói).

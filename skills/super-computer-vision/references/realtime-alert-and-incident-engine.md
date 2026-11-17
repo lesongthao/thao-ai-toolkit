@@ -1,5 +1,7 @@
 # Động Cơ Cảnh Báo Thời Gian Thực & Hàng Rào Ảo (Realtime Alert & Virtual Tripwire)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Giám sát khu vực an ninh bãi xe, trạm sạc VinFast hoặc dây chuyền sản xuất; tự động kích hoạt cảnh báo khi có vật thể xâm nhập vùng cấm *(ROI - Region of Interest)* hoặc đi ngược chiều.
 
 ---

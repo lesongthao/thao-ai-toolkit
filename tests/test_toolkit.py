@@ -190,6 +190,17 @@ class ToolkitTest(unittest.TestCase):
         self.assertTrue(result["ok"], result["errors"])
         self.assertEqual(result["skills"], ["thao-demo"])
 
+    def test_upgrade_backups_are_not_source_documents(self) -> None:
+        backup = self.root / ".upgrade-backups" / "previous"
+        backup.mkdir(parents=True)
+        (backup / "old.md").write_text("[old](missing.md)", encoding="utf-8")
+        (backup / "old.py").write_text("invalid python !!!", encoding="utf-8")
+        self.assertTrue(audit(self.root)["ok"])
+        nested = self.skill / ".upgrade-backups"
+        nested.mkdir()
+        (nested / "bad.py").write_text("invalid python !!!", encoding="utf-8")
+        self.assertFalse(audit(self.root)["ok"])
+
     def test_malformed_skill_rejected(self) -> None:
         self.markdown.write_text("Không có frontmatter", encoding="utf-8")
         result = audit(self.root)

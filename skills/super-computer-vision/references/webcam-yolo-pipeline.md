@@ -1,5 +1,7 @@
 # Pipeline Xử Lý Webcam USB Thời Gian Thực & YOLOv8
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Phần cứng tương thích:** Webcam máy tính tích hợp hoặc USB Camera rời (Index 0). Tối ưu hóa đọc đa luồng (Multi-threading) triệt tiêu độ trễ đệm (Buffer Lag).
 
 ---

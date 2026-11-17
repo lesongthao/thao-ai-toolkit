@@ -1,5 +1,7 @@
 # Kiến Trúc Vi Xử Lý ARM Cortex-M: NVIC, HardFault & Thanh Ghi Hệ Thống
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Đi sâu vào tầng phần cứng kiến trúc vi xử lý ARM Cortex-M4/M7 (phổ biến trên các dòng chip ô tô STM32, NXP S32K): Quản trị bộ điều khiển ngắt lồng nhau NVIC, giải mã nguyên nhân gây sập nguồn *(HardFault)* và tối ưu hóa bộ nhớ đệm Cache/TCM.
 
 ---

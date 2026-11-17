@@ -1,47 +1,39 @@
 ---
 name: super-embedded-firmware
-description: Cẩm nang kỹ thuật hệ thống nhúng, lập trình vi điều khiển cấp sản xuất (ESP32, STM32, ARM Cortex-M) bằng C/C++, FreeRTOS, PlatformIO. Quản trị bộ nhớ nghiêm ngặt, ngắt cứng và tối ưu năng lượng.
+description: "Kỹ thuật hệ thống nhúng, vi điều khiển & điện tử ô tô: ESP32, STM32, ARM Cortex-M, RISC-V, FreeRTOS, Zephyr, PlatformIO/Unity HIL, PID/PWM/FOC, Modbus RS485, ESP-NOW, CAN/CAN XL/UDS/AUTOSAR, BMS, FPGA, Embedded Rust và thiết kế PCB/EMI."
 ---
+# super-embedded-firmware
 
-# ⚡ Super Skill: Embedded Firmware Engineering (v2.0)
+- Xác nhận chip, mức điện áp logic (`3.3V` vs `5.0V`), chân nối strapping/ADC1 và SDK trước khi viết mã.
+- Tách lớp logic thuần khỏi thanh ghi phần cứng (`HAL`) để biên dịch và chạy kiểm thử đơn vị `Unity` bằng dòng lệnh khi chưa cắm mạch.
+- ISR phải gọn với giới hạn đo được; cấp phát bộ đệm tĩnh và cấu hình Watchdog theo vòng đời ứng dụng.
 
-> **Mục tiêu:** Xây dựng firmware vi điều khiển ổn định 24/7, không rò rỉ bộ nhớ (Zero Memory Leak), không nghẽn ngắt, kiểm soát chặt chẽ tài nguyên RAM/Flash trên chip.
+## Tham khảo theo nhu cầu
 
----
-
-## 📑 Bảng Định Tuyến References Chuyên Sâu (Nạp On-Demand)
-
-| Vấn đề Kỹ Thuật | Tài liệu Reference Nạp Vào | Nội dung cốt lõi |
-| :--- | :--- | :--- |
-| **Phần cứng bàn làm việc ESP32 & Arduino** | `references/esp32-arduino-hardware-specs.md` | Ghép nối ESP32-WROOM và Arduino Uno, mức áp 3.3V/5V, chân strapping, ADC1 WiFi safe |
-| **Đồng bộ hóa tác vụ & Tránh Deadlock** | `references/freertos-task-synchronization.md` | Queue, Semaphore, Mutex, tránh Priority Inversion, Stack size allocation |
-| **Giao thức mạng ô tô CAN Bus 2.0B** | `references/can-bus-and-automotive-protocols.md` | Bộ thu phát TWAI trên ESP32 đọc dữ liệu xe điện VinFast, trở đầu cuối 120 ohm |
-| **Lọc nhiễu cảm biến Kalman 1D & DSP** | `references/sensor-filtering-kalman-dsp.md` | Bộ lọc Kalman 1 chiều siêu nhẹ khử nhiễu dao động cho góc nghiêng IMU, cảm biến |
-| **Tiết kiệm pin & Ngủ sâu Deep Sleep** | `references/low-power-deep-sleep-esp32.md` | Chế độ ngủ sâu dưới 10uA, đánh thức định kỳ bằng RTC Timer và ngắt nút bấm GPIO |
-| **Truyền thông UART & Bộ đệm vòng Ringbuffer** | `references/uart-dma-ringbuffer-protocols.md` | Triển khai Circular Buffer không đánh rơi byte khi nhận dữ liệu tốc độ cao baud 115200 |
-| **Thiết kế mạch in PCB Altium & KiCad** | `references/pcb-design-kicad-altium-rules.md` | Quy chuẩn PCB 4-6 lớp, kiểm soát trở kháng 50/90 ohm, phân tầng Ground Plane |
-| **Chống nhiễu điện từ EMI/EMC Ô tô** | `references/emc-emi-high-speed-routing.md` | Chuẩn CISPR 25, vòng lặp dòng hồi tiếp Return Path, bảo vệ phóng tĩnh điện TVS ESD |
-| **Thiết kế khối nguồn SMPS Buck & LDO** | `references/power-management-smps-ldo.md` | Hạ áp 12V xe hơi hiệu suất 92%, kết hợp LDO siêu sạch nuôi cảm biến ADC |
-| **Kiến trúc phần mềm ô tô AUTOSAR** | `references/autosar-classic-and-adaptive.md` | Mô hình 4 tầng Classic MCAL/RTE/BSW/SWC và Adaptive Platform trên nền Linux |
-| **Mạng Automotive Ethernet & SOME/IP** | `references/automotive-ethernet-and-someip.md` | Chuẩn 100BASE-T1 1 cặp dây xoắn đôi, kiến trúc dịch vụ SOME/IP, đồng bộ TSN |
-| **Chẩn đoán lỗi ô tô UDS & OBD-II** | `references/uds-diagnostic-protocol-iso14229.md` | Giao thức ISO 14229 qua cổng OBD-II, đọc mã lỗi DTC, freeze frame và nạp lại ECU |
-| **Kiến trúc vi xử lý ARM Cortex-M** | `references/arm-cortex-m-architecture-internals.md` | Khối ngắt NVIC, hàm bắt vết sập nguồn HardFault Handler, bộ nhớ thời gian thực TCM |
-| **Lập trình nhúng Linux & Kernel Driver** | `references/embedded-linux-kernel-and-device-drivers.md` | Cây thiết bị Device Tree (.dts), viết module nhân Linux (.ko), character device driver |
-| **Kiến trúc tập lệnh RISC-V & Tăng tốc AI** | `references/riscv-and-hardware-accelerators.md` | Tập lệnh véc-tơ RVV, thiết kế bộ đồng xử lý NPU Systolic Array trên chip FPGA |
-| **Hệ điều hành công nghiệp Zephyr RTOS** | `references/zephyr-rtos-industrial-architecture.md` | Device Tree, Kconfig, lập lịch đa nhiệm tiền định, hàng đợi IPC, meta-tool west |
-| **Bảo mật phần cứng & Khởi động an toàn** | `references/hardware-security-secure-boot-trustzone.md` | Root of Trust, ARM TrustZone-M, sinh số PUF, mã hóa Flash chống trích xuất |
-| **Toàn vẹn tín hiệu mạch in cao tần (SI)** | `references/high-speed-pcb-signal-integrity.md` | Đường truyền vi sai 90/100 ohm USB3/PCIe, phân tích S-parameters, khử crosstalk |
-| **Mạng phân phối nguồn PDN & Tản nhiệt** | `references/power-delivery-network-and-thermal.md` | Trở kháng mục tiêu Target Impedance, tầng tụ giải ghép, ma trận lỗ tản nhiệt Thermal Vias |
-| **Quản lý pin ô tô điện VinFast BMS** | `references/bms-battery-management-system.md` | Giám sát pack pin cao áp 400V/800V, thuật toán Coulomb Counting đo SoC/SoH, cân bằng cell |
-| **Lập trình phần cứng số FPGA Verilog** | `references/fpga-verilog-digital-design.md` | Thiết kế mạch số chạy song song phần cứng, máy trạng thái FSM, đếm xung encoder động cơ |
-| **Lập trình nhúng an toàn Embedded Rust** | `references/embedded-rust-no-std-safety.md` | Ngôn ngữ Rust bare-metal no_std, Ownership & Borrowing triệt tiêu rò rỉ bộ nhớ ARM/ESP32 |
-| **Mạng ô tô tốc độ cao CAN XL & FlexRay** | `references/automotive-can-xl-and-flexray.md` | Chuẩn CAN XL 20 Mbps payload 2048 bytes, FlexRay song kênh cho lái điện tử Steer-by-Wire |
-| **Xử lý tín hiệu âm thanh & DSP rung động** | `references/audio-dsp-fft-vibration-nvh.md` | Biến đổi FFT nhanh, ảnh phổ Mel-Spectrogram, phân tích rung lắc động cơ chẩn đoán hỏng hóc |
-
----
-
-## 🛡️ Bộ Quy Tắc Bất Biến (Embedded Invariants)
-
-1. **Tuyệt đối cấm cấp phát động tự do (`malloc`/`new`) trong vòng lặp chính:** Mọi buffer cho mạng, cảm biến hoặc màn hình phải được cấp phát tĩnh (Static Allocation) tại thời điểm khởi động để chống phân mảnh RAM.
-2. **Hàm xử lý ngắt (ISR) phải chạy trong nano-giây:** Không bao giờ gọi hàm `printf`, `delay`, hay ghi Flash trong ISR. Chỉ set cờ (Flag) hoặc đẩy dữ liệu vào FreeRTOS Queue (`FromISR`).
-3. **Luôn bật Watchdog Timer (WDT):** Mọi tác vụ dài hạn bắt buộc phải reset watchdog định kỳ để tự khởi động lại khi chip bị treo do sốc điện hoặc nhiễu điện từ (EMI).
+- [Kiến Trúc Vi Xử Lý ARM Cortex-M: NVIC, HardFault & Thanh Ghi Hệ Thống](references/arm-cortex-m-architecture-internals.md)
+- [Cẩm Nang Xử Lý Tín Hiệu Âm Thanh & Rung Động (Audio DSP & NVH)](references/audio-dsp-fft-vibration-nvh.md)
+- [Cẩm Nang Mạng Ô Tô Tốc Độ Cao: CAN FD, CAN XL & FlexRay](references/automotive-can-xl-and-flexray.md)
+- [Mạng Ethernet Ô Tô (100BASE-T1) & Giao Thức Dịch Vụ SOME/IP](references/automotive-ethernet-and-someip.md)
+- [Kiến Trúc Phần Mềm Ô Tô Chuẩn AUTOSAR (Classic & Adaptive Platform)](references/autosar-classic-and-adaptive.md)
+- [Cẩm Nang Hệ Thống Quản Lý Pin Ô Tô Điện (VinFast BMS)](references/bms-battery-management-system.md)
+- [Giao Thức Mạng Ô Tô CAN Bus 2.0B & Ứng Dụng Đọc Dữ Liệu Xe VinFast Trên ESP32](references/can-bus-and-automotive-protocols.md)
+- [Lập Trình Nhúng Linux: Cây Thiết Bị (Device Tree) & Trình Điều Khiển Thiết Bị (Device Driver)](references/embedded-linux-kernel-and-device-drivers.md)
+- [Cẩm Nang Lập Trình Nhúng An Toàn Bộ Nhớ Bằng Embedded Rust](references/embedded-rust-no-std-safety.md)
+- [Chống Nhiễu Điện Từ (EMI/EMC) & Bảo Vệ Đường Nguồn Ô Tô (CISPR 25 / ISO 7637-2)](references/emc-emi-high-speed-routing.md)
+- [Cẩm Nang Ghép Nối Phần Cứng ESP32 & Arduino Uno Chuẩn Xác](references/esp32-arduino-hardware-specs.md)
+- [Cẩm Nang Lập Trình Phần Cứng Số FPGA Verilog](references/fpga-verilog-digital-design.md)
+- [FreeRTOS Task Synchronization & Memory Safety Architecture](references/freertos-task-synchronization.md)
+- [Cẩm Nang Bảo Mật Phần Cứng & Khởi Động An Toàn (Secure Boot)](references/hardware-security-secure-boot-trustzone.md)
+- [Cẩm Nang Toàn Vẹn Tín Hiệu & Mạch In Cao Tần (Signal Integrity)](references/high-speed-pcb-signal-integrity.md)
+- [Tiết Kiệm Năng Lượng & Chế Độ Ngủ Sâu (ESP32 Deep Sleep)](references/low-power-deep-sleep-esp32.md)
+- [Truyền Thông Công Nghiệp Modbus RTU (RS485) & Kết Nối Nội Bộ ESP-NOW / BLE](references/modbus-rs485-ble-espnow-fieldbus.md)
+- [Quy Chuẩn Thiết Kế Mạch In (PCB Design Rules) Trên KiCad & Altium Designer](references/pcb-design-kicad-altium-rules.md)
+- [Điều Khiển Vòng Kín PID (Anti-Windup), Xung PWM Phần Cứng & Động Cơ Robotics](references/pid-control-pwm-foc-robotics.md)
+- [Biên Dịch Dòng Lệnh & Kiểm Thử Tự Động Firmware (PlatformIO CLI, ESP-IDF v5 & Unity HIL)](references/platformio-espidf-cli-hil-testing.md)
+- [Cẩm Nang Mạng Phân Phối Nguồn & Tản Nhiệt (PDN & Thermal Design)](references/power-delivery-network-and-thermal.md)
+- [Thiết Kế Khối Nguồn Hạ Áp: Nguồn Xung (SMPS Buck) vs. Nguồn Tuyến Tính (LDO)](references/power-management-smps-ldo.md)
+- [Cẩm Nang Kiến Trúc RISC-V & Tăng Tốc Phần Cứng AI](references/riscv-and-hardware-accelerators.md)
+- [Lọc Nhiễu Tín Hiệu Cảm Biến Bằng Bộ Lọc Kalman 1D & Moving Average](references/sensor-filtering-kalman-dsp.md)
+- [Truyền Thông Nối Tiếp UART Tốc Độ Cao & Bộ Đệm Vòng (Ringbuffer)](references/uart-dma-ringbuffer-protocols.md)
+- [Giao Thức Chẩn Đoán Lỗi Ô Tô UDS (ISO 14229-1) & Tầng Vận Chuyển ISO-TP (ISO 15765-2)](references/uds-diagnostic-protocol-iso14229.md)
+- [Cẩm Nang Hệ Điều Hành Nhúng Công Nghiệp Zephyr RTOS](references/zephyr-rtos-industrial-architecture.md)

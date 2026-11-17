@@ -1,0 +1,936 @@
+{
+  "schema_version": 1,
+  "note": "URLs được trích từ tệp, chưa kiểm nội dung/giấy phép.",
+  "references": [
+    {
+      "path": "skills/super-agent-harness/references/adhd-output-discipline.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-agent-harness/references/checkpoint-resume.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-agent-harness/references/context-budget-tracker.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-agent-harness/references/error-diagnosis-engine.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/agent-workflows-and-state-machine.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/context-compression-and-rerank.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/durable-agent-sqlite-idempotency.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://www.sqlite.org/lang_transaction.html"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/evaluation-and-autograder.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://ai.pydantic.dev/evals/evaluators/overview/"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/graph-rag-and-knowledge-graphs.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/hybrid-search-reranking.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/llm-api-orchestration.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/mamba-ssm-and-moe-architectures.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/mcp-protocol-specification-deepdive.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/model-alignment-dpo-rlhf.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/multimodal-vision-agents.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/query-transformation-hyde-multi-query.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/react-loop-architecture.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/self-correction-and-reflection-agents.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/self-rag-and-corrective-rag.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/semantic-chunking-and-metadata.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-agentic-rag/references/semantic-intent-routing.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-eval-observability/references/anti-gaming-integrity-and-ratchet.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://www.anthropic.com/research/building-effective-agents"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-eval-observability/references/llm-judge-calibration-and-stats.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://academic.oup.com/aje/article-abstract/107/1/71/132362"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-eval-observability/references/otel-langfuse-agent-observability.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://langfuse.com/docs/opentelemetry/get-started",
+        "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-eval-observability/references/pydantic-evals-offline-harness.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://ai.pydantic.dev/evals/"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-eval-observability/references/statistical-gates-bootstrap-passk.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://arxiv.org/abs/2406.12045",
+        "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-backend-api/references/fastapi-enterprise-architecture.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/pydantic/pydantic",
+        "https://github.com/tiangolo/fastapi"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-backend-api/references/grpc-protobuf-microservices.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-backend-api/references/jwt-auth-and-rbac-security.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-backend-api/references/nginx-reverse-proxy-ssl.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://$host$request_uri;"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-backend-api/references/owasp-top-10-api-security.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-backend-api/references/pydantic-v2-validation-and-schemas.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-backend-api/references/secrets-management-vault.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://vault.internal.vn:8200\""
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-backend-api/references/websocket-realtime-streaming.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-computer-vision/references/bev-perception-autonomous-driving.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-computer-vision/references/camera-calibration-perspective.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-computer-vision/references/defect-inspection-visual-qa.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-computer-vision/references/license-plate-and-ocr-pipeline.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-computer-vision/references/lidar-point-cloud-and-sensor-fusion.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-computer-vision/references/nerf-and-3d-gaussian-splatting.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-computer-vision/references/object-detection-and-tracking.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-computer-vision/references/realtime-alert-and-incident-engine.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-computer-vision/references/rtsp-zero-latency-streaming.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-computer-vision/references/visual-slam-and-odometry.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-computer-vision/references/webcam-yolo-pipeline.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-database-data/references/chromadb-vector-store-tuning.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-database-data/references/data-engineering-airflow-dags.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-database-data/references/distributed-streaming-kafka-flink.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-database-data/references/duckdb-inmemory-olap-analytics.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-database-data/references/object-storage-s3-minio.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-database-data/references/pgvector-hnsw-deepdive-and-tuning.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-database-data/references/postgresql-prisma-bullmq.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/OptimalBits/bull",
+        "https://github.com/prisma/prisma",
+        "https://github.com/supabase/supabase"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-database-data/references/sqlite-wal-concurrency-embedded.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/advanced-loss-functions-and-schedulers.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/anomaly-detection-and-recommendation.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/classical-machine-learning-xgboost-optuna.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/cuda-cpp-kernel-programming.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/data-drift-and-mlops-monitoring.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/distributed-training-megatron-deepspeed.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/edge-ai-model-export-onnx-tflite.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/edge-to-cloud-event-filtering-pipeline.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://docs.openvino.ai/2024/openvino-workflow/model-optimization.html",
+        "https://onnxruntime.ai/docs/execution-providers/"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/int8-ptq-calibration-dataset.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/ml-benchmarking-and-metrics.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/model-training-and-fine-tuning.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/onnx-graph-surgeon-and-custom-ops.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/pytorch-deep-learning-internals-amp.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/tensorrt-engine-optimization.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/tflite-micro-esp32-deployment.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-edge-ai-deployment/references/triton-kernel-optimization.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/arm-cortex-m-architecture-internals.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/audio-dsp-fft-vibration-nvh.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/automotive-can-xl-and-flexray.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://www.can-cia.org/can-knowledge/can-xl"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/automotive-ethernet-and-someip.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/autosar-classic-and-adaptive.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/bms-battery-management-system.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/can-bus-and-automotive-protocols.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/embedded-linux-kernel-and-device-drivers.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/embedded-rust-no-std-safety.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/emc-emi-high-speed-routing.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://www.ti.com/lit/an/snva681a/snva681a.pdf"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/esp32-arduino-hardware-specs.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/fpga-verilog-digital-design.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/freertos-task-synchronization.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/hardware-security-secure-boot-trustzone.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/high-speed-pcb-signal-integrity.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://docs.kicad.org/8.0/en/pcb_calculator/pcb_calculator.html"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/low-power-deep-sleep-esp32.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/modbus-rs485-ble-espnow-fieldbus.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html",
+        "https://modbus.org/specs.php"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/pcb-design-kicad-altium-rules.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/pid-control-pwm-foc-robotics.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/mcpwm.html"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/platformio-espidf-cli-hil-testing.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html",
+        "https://docs.platformio.org/en/latest/advanced/unit-testing/index.html"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/power-delivery-network-and-thermal.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://www.ti.com/lit/an/spra953d/spra953d.pdf"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/power-management-smps-ldo.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/riscv-and-hardware-accelerators.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/sensor-filtering-kalman-dsp.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/uart-dma-ringbuffer-protocols.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/uds-diagnostic-protocol-iso14229.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://docs.kernel.org/networking/iso15765-2.html"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-embedded-firmware/references/zephyr-rtos-industrial-architecture.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-frontend-ui/references/anti-slop-design-system.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/Leonxlnx/taste-skill",
+        "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "https://github.com/pbakaus/impeccable"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-frontend-ui/references/realtime-dashboard-telemetry-ui.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-humanized-writing/references/anti-ai-voice-and-persuasion.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/JuliusBrussee/caveman",
+        "https://github.com/blader/humanizer"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-iot-telemetry/references/esp32-mqtt-telemetry.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-iot-telemetry/references/lorawan-industrial-telemetry.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-iot-telemetry/references/mqtt-mtls-cbor-protobuf-security.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://datatracker.ietf.org/doc/html/rfc8949",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/mqtt.html"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-iot-telemetry/references/opc-ua-industrial-automation.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-iot-telemetry/references/ota-dual-bank-rollback-safe.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-iot-telemetry/references/resilient-mqtt-offline-storage.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-iot-telemetry/references/thingsboard-emqx-telemetry-schema.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-life-automation/references/morning-briefing-n8n-zalo.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/PhucMPham/zalo-agent-cli",
+        "https://github.com/enescingoz/awesome-n8n-templates",
+        "https://github.com/googleworkspace/cli"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-media-factory-vietnam/references/vietocr-vieneu-tts.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/pbcquoc/vietocr",
+        "https://github.com/pnnbao97/VieNeu-TTS"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-media-factory-vietnam/references/viral-shorts-lofi-podcast.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/OpenCut-app/OpenCut",
+        "https://github.com/harry0703/MoneyPrinterTurbo",
+        "https://github.com/pnnbao97/VieNeu-TTS"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-mobile-app/references/cross-platform-mobile-architecture.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/expo/expo",
+        "https://github.com/jsuarezruiz/mobile-dev-mcp-server"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-office-docs/references/automated-excel-report-openpyxl.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-office-docs/references/markitdown-pdf-pipeline.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/microsoft/markitdown",
+        "https://github.com/opendatalab/MinerU"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-office-docs/references/pdf-table-and-formula-extraction.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-personal-tutor/references/feynman-learning-second-brain.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/HKUDS/DeepTutor",
+        "https://github.com/kepano/obsidian-skills",
+        "https://github.com/mduongvandinh/llm-wiki"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-personal-tutor/references/feynman-mental-models-ai-engineer.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-personal-tutor/references/vietnamese-tech-glossary.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-research-intelligence/references/agent-reach-notebooklm.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/Panniantong/Agent-Reach",
+        "https://github.com/google/notebooklm-mcp"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-spec-gate/references/ci-cd-github-actions-pipeline.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-spec-gate/references/devsecops-trivy-vulnerability-scanning.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-spec-gate/references/docker-compose-production-stack.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-spec-gate/references/docker-containerization-multi-stage.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-spec-gate/references/formal-verification-and-tla-plus.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-spec-gate/references/kubernetes-helm-orchestration.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-spec-gate/references/load-testing-k6-locust.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-spec-gate/references/nvidia-docker-gpu-passthrough.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-spec-gate/references/openspec-specification-driven-development.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-spec-gate/references/system-observability-prometheus-grafana.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-smart-finance/references/invoice-scanner-deal-tracker.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/D4Vinci/Scrapling",
+        "https://github.com/congminh1254/shopee-sdk",
+        "https://github.com/pbcquoc/vietocr"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/thao-debug/references/diagnosis.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/thao-fastapi/references/api-contract.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "https://docs.pydantic.dev/latest/concepts/pydantic_settings/",
+        "https://fastapi.tiangolo.com/tutorial/testing/"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/thao-handoff/references/handover.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://antigravity.google/docs/cli/headless/",
+        "https://learn.chatgpt.com/docs/cli/reference"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/thao-plan-spec/references/acceptance.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "https://fastapi.tiangolo.com/tutorial/testing/"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/thao-qa/references/evidence.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://docs.pytest.org/en/stable/explanation/goodpractices.html",
+        "https://github.com/anthropics/skills/tree/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/webapp-testing",
+        "https://playwright.dev/docs/best-practices"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/thao-security/references/permissions.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "https://learn.chatgpt.com/docs/agent-approvals-security"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/thao-source-research/references/provenance.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://agentskills.io/specification",
+        "https://antigravity.google/docs/skills",
+        "https://learn.chatgpt.com/docs/build-skills"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/thao-web-ui/references/monitor-ui.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://playwright.dev/docs/best-practices",
+        "https://react.dev/learn/managing-state"
+      ],
+      "verified": false
+    }
+  ]
+}

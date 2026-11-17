@@ -1,5 +1,7 @@
 # Cẩm Nang Lập Trình Nhân Tính Toán GPU CUDA C/C++
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Lập trình nhân tính toán CUDA (CUDA Kernel Programming):** Viết các đoạn mã C/C++ chạy trực tiếp trên hàng ngàn lõi vi xử lý song song của card đồ họa NVIDIA.
 - **Ẩn dụ đời sống:** CPU giống như một giáo sư toán học tài ba giải nhanh từng bài toán hóc búa tuần tự; GPU giống như một đội ngũ 10.000 học sinh tiểu học cùng lúc thực hiện các phép cộng trừ đơn giản, giúp hoàn thành bảng tính khổng lồ chỉ trong chớp mắt.

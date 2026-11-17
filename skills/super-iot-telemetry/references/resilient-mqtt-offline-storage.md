@@ -1,5 +1,7 @@
 # Cơ Chế Lưu Đệm Flash (Offline Storage) & Đồng Bộ Bù Dữ Liệu IoT
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Đảm bảo không bị mất bất kỳ gói tin cảm biến nào khi thiết bị IoT bị rớt mạng Wi-Fi bằng cách lưu tạm vào bộ nhớ Flash nội bộ (LittleFS) và tự động đồng bộ bù *(Flush Backlog)* khi có mạng trở lại.
 
 ---

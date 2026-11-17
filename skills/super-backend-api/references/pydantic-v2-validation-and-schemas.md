@@ -1,5 +1,7 @@
 # Xác Thực Dữ Liệu Chặt Chẽ Với Pydantic v2 Trong FastAPI
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Xây dựng các lớp dữ liệu *(Data Models)* chuẩn mực, tự động kiểm tra định dạng dữ liệu đầu vào API, ngăn chặn mã độc chèn ép *(Injection)* và ép kiểu an toàn với Pydantic v2.
 
 ---

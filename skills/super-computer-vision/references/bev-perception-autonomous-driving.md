@@ -1,5 +1,7 @@
 # Cẩm Nang Thị Giác Toàn Cảnh Bird's Eye View (BEV Perception)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Thị giác nhìn từ trên cao (Bird's Eye View - BEV):** Là kỹ thuật chuyển đổi không gian phối cảnh từ nhiều camera gắn xung quanh xe (trước, sau, trái, phải) thành một mặt phẳng tọa độ 2D phẳng nhìn thẳng từ trên trời xuống.
 - **Ẩn dụ đời sống:** Giống như góc nhìn bản đồ chiến thuật trong trò chơi điện tử: thay vì tài xế phải nhìn 4 màn hình camera méo mó ở 4 góc, hệ thống tổng hợp thành một góc nhìn duy nhất như một chiếc flycam đang bay lơ lửng ngay trên nóc xe.

@@ -1,5 +1,7 @@
 # Quy Trình Chẩn Đoán Lỗi 4 Bước & Sửa Đổi Tối Thiểu (Surgical Patching)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Tìm ra nguyên nhân gốc rễ *(Root Cause)* của lỗi cú pháp, lỗi ngoại lệ thời gian chạy hoặc unit test thất bại mà không sửa lan man sang các hàm khác.
 
 ---

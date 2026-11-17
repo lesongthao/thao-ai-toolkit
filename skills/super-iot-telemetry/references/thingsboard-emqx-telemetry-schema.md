@@ -1,5 +1,7 @@
 # Chuẩn Hóa Bản Tin Telemetry Gửi Lên ThingsBoard & EMQX Cloud
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Định nghĩa cấu trúc JSON tiêu chuẩn gửi số liệu cảm biến (Nhiệt độ, Độ ẩm, Dòng sạc xe điện, Tọa độ GPS) lên nền tảng IoT công nghiệp ThingsBoard và máy chủ trung gian EMQX Broker.
 
 ---

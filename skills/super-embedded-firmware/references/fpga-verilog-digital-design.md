@@ -1,5 +1,7 @@
 # Cẩm Nang Lập Trình Phần Cứng Số FPGA Verilog
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Mảng cổng lập trình được dạng trường (Field Programmable Gate Array - FPGA):** Chip bán dẫn chứa hàng triệu cổng logic (Logic Gates), bảng tra cứu (LUT), và khối nhớ (BRAM) cho phép kỹ sư tự "chế tạo mạch điện tử phần cứng" hoàn toàn bằng code.
 - **Ẩn dụ đời sống:** Vi điều khiển giống như một người công nhân đọc từng dòng chỉ thị bằng mắt rồi làm việc (tuần tự); FPGA giống như bạn tự tay xây dựng một hệ thống ống dẫn cơ học: nước đổ vào đầu này là tự động chảy ra đầu kia ngay lập tức ở tốc độ ánh sáng (song song tuyệt đối).

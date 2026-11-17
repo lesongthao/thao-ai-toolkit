@@ -1,5 +1,7 @@
 # Tiết Kiệm Năng Lượng & Chế Độ Ngủ Sâu (ESP32 Deep Sleep)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Giảm dòng điện tiêu thụ của thiết bị IoT chạy pin từ 120mA xuống dưới 10µA bằng chế độ ngủ sâu *(Deep Sleep)*, thức giấc định kỳ theo đồng hồ RTC hoặc khi có nút bấm ngắt ngoài *(EXT0/EXT1 Wakeup)*.
 
 ---

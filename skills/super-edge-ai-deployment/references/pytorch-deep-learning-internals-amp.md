@@ -1,5 +1,7 @@
 # Cẩm Nang PyTorch Chuyên Sâu & Huấn Luyện Tăng Tốc AMP
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Độ chính xác hỗn hợp tự động (Automatic Mixed Precision - AMP):** Kỹ thuật kết hợp thông minh giữa định dạng dấu phẩy động 16-bit (FP16/BF16) cho các phép nhân ma trận song song siêu nhanh, và định dạng 32-bit (FP32) cho các bước cộng dồn trọng số để chống tràn số dưới (Underflow).
 - **Ẩn dụ đời sống:** Giống như một công ty: các nhân viên thực thi làm việc với các con số xấp xỉ nhanh gọn để kịp tiến độ hàng ngày; phòng kế toán tài chính giữ sổ cái với độ chính xác đến từng đồng xu để không bao giờ bị thất thoát tiền bạc.

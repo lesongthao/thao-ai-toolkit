@@ -1,5 +1,7 @@
 # Cẩm Nang Lưu Trữ Đối Tượng Bền Vững (S3 & MinIO)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Lưu trữ đối tượng (Object Storage):** Hệ thống lưu trữ các tệp phi cấu trúc có dung lượng khổng lồ (ảnh camera chất lượng cao, video ghi hình 24/7, checkpoint mô hình Deep Learning hàng chục GB) theo dạng cặp khóa - giá trị phân tán.
 - **MinIO:** Máy chủ lưu trữ đối tượng mã nguồn mở hiệu năng cao tương thích 100% với chuẩn giao diện AWS S3 API, cho phép tự dựng cụm lưu trữ riêng trong nhà máy hoặc bãi đỗ xe nội bộ.

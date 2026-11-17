@@ -1,5 +1,7 @@
 # Kênh Truyền Hai Chiều Thời Gian Thực Bằng WebSocket Trong FastAPI
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Truyền dữ liệu telemetry cảm biến xe điện, hình ảnh biển số vừa nhận diện hoặc cảnh báo an ninh tới hàng trăm trình duyệt web cùng lúc với độ trễ dưới 10ms mà không cần trình duyệt phải gọi lại API liên tục *(Polling)*.
 
 ---

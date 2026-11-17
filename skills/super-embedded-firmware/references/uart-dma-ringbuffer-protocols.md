@@ -1,5 +1,7 @@
 # Truyền Thông Nối Tiếp UART Tốc Độ Cao & Bộ Đệm Vòng (Ringbuffer)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Nhận dữ liệu truyền thông nối tiếp tốc độ cao (Baudrate 115200 - 921600 bps) từ Arduino, cảm biến GPS hoặc máy tính mà không bao giờ bị tràn hàng đợi hay đánh rơi byte dữ liệu *(Zero Byte Drop)*.
 
 ---

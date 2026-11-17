@@ -1,5 +1,7 @@
 # Trích Xuất Bảng Biểu Đa Trang & Công Thức Toán Từ PDF (MinerU & MarkItDown)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Chuyển đổi các tài liệu giáo trình VinUni, bài báo khoa học ArXiv hoặc bảng thông số kỹ thuật *(Datasheet)* linh kiện bán dẫn thành văn bản Markdown sạch sẽ, không bị vỡ bảng hay mất công thức toán học.
 
 ---

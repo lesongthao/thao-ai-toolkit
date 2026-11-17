@@ -1,5 +1,7 @@
 # Thiết Kế Dashboard Giám Sát Xe & Thiết Bị IoT Thời Gian Thực (Clean Bright UI)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Xây dựng bảng điều khiển trực quan (Dashboard) cho bãi xe thông minh, trạm sạc hoặc telemetry xe điện VinFast: Tươi sáng, phân khối rành mạch, cập nhật dữ liệu mượt mà qua WebSocket mà không bị giật lag trang web.
 
 ---

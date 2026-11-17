@@ -1,5 +1,7 @@
 # Cẩm Nang Cấu Hình GPU Passthrough Cho Docker (NVIDIA Container)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Bộ công cụ container NVIDIA (NVIDIA Container Toolkit):** Tiện ích mở rộng cho phép các ứng dụng Deep Learning (PyTorch, TensorFlow, TensorRT) chạy bên trong Docker Container có thể truy cập trực tiếp vào phần cứng card đồ họa GPU máy chủ.
 - **Ẩn dụ đời sống:** Container mặc định giống như một căn phòng kín không cửa sổ, không thấy được card đồ họa ngoài sân; NVIDIA Container Toolkit giống như đục một đường hầm riêng tốc độ cao (PCIe Tunnel) nối thẳng từ card đồ họa vào phòng cho mô hình sử dụng.

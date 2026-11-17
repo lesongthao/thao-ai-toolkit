@@ -1,5 +1,7 @@
 # Kiến Trúc Tự Phục Hồi & Tự Sửa Sai (Self-RAG & Corrective RAG - CRAG)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Trao cho AI Agent khả năng tự kiểm tra lại tài liệu mình vừa tìm được: Nếu tài liệu sai lệch hoặc không đủ, tự động tìm kiếm nguồn khác hoặc từ chối trả lời (Abstention) thay vì sinh ra thông tin giả.
 
 ---

@@ -1,5 +1,7 @@
 # Hiệu Chuẩn Camera & Biến Đổi Phối Cảnh Đo Khoảng Cách Thực Tế (Perspective Homography)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Ánh xạ tọa độ điểm ảnh pixel 2D trên màn hình camera sang khoảng cách thực tế mét (m) trên mặt đường bãi xe hoặc làn đường xe VinFast bằng ma trận biến đổi phối cảnh *(Perspective Transformation)*.
 
 ---

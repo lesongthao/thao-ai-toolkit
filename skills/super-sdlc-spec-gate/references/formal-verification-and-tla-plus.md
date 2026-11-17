@@ -1,5 +1,7 @@
 # Cẩm Nang Kiểm Chứng Hình Thức & Mô Hình Hóa TLA+
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Kiểm chứng hình thức (Formal Verification):** Sử dụng các phương pháp toán học nghiêm ngặt để chứng minh rằng một hệ thống phần mềm hoặc giao thức phần cứng luôn chạy đúng trong 100% mọi tình huống có thể xảy ra.
 - **Ẩn dụ đời sống:** Kiểm thử thông thường (Unit Test) giống như thả 100 con chuột vào một mê cung để xem chúng có tìm được đường ra không; Kiểm chứng hình thức giống như việc chứng minh bằng hình học rằng trong mê cung không hề tồn tại bất kỳ ngõ cụt nào.

@@ -1,5 +1,7 @@
 # Cẩm Nang Phẫu Thuật Đồ Thị ONNX & Custom Plugin TensorRT
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Phẫu thuật đồ thị ONNX (ONNX GraphSurgeon):** Thư viện Python mạnh mẽ của NVIDIA cho phép bạn "mổ xẻ" mô hình AI, cắt bỏ các tầng toán tử không được hỗ trợ, thay thế hoặc chèn thêm các toán tử tùy biến (Custom Operators).
 - **Ẩn dụ đời sống:** Giống như một ca phẫu thuật ghép nối mạch máu: khi dòng chảy dữ liệu trong mô hình gặp một đoạn tắc nghẽn (toán tử lạ mà phần cứng không hiểu), ta cắt bỏ đoạn đó và nối vào một ống dẫn nhân tạo siêu tốc do chính mình gia công.

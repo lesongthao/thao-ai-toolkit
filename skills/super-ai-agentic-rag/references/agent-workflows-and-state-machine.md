@@ -1,5 +1,7 @@
 # Kiến Trúc Workflow Tác Tử Đa Bước & Máy Trạng Thái Hữu Hạn (State Machine)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Xây dựng luồng thực thi *(Workflow)* nhiều bước cho AI Agent có kiểm soát trạng thái, chống lặp vô tận *(Infinite Loop)* và chuyển giao nhiệm vụ mượt mà giữa các tác tử chuyên biệt.
 
 ---

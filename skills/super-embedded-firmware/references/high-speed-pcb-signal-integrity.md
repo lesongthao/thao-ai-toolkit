@@ -1,22 +1,41 @@
 # Cẩm Nang Toàn Vẹn Tín Hiệu & Mạch In Cao Tần (Signal Integrity)
 
-## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
-- **Toàn vẹn tín hiệu (Signal Integrity - SI):** Khả năng tín hiệu điện truyền từ chân phát (Driver) tới chân nhận (Receiver) mà vẫn giữ nguyên hình dạng sóng vuông sắc nét, không bị méo mó, rung lắc (Jitter) hay phản xạ.
-- **Ẩn dụ đời sống:** Giống như bạn nói chuyện qua một đường ống nước: nếu ống nhẵn và thẳng, đầu kia nghe tiếng rất trong; nếu ống bị gấp khúc sắc nhọn hoặc đổi đường kính đột ngột, âm thanh sẽ bị dội ngược lại tạo thành tiếng vang hỗn loạn lấn át giọng nói.
-- **Đường truyền vi sai (Differential Pair):** Cặp hai đường mạch song song mang hai tín hiệu ngược pha nhau ($V^+$ và $V^-$). Khi có nhiễu sóng bên ngoài tác động, cả hai dây cùng chịu chung một lượng nhiễu, bộ thu ở đầu kia chỉ cần lấy hiệu số $(V^+ - V^-)$ là triệt tiêu hoàn toàn nhiễu môi trường.
+> Mức kiểm chứng: tài liệu tham khảo kỹ thuật mạch cao tần, chưa nghiệm thu trên môi trường đích. Kiểm tra hằng số điện môi của nhà xưởng trước khi chốt bề rộng đường mạch.
 
-## 2. Quy Tắc Đi Dây Vi Sai Chuẩn Mực (USB 3.0, PCIe, Gigabit Ethernet)
-| Thông số kỹ thuật | Quy chuẩn thiết kế | Lý do kỹ thuật |
-| :--- | :--- | :--- |
-| **Trở kháng vi sai** | $90\Omega \pm 10\%$ (USB), $100\Omega$ (Ethernet/PCIe) | Phù hợp với đặc tính đường truyền, chống sóng phản xạ |
-| **Lệch pha chiều dài (Skew)** | Lệch không quá $0.15mm$ ($5 mils$) | Đảm bảo tín hiệu hai dây đến cùng một thời điểm |
-| **Độ uốn cong góc** | Uốn cong góc tròn hoặc $45^\circ$ | Tránh tích tụ điện tích và đột biến trở kháng tại góc $90^\circ$ |
-| **Mặt phẳng tham chiếu** | Đi liền mạch trên mặt đất GND liên tục | Tránh làm đứt gãy đường hồi tiếp dòng điện (Return Path) |
+## 1. Bản Chất Cốt Lõi & Chiều Dài Tới Hạn Đường Truyền
+- **Toàn vẹn tín hiệu (*Signal Integrity — SI*):** Giữ sườn xung số không bị vọt lố (*overshoot*), rung chuông (*ringing*) hay phản xạ sóng khi đi từ chân phát tới chân thu.
+- **Tiêu chí coi một dây mạch là đường truyền cao tần:** Không phụ thuộc tần số lặp lại xung nhịp mà phụ thuộc **thời gian sườn lên $t_r$ (*Rise Time*)**. Trên vật liệu FR4 (vận tốc lan truyền $v \approx 15\,\text{cm/ns}$), khi chiều dài dây $L > \frac{t_r \cdot v}{6}$ (ví dụ $t_r = 1\,\text{ns} \Rightarrow L_{\text{crit}} \approx 2.5\,\text{cm}$), dây mạch bắt buộc phải phối hợp trở kháng.
 
-## 3. Công Thức Tính Trở Kháng Đặc Tính Dải Dẫn Microstrip
-$$Z_0 \approx \frac{87}{\sqrt{\epsilon_r + 1.41}} \ln \left( \frac{5.98 h}{0.8 w + t} \right)$$
-*Trong đó: $h$ là độ dày điện môi, $w$ là độ rộng đường mạch, $t$ là độ dày lá đồng, $\epsilon_r$ là hằng số điện môi tương đối (với FR4 xấp xỉ 4.4).*
+## 2. Quy Chuẩn Đi Dây Vi Sai (USB 2.0/3.0, CAN FD/XL, Ethernet, MIPI CSI Camera)
 
-## 4. Tiêu Chuẩn Thực Hành Trong Altium / KiCad
-- Luôn sử dụng bộ lọc chiều dài (Length Tuning / Accordion) ở ngay gần vị trí phát sinh lệch chiều dài nhất.
-- Cách ly đường cao tần với đường tín hiệu tương tự bằng quy tắc $3W$ (khoảng cách giữa hai tâm đường mạch tối thiểu bằng 3 lần độ rộng đường mạch).
+| Chuẩn giao tiếp | Trở kháng vi sai $Z_{\text{diff}}$ | Lệch chiều dài tối đa ($\Delta L$) | Quy tắc đi dây bắt buộc |
+| :--- | :--- | :--- | :--- |
+| **USB 2.0 High-Speed** | $90\,\Omega \pm 10\%$ | $\le 1.25\,\text{mm}$ | Không đặt stub rẽ nhánh; đặt TVS điện dung thấp $< 1\,\text{pF}$ sát giắc |
+| **USB 3.x / PCIe** | $85\text{–}90\,\Omega$ / $85\text{–}100\,\Omega$ | $\le 0.12\,\text{mm}$ ($5\,\text{mils}$) | Tụ nối tầng AC coupling $100\,\text{nF}$ gói `0402`, khoét đồng dưới pad nếu cần |
+| **100BASE-T1 / Gigabit Ethernet** | $100\,\Omega \pm 10\%$ | $\le 0.50\,\text{mm}$ | Cách ly đường vi sai khỏi nguồn xung ít nhất $5\times$ bề rộng đường mạch |
+| **CAN FD / CAN XL** | $120\,\Omega$ | $\le 2.50\,\text{mm}$ | Trở đầu cuối tách đôi (*Split Termination*) $2 \times 60\,\Omega$ kèm tụ $4.7\,\text{nF}$ xuống GND |
+
+## 3. Công Thức Xấp Xỉ Trở Kháng Microstrip & Hàm Tính Kiểm Tra Nhanh
+
+$$Z_0 \approx \frac{87}{\sqrt{\varepsilon_r + 1.41}} \ln \left( \frac{5.98 h}{0.8 w + t} \right)$$
+
+```python
+from __future__ import annotations
+
+import math
+
+
+def microstrip_z0_ohm(width_mm: float, dielectric_h_mm: float, trace_t_mm: float = 0.035, er: float = 4.4) -> float:
+    """Ước lượng trở kháng đặc tính đơn cực Z0 (Ohm) của đường Microstrip trên nền FR4."""
+    if width_mm <= 0 or dielectric_h_mm <= 0 or trace_t_mm <= 0:
+        raise ValueError("Kích thước hình học đường mạch phải lớn hơn 0.")
+    ratio = (5.98 * dielectric_h_mm) / (0.8 * width_mm + trace_t_mm)
+    return round((87.0 / math.sqrt(er + 1.41)) * math.log(ratio), 2)
+```
+
+## 4. Quy Tắc Thực Chiến Khi Chuyển Lớp Qua Lỗ Via
+- Mỗi khi đường tín hiệu cao tần đổi từ lớp 1 sang lớp 4 qua lỗ via, dòng hồi tiếp trên mặt phẳng GND cũng phải chuyển mặt tham chiếu: bắt buộc đặt **2 lỗ `Return GND Vias` cách lỗ tín hiệu $< 1.5\,\text{mm}$**.
+- Áp dụng quy tắc `3W` cho xung nhịp SPI/SDIO/RMII và đặt điện trở dập phản xạ nối tiếp $22\,\Omega - 33\,\Omega$ ngay sát chân phát (`TX/CLK`) của MCU.
+
+## 5. Nguồn Tham Khảo Chính Thức
+- KiCad PCB Calculator & Transmission Line Docs: https://docs.kicad.org/8.0/en/pcb_calculator/pcb_calculator.html

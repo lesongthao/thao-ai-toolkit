@@ -24,7 +24,7 @@
       "url": "https://antigravity.google/docs/cli/headless/",
       "kind": "official-doc",
       "license": "Reference only; not redistributed",
-      "revision": "local CLI 1.5.8 verified"
+      "revision": "local CLI 1.5.9 verified in preceding connection probe"
     },
     {
       "id": "antigravity-skills",

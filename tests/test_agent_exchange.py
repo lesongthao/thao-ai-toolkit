@@ -30,6 +30,7 @@ class ExchangeTests(unittest.TestCase):
         self.assertFalse(parse_antigravity(envelope(finished_reason="print_timeout"), "", 0)["ok"])
         self.assertFalse(parse_antigravity(envelope(), "command was auto-denied", 0)["ok"])
         self.assertFalse(parse_antigravity(envelope(), "", 1)["ok"])
+        self.assertFalse(parse_antigravity(envelope(), "Terminal sandbox unavailable", 0)["ok"])
 
     def test_multiple_turns_are_not_silently_accepted(self) -> None:
         self.assertFalse(parse_antigravity(envelope() + "\n" + envelope(), "", 0)["ok"])

@@ -1,33 +1,44 @@
-# Giao Thức Chẩn Đoán Lỗi Ô Tô UDS (ISO 14229) & Cổng OBD-II
+# Giao Thức Chẩn Đoán Lỗi Ô Tô UDS (ISO 14229-1) & Tầng Vận Chuyển ISO-TP (ISO 15765-2)
 
-> **Mục tiêu:** Hiểu và lập trình giao tiếp với hệ thống chẩn đoán lỗi trên ô tô *(UDS - Unified Diagnostic Services)* qua cổng OBD-II bằng CAN Bus: Đọc và xóa mã lỗi *(DTC - Diagnostic Trouble Codes)*, đọc dữ liệu đóng băng *(Freeze Frame)* và lập trình flash ECU.
+> Mức kiểm chứng: tài liệu tham khảo dựa trên chuẩn ISO 14229-1 và ISO 15765-2; tuyệt đối không gửi dịch vụ ghi/xóa (`0x2E`, `0x31`, `0x34`) lên xe thương mại khi chưa có tài liệu ma trận CAN của nhà sản xuất.
 
----
+## 1. Cấu Trúc Bản Tin UDS & Quy Tắc Phản Hồi Tích Cực / Tiêu Cực
 
-## 1. Bản Chất Của Chẩn Đoán UDS (Theo Feynman)
+- **Phản hồi tích cực (*Positive Response*):** Byte đầu tiên của tải UDS bằng **`SID + 0x40`** (ví dụ gửi `0x22 F1 90` đọc số khung VIN $\rightarrow$ ECU trả lời `0x62 F1 90 <17 bytes VIN>`).
+- **Phản hồi từ chối (*Negative Response*):** Có cấu trúc 3 bytes **`0x7F <SID_gốc> <NRC>`**, trong đó `NRC` (*Negative Response Code*) chỉ rõ nguyên nhân:
+  - `0x11` (`serviceNotSupported`), `0x13` (`incorrectMessageLengthOrInvalidFormat`), `0x22` (`conditionsNotCorrect` — ví dụ xe đang lăn bánh nên cấm nạp lại ECU), `0x33` (`securityAccessDenied`), `0x78` (`responsePending` — ECU xin gia hạn thời gian chờ `P2*`).
 
-- **Khi xe ô tô nổi đèn "Cá vàng" *(Check Engine)*:** Người thợ sửa xe cắm một chiếc máy quét chẩn đoán vào cổng OBD-II dưới vô-lăng.
-- **Quy trình hỏi đáp UDS:** Giống như **bác sĩ khám bệnh hỏi bệnh nhân**:
-  - Bác sĩ hỏi dịch vụ `0x19`: *"Anh đang đau ở chỗ nào?"*
-  - Hộp ECU trả lời mã DTC: `"P0300 - Phát hiện bỏ lửa ngẫu nhiên ở bu-gi xi-lanh"`.
-  - Bác sĩ hỏi dịch vụ `0x22`: *"Lúc bị đau thì nhiệt độ nước làm mát và vòng tua máy là bao nhiêu?"* *(Freeze Frame)*.
-  - Hộp ECU trả về các thông số cảm biến lúc tai nạn xảy ra $\rightarrow$ Thợ sửa xe biết chính xác linh kiện nào cần thay!
-
----
-
-## 2. Bảng Các Mã Dịch Vụ UDS Chuẩn (Service Identifiers - SID)
-
-| Service ID (Hex) | Tên Dịch Vụ Kỹ Thuật | Chức Năng Nghiệp Vụ |
+| SID | Tên dịch vụ chuẩn ISO 14229 | Ứng dụng thực tế trong chẩn đoán & sản xuất |
 | :---: | :--- | :--- |
-| **`0x10`** | DiagnosticSessionControl | Chuyển đổi phiên làm việc: Phiên mặc định (Default), Lập trình (Programming), hoặc Mở rộng (Extended). |
-| **`0x19`** | ReadDTCInformation | Đọc danh sách các mã lỗi hiện thời hoặc mã lỗi lịch sử lưu trong bộ nhớ. |
-| **`0x14`** | ClearDiagnosticInformation | Xóa sạch bộ nhớ mã lỗi và tắt đèn cảnh báo trên táp-lô. |
-| **`0x22`** | ReadDataByIdentifier | Đọc giá trị cảm biến theo mã định danh DID (Ví dụ DID `0xF190`: Đọc số khung VIN của xe). |
-| **`0x27`** | SecurityAccess | Mở khóa bảo mật bằng thuật toán Seed & Key trước khi cho phép nạp lại phần mềm ECU. |
-| **`0x2E`** | WriteDataByIdentifier | Ghi đè thông số cấu hình vào bộ nhớ EEPROM của xe. |
+| `0x10` | `DiagnosticSessionControl` | Chuyển phiên `0x01` Default, `0x02` Programming (Bootloader), `0x03` Extended |
+| `0x11` | `ECUReset` | Khởi động lại cứng (`0x01`) hoặc mềm (`0x03`) sau khi cập nhật cấu hình |
+| `0x14` / `0x19` | `ClearDTC` / `ReadDTCInformation` | Đọc mã lỗi 3-byte DTC kèm mặt nạ trạng thái (`0x19 02 AF`) và xóa lỗi lưu trữ |
+| `0x22` / `0x2E` | `Read/WriteDataByIdentifier` | Đọc thông số thời gian thực (SoC pin, nhiệt độ cell, VIN `0xF190`) theo DID 16-bit |
+| `0x27` | `SecurityAccess` | Xin `Seed` lẻ (`0x27 01`) và gửi `Key` chẵn (`0x27 02`) mở khóa vùng nhạy cảm |
+| `0x34` / `0x36` / `0x37` | `RequestDownload` / `TransferData` | Nạp phân vùng firmware mới qua cổng chẩn đoán CAN/DoIP |
+| `0x3E` | `TesterPresent` | Gói nhịp tim `0x3E 00` mỗi `2000 ms` giữ phiên mở rộng không bị tự thoát về Default |
 
----
+## 2. Phân Mảnh Gói Tin Dài Bằng ISO-TP (ISO 15765-2 Trên Khung CAN 8 Bytes)
 
-## 3. Cấu Trúc Khung Tin Vận Chuyển ISO-TP (ISO 15765-2)
-CAN Bus chỉ gửi được tối đa 8 byte một lần. Để gửi chuỗi số khung xe VIN (17 ký tự):
-- Giao thức **ISO-TP** tự động chia nhỏ gói tin thành: Khung đầu tiên *(First Frame - FF)* $\rightarrow$ Khung xác nhận điều khiển luồng *(Flow Control - FC)* $\rightarrow$ Các khung liên tiếp *(Consecutive Frames - CF)*, đảm bảo truyền dữ liệu dài qua CAN hoàn hảo.
+- **Single Frame (`SF`, nibble cao `0x0`):** Tải $\le 7\,\text{bytes}$, ví dụ `[0x03, 0x22, 0xF1, 0x90, 0xAA, 0xAA, 0xAA, 0xAA]`.
+- **First Frame (`FF`, nibble cao `0x1`):** Tải $> 7\,\text{bytes}$, 12 bit đầu chỉ tổng độ dài tải (tối đa 4095 bytes), kèm 6 bytes dữ liệu đầu tiên.
+- **Flow Control (`FC`, nibble cao `0x3`):** Máy thu gửi ngược lại chỉ định `BlockSize` và thời gian nghỉ tối thiểu `STmin` trước khi máy phát đẩy chuỗi **Consecutive Frames (`CF`, `0x21..0x2F`)**.
+
+```c
+#include <stdint.h>
+#include <stdbool.h>
+
+// Đóng gói khung đơn UDS ReadDataByIdentifier (0x22) trên CAN 8-byte có đệm 0xAA
+void build_uds_read_did_sf(uint16_t did, uint8_t can_payload[8]) {
+    can_payload[0] = 0x03U;                     // ISO-TP Single Frame, độ dài 3 bytes
+    can_payload[1] = 0x22U;                     // SID: ReadDataByIdentifier
+    can_payload[2] = (uint8_t)(did >> 8U);      // DID MSB
+    can_payload[3] = (uint8_t)(did & 0xFFU);    // DID LSB
+    for (int i = 4; i < 8; i++) {
+        can_payload[i] = 0xAAU;                 // Đệm chuẩn tránh độ dài khung biến thiên
+    }
+}
+```
+
+## 3. Nguồn Tham Khảo Chính Thức
+- Linux Kernel SocketCAN ISO-TP (`can-isotp`) Documentation: https://docs.kernel.org/networking/iso15765-2.html

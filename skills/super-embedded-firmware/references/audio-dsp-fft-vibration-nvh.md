@@ -1,5 +1,7 @@
 # Cẩm Nang Xử Lý Tín Hiệu Âm Thanh & Rung Động (Audio DSP & NVH)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Biến đổi Fourier nhanh (Fast Fourier Transform - FFT):** Thuật toán toán học kỳ diệu giúp phân tách một tín hiệu âm thanh hoặc rung lắc hỗn loạn theo thời gian thành các thành phần tần số đơn lẻ cấu thành nên nó.
 - **Ẩn dụ đời sống:** Giống như một chiếc lăng kính khúc xạ: ánh sáng mặt trời chiếu vào lăng kính bị bẻ cong và tách ra thành 7 sắc cầu vồng riêng biệt (Đỏ, Cam, Vàng, Lục, Lam, Chàm, Tím); FFT cũng tách một âm thanh phức tạp thành các nốt nhạc tần số cao thấp khác nhau.

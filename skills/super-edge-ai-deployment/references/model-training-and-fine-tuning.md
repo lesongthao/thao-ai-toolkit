@@ -1,5 +1,7 @@
 # Quy Trình Huấn Luyện Mô Hình (Training) & Tinh Chỉnh (Fine-Tuning) Chuẩn Mực
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Nắm vững chu trình huấn luyện mô hình học máy và thị giác máy tính (YOLOv8/v11) và tinh chỉnh mô hình ngôn ngữ lớn bằng kỹ thuật LoRA/QLoRA tiết kiệm VRAM.
 
 ---

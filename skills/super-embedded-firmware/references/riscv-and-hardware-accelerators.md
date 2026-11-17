@@ -1,5 +1,7 @@
 # Cẩm Nang Kiến Trúc RISC-V & Tăng Tốc Phần Cứng AI
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Kiến trúc tập lệnh RISC-V (Open Standard ISA):** Kiến trúc vi xử lý nguồn mở hoàn toàn, không phải trả phí bản quyền như ARM hay x86. Cho phép tùy biến tự do các tập lệnh mở rộng theo nhu cầu riêng.
 - **Ẩn dụ đời sống:** ARM giống như một căn biệt thự xây sẵn tiện nghi nhưng bạn không được đập tường sửa chữa; RISC-V giống như bản thiết kế mở: bạn tự do xây thêm một căn phòng bí mật (bộ tăng tốc AI) gắn thẳng vào phòng khách của ngôi nhà.

@@ -1,5 +1,7 @@
 # Cẩm Nang Phát Triển Phần Mềm Hướng Đặc Tả OpenSpec
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Quy trình hướng đặc tả (Spec-Driven SDLC):** Triết lý kỹ thuật yêu cầu viết đặc tả kỹ thuật chi tiết và ma trận kiểm thử trước khi gõ bất kỳ một dòng mã nguồn nào.
 - **Ẩn dụ đời sống:** Giống như xây dựng một cây cầu lớn: kỹ sư xây dựng bắt buộc phải vẽ bản thiết kế chi tiết, tính toán tải trọng chịu lực và được hội đồng thẩm định phê duyệt trước khi công nhân đổ mẻ bê tông đầu tiên.

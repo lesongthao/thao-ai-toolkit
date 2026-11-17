@@ -1,5 +1,7 @@
 # Cẩm Nang Thuật Ngữ AI & Hệ Thống Nhúng (Song Ngữ Anh - Việt & Bản Chất)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > Tài liệu đồng hành học tập dành riêng cho Kỹ sư **Lê Sông Thao**  
 > Nguyên tắc: Luôn mở ngoặc tiếng Việt và giải thích bằng ví dụ đời sống thực tế dễ hiểu
 

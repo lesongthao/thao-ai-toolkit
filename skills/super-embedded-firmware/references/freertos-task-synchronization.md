@@ -1,5 +1,7 @@
 # FreeRTOS Task Synchronization & Memory Safety Architecture
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Nguyên Tắc Phân Quyền & Ưu Tiên Task (Task Priorities)
 Trong hệ thống nhúng đa nhiệm (FreeRTOS trên ESP32/STM32):
 * **Task khẩn cấp (Priority High: 5 - 10):** Đọc cảm biến ngắt, giải mã gói tin truyền thông (UART/CAN). Phải xử lý cực nhanh rồi nhường CPU (`vTaskDelay(1)` hoặc chờ Queue).

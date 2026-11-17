@@ -1,5 +1,7 @@
 # Quản Trị ChromaDB Cấp Sản Xuất & Tinh Chỉnh Chỉ Mục HNSW
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Xây dựng kho lưu trữ vector nhúng *(Vector Database)* bền vững trên ổ cứng với ChromaDB theo chuẩn VinUni Day 06, tối ưu hóa chỉ mục HNSW để tìm kiếm dưới 15ms trên hàng trăm ngàn tài liệu.
 
 ---

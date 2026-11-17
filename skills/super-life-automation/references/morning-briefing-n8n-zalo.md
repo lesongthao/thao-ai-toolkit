@@ -1,5 +1,7 @@
 # Hướng Dẫn Tự Động Hóa Morning Briefing & Quản Lý Cuộc Sống
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > Nguồn tham chiếu: [googleworkspace/cli](https://github.com/googleworkspace/cli) · [enescingoz/awesome-n8n-templates](https://github.com/enescingoz/awesome-n8n-templates) · [PhucMPham/zalo-agent-cli](https://github.com/PhucMPham/zalo-agent-cli)  
 > Mục tiêu: Thiết lập hệ thống thư ký cá nhân ảo hoạt động tự động 24/7
 

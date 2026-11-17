@@ -1,5 +1,7 @@
 # Cẩm Nang An Ninh Ứng Dụng & Phòng Vệ OWASP Top 10
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Dự án an ninh ứng dụng web mở (OWASP - Open Web Application Security Project):** Bảng tổng hợp 10 lỗ hổng an ninh nguy hiểm nhất thế giới mà mọi kỹ sư phần mềm bắt buộc phải phòng tránh.
 - **Ẩn dụ đời sống:** Giống như 10 điều cấm kỵ khi xây nhà: không để cửa sổ mở toang, không giấu chìa khóa dưới thảm chùi chân, và không cho người lạ bước thẳng vào phòng ngủ mà không hỏi giấy tờ.

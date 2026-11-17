@@ -1,5 +1,7 @@
 # Tăng Tốc Suy Luận AI Bằng NVIDIA TensorRT (Engine Optimization)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Chuyển đổi mô hình Deep Learning thành tệp nhị phân `.engine` tối ưu riêng cho phần cứng GPU NVIDIA (Jetson Orin, RTX) với tốc độ tăng tốc gấp 3 đến 5 lần so với PyTorch gốc.
 
 ---

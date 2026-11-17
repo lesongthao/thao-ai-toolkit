@@ -1,5 +1,7 @@
 # Cẩm Nang Tự Động Hóa CI/CD Với GitHub Actions
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Tích hợp và Triển khai liên tục (CI/CD - Continuous Integration / Continuous Deployment):** Đường ống tự động kiểm tra cú pháp, chạy unit test, quét mã độc và đóng gói phần mềm mỗi khi kỹ sư đẩy code (`git push`) lên máy chủ Git.
 - **Ẩn dụ đời sống:** Giống như dây chuyền kiểm định xe hơi tự động: mỗi khi lắp ráp xong một bộ phận, xe chạy qua trạm đo phanh, trạm xịt nước thử kín và trạm đo khí thải; nếu có bất kỳ trạm nào báo lỗi (đèn đỏ), dây chuyền lập tức dừng lại, không cho phép xe xuất xưởng.

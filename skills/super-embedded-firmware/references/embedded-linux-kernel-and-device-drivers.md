@@ -1,5 +1,7 @@
 # Lập Trình Nhúng Linux: Cây Thiết Bị (Device Tree) & Trình Điều Khiển Thiết Bị (Device Driver)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Nắm vững cấu trúc nhân hệ điều hành Linux nhúng *(Embedded Linux)* trên Raspberry Pi, NVIDIA Jetson và máy tính điều khiển xe ô tô: Cấu hình phần cứng bằng Device Tree (`.dts`), viết module nhân Kernel (`.ko`) và giao tiếp phần cứng qua tệp thiết bị ký tự *(Character Device)*.
 
 ---

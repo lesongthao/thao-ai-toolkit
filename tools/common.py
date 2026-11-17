@@ -47,6 +47,9 @@ def local_links(text: str) -> Iterator[str]:
         if parsed.scheme or parsed.netloc or not parsed.path:
             continue
         yield unquote(parsed.path)
+    # Các bảng skill thường dùng code span thay vì Markdown link.
+    for target in re.findall(r"`((?:references|scripts|assets)/[^`\n]+)`", text):
+        yield unquote(target)
 
 
 def check_links(path: Path, boundary: Path) -> list[str]:

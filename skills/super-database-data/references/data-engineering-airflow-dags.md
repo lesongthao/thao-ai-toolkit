@@ -1,5 +1,7 @@
 # Cẩm Nang Lập Lịch Luồng Dữ Liệu Lớn Apache Airflow
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Đồ thị có hướng không chu trình (Directed Acyclic Graph - DAG):** Khung lập lịch và điều phối các tác vụ kỹ thuật dữ liệu (ETL / ELT) phức tạp theo một trình tự thời gian nghiêm ngặt.
 - **Ẩn dụ đời sống:** Giống như một công thức nấu ăn chuyên nghiệp: bạn phải vo gạo và cắm cơm trước (Bước 1), trong lúc đó xào thịt bò (Bước 2), và chỉ khi cả cơm lẫn thịt chín thì mới dọn ra bàn ăn (Bước 3); nếu nồi cơm bị sống (lỗi), hệ thống sẽ nấu lại (Retry) mà không dọn món ăn hỏng lên bàn.

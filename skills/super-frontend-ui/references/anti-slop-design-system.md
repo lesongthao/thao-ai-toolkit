@@ -1,5 +1,7 @@
 # Quy Chuẩn Thiết Kế Giao Diện Web Anti-Slop & Bảng Màu OKLCH
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > Nguồn tham chiếu: [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) · [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) · [pbakaus/impeccable](https://github.com/pbakaus/impeccable)  
 > Mục tiêu: Xây dựng giao diện đẳng cấp, thanh lịch, tối giản phong cách Linear / Vercel
 

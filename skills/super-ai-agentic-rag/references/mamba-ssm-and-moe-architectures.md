@@ -1,5 +1,7 @@
 # Cẩm Nang Kiến Trúc AI Thế Hệ Mới: Mamba SSM & Hỗn Hợp MoE
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Mô hình không gian trạng thái chọn lọc (Mamba State Space Model - SSM):** Kiến trúc đột phá thay thế cơ chế Attention của Transformer, cho phép mô hình AI xử lý các chuỗi văn bản hoặc luồng telemetry dài hàng triệu tokens với độ phức tạp tính toán tuyến tính $O(N)$ thay vì bậc hai $O(N^2)$.
 - **Hỗn hợp các chuyên gia (Mixture of Experts - MoE):** Thay vì kích hoạt toàn bộ mạng nơ-ron cho mỗi từ (rất tốn điện và chậm), MoE chia mạng thành nhiều "chuyên gia" nhỏ và dùng một mạng định tuyến (Router Gate) chỉ đánh thức 2 chuyên gia giỏi nhất cho câu hỏi đó.

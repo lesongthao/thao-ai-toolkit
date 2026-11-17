@@ -1,5 +1,7 @@
 # Cẩm Nang Visual SLAM & Đo Đạc Quang Học (Visual Odometry)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Định vị và lập bản đồ đồng thời (Visual SLAM - Simultaneous Localization and Mapping):** Kỹ thuật cho phép robot hoặc xe tự hành sử dụng camera để vừa vẽ bản đồ môi trường xung quanh vừa tự xác định tọa độ của chính nó trong bản đồ đó.
 - **Đo đạc quang học (Visual Odometry - VO):** Ước tính quãng đường và góc quay của xe giữa hai khung hình liên tiếp bằng cách theo dõi sự dịch chuyển của các điểm ảnh.

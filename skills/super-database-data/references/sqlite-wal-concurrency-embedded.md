@@ -1,5 +1,7 @@
 # Cấu Hình SQLite Tốc Độ Cao Với Chế Độ WAL (Write-Ahead Logging)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Tối ưu hóa cơ sở dữ liệu SQLite trong các dự án bãi đỗ xe thông minh (như đồ án tốt nghiệp của anh Thao) hoặc thiết bị nhúng để có thể ghi nhận diện xe và đọc thống kê cùng một lúc mà không bao giờ bị lỗi khóa tệp *(Database Locked Error)*.
 
 ---

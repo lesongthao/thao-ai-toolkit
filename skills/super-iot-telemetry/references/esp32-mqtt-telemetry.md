@@ -1,5 +1,7 @@
 # Hướng Dẫn Kết Nối MQTT & Đọc Cảm Biến Trên ESP32 Chuẩn Mực
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Truyền dữ liệu cảm biến từ ESP32 lên MQTT Broker (ThingsBoard, EMQX, HiveMQ) ổn định, tự phục hồi khi mất WiFi và lọc nhiễu cảm biến bằng thuật toán trung vị (Median Filter).
 
 ---

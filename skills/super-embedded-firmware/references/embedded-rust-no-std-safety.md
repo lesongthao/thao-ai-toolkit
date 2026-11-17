@@ -1,5 +1,7 @@
 # Cẩm Nang Lập Trình Nhúng An Toàn Bộ Nhớ Bằng Embedded Rust
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Embedded Rust (`no_std`):** Ngôn ngữ lập trình hệ thống hiện đại mang lại hiệu năng cao tương đương C/C++ nhưng triệt tiêu hoàn toàn các lỗi chí mạng như tràn bộ đệm (Buffer Overflow), con trỏ lơ lửng (Dangling Pointer) và tranh chấp dữ liệu (Data Race) ngay tại thời điểm biên dịch.
 - **Ẩn dụ đời sống:** Lập trình C giống như lái xe máy không đội mũ bảo hiểm: rất nhẹ và nhanh nhưng ngã một cái là chấn thương sọ não (lỗi bộ nhớ); Rust giống như bộ khung bảo vệ bọc thép: trình biên dịch (Borrow Checker) bắt bạn thắt dây an toàn trước khi nổ máy, không cho phép bạn làm điều dại dột.

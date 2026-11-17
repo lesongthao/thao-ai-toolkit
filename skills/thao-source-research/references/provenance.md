@@ -1,5 +1,7 @@
 # Quy tắc chọn nguồn
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 Mỗi mục nên có: id, title, url, checked_on, revision và license.
 Đối với tài liệu online, revision Git của repo và URL live là hai sự thật khác nhau; nội dung trang live có thể đổi sau ngày kiểm tra.
 Giữ LICENSE/NOTICE đi kèm khi phân phối lại upstream; nếu chưa rõ giấy phép, chỉ ghi liên kết và chưa nhập nội dung.

@@ -1,5 +1,7 @@
 # Lọc Nhiễu Tín Hiệu Cảm Biến Bằng Bộ Lọc Kalman 1D & Moving Average
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Xử lý tín hiệu cảm biến rung lắc, dao động điện áp hoặc cảm biến khoảng cách siêu âm bị nhảy số ảo bằng các thuật toán xử lý tín hiệu số DSP *(Digital Signal Processing)* nhẹ nhàng chạy được trên vi điều khiển.
 
 ---

@@ -1,5 +1,7 @@
 # Quản Trị Cơ Sở Dữ Liệu PostgreSQL & Hàng Đợi Redis BullMQ
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > Nguồn tham chiếu: [prisma/prisma](https://github.com/prisma/prisma) · [supabase/supabase](https://github.com/supabase/supabase) · [OptimalBits/bull](https://github.com/OptimalBits/bull)  
 > Mục tiêu: Đảm bảo dữ liệu toàn vẹn, bảo mật nhiều lớp và xử lý tác vụ nền ổn định
 

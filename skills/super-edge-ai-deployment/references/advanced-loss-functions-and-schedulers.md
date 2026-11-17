@@ -1,5 +1,7 @@
 # Cẩm Nang Hàm Mất Mát Nâng Cao & Lịch Điều Chỉnh Tốc Độ Học
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Hàm mất mát tiêu điểm (Focal Loss):** Được thiết kế để giải quyết bài toán mất cân bằng dữ liệu cực đoan (Class Imbalance - ví dụ xe đỗ vi phạm chỉ chiếm 1%, xe bình thường chiếm 99%). Hàm tự động giảm mức phạt đối với các mẫu dữ liệu dễ nhận diện, buộc mô hình phải dồn toàn bộ sự tập trung vào các mẫu khó.
 - **Ẩn dụ đời sống:** Giống như một thầy giáo kèm học sinh: những bài toán cộng trừ đơn giản học sinh đã làm đúng 100 lần thì không cần chấm điểm khen ngợi nữa; thầy giáo dành toàn bộ thời gian uốn nắn và sửa bài cho những bài toán đố hóc búa mà học sinh hay làm sai.

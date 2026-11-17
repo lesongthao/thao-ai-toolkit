@@ -1,5 +1,7 @@
 # Cẩm Nang Chuẩn Truyền Thông Công Nghiệp OPC UA
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Kiến trúc thống nhất OPC (Open Platform Communications Unified Architecture - OPC UA):** Chuẩn truyền thông độc lập nền tảng dành cho nền công nghiệp 4.0 và tự động hóa nhà máy.
 - **Ẩn dụ đời sống:** Giống như một hiệp ước ngôn ngữ toàn cầu trong khu công nghiệp: dù robot của Đức (KUKA), PLC của Nhật (Omron/Mitsubishi) hay biến tần của Mỹ (Rockwell), tất cả đều có thể trao đổi thông tin với nhau qua một giao thức chuẩn hóa duy nhất.

@@ -1,5 +1,7 @@
 # Hướng Dẫn Sản Xuất Video Ngắn Viral & Podcast Thư Giãn
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > Nguồn tham chiếu: [OpenCut-app/OpenCut](https://github.com/OpenCut-app/OpenCut) · [harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) · [pnnbao97/VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS)  
 > Mục tiêu: Tự động hóa sản xuất video ngắn TikTok/Reels/Shorts và Podcast Lofi thư giãn
 

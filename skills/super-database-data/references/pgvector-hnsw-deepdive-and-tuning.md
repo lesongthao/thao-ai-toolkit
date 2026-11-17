@@ -1,5 +1,7 @@
 # Cẩm Nang Tối Ưu Chỉ Mục Đồ Thị pgvector HNSW
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **pgvector HNSW (Hierarchical Navigable Small World):** Chỉ mục đồ thị đa tầng tốc độ cao tích hợp trực tiếp vào PostgreSQL, cho phép tìm kiếm hàng triệu véc-tơ ngữ nghĩa trong tích tắc.
 - **Ẩn dụ đời sống:** Giống như mạng lưới giao thông liên tỉnh: tầng trên cùng là các tuyến cao tốc Bắc - Nam nhảy cóc qua các thành phố lớn (nhảy bước lớn); khi tới gần đích, bạn rẽ xuống đường quốc lộ, rồi xuống ngõ nhỏ để tìm chính xác số nhà cần đến.

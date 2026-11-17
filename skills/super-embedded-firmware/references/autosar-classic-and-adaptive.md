@@ -1,5 +1,7 @@
 # Kiến Trúc Phần Mềm Ô Tô Chuẩn AUTOSAR (Classic & Adaptive Platform)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Nắm vững cấu trúc phân tầng tiêu chuẩn công nghiệp ô tô toàn cầu AUTOSAR *(AUTomotive Open System ARchitecture)* được áp dụng tại VinFast, Bosch và các hãng sản xuất xe hơi hàng đầu.
 
 ---

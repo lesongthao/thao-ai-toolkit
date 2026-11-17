@@ -1,5 +1,7 @@
 # Cẩm Nang Chuẩn Giao Thức Ngữ Cảnh Mô Hình (Model Context Protocol - MCP)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Giao thức ngữ cảnh mô hình (Model Context Protocol - MCP):** Là chuẩn kết nối mở do Anthropic khởi xướng, đóng vai trò như cổng cắm USB-C chung cho toàn bộ thế giới AI.
 - **Ẩn dụ đời sống:** Trước đây mỗi thiết bị điện thoại dùng một chân sạc riêng. MCP chính là chuẩn sạc Type-C: bất kỳ Agent nào (Claude, Gemini, Antigravity) cũng có thể cắm vào bất kỳ nguồn dữ liệu hay công cụ nào (PostgreSQL, GitHub, ESP32 Serial) thông qua một ngôn ngữ chuẩn.

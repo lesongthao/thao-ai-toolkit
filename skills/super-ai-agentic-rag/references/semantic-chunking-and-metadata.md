@@ -1,5 +1,7 @@
 # Phân Đoạn Văn Bản Theo Ngữ Nghĩa (Semantic Chunking) & Làm Giàu Metadata
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Chia nhỏ tài liệu văn bản dài thành các đoạn *(Chunks)* giữ nguyên vẹn ngữ cảnh ý nghĩa theo chuẩn LlamaIndex và bài Lab VinUni Day 06, gắn thẻ thông tin bổ trợ *(Metadata)* để truy xuất chính xác 100%.
 
 ---

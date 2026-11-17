@@ -1,5 +1,7 @@
 # Cẩm Nang Giao Thức Mạng Tầm Xa LoRaWAN Công Nghiệp
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Mạng diện rộng tầm xa (Long Range Wide Area Network - LoRaWAN):** Công nghệ truyền dữ liệu không dây công suất cực thấp, cho phép cảm biến gửi dữ liệu đi xa 10 - 15 km mà chỉ cần một viên pin con thỏ chạy suốt 5 năm.
 - **Ẩn dụ đời sống:** Giống như một chiếc còi cứu hộ phát ra âm thanh tần số đặc biệt: dù gió thổi ầm ầm (nhiễu môi trường lớn), người ở trạm gác cách xa hàng cây số vẫn nghe thấy rõ tín hiệu nhờ công nghệ biến điệu trải phổ Chirp Spread Spectrum.

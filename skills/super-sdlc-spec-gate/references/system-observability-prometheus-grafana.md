@@ -1,5 +1,7 @@
 # Cẩm Nang Giám Sát Hệ Thống & Đo Đạc (Prometheus & Grafana)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Khả năng quan sát hệ thống (Observability):** Thu thập toàn diện 3 trụ cột thông tin của hệ thống: Chỉ số định lượng (Metrics), Nhật ký hoạt động (Logs), và Truy vết phân tán (Distributed Traces).
 - **Prometheus:** Cơ sở dữ liệu chuỗi thời gian (Time-Series DB) định kỳ kéo (Pull Model) các chỉ số đo đạc từ máy chủ, vi điều khiển và card GPU qua cổng HTTP `/metrics`.

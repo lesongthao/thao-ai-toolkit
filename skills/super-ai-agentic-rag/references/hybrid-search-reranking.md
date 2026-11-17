@@ -1,5 +1,7 @@
 # Kỹ Thuật Hybrid Search RRF & Context Engineering (Agentic RAG)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > Kế thừa từ thực nghiệm: VinUni Day 06 (Data Ingestion) & Day 07 (Context Engineering)  
 > Mục tiêu: Tối ưu retrieval accuracy (Hit@3 = 100%), loại bỏ ảo giác bằng cơ chế Abstention
 

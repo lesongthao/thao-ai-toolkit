@@ -1,5 +1,7 @@
 # Cẩm Nang Điều Phối Cụm Dịch Vụ Docker Compose
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Điều phối cụm dịch vụ (Docker Compose):** Công cụ định nghĩa và vận hành nhiều container liên kết với nhau chỉ bằng một tệp cấu hình YAML duy nhất.
 - **Ẩn dụ đời sống:** Giống như dàn nhạc giao hưởng: thay vì người kỹ sư phải chạy từng lệnh khởi động trống, đàn vĩ cầm, kèn đồng riêng rẽ, Docker Compose là người nhạc trưởng gõ đũa một cái là toàn bộ hệ thống (Web API, Cơ sở dữ liệu, Hàng đợi, Vector DB) cùng hòa âm nhịp nhàng.
@@ -19,7 +21,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgresql://thao_admin:SecretPass123@postgres-db:5432/thao_toolkit_db
+      - DATABASE_URL=${DATABASE_URL:?Set DATABASE_URL}
       - REDIS_URL=redis://redis-cache:6379/0
     depends_on:
       postgres-db:
@@ -33,7 +35,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: thao_admin
-      POSTGRES_PASSWORD: SecretPass123
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
       POSTGRES_DB: thao_toolkit_db
     volumes:
       - pgdata_volume:/var/lib/postgresql/data

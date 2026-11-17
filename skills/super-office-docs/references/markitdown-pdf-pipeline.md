@@ -1,5 +1,7 @@
 # Pipeline Xử Lý Tài Liệu PDF & Văn Phòng Cấp Sản Xuất
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > Nguồn tham chiếu: [microsoft/markitdown](https://github.com/microsoft/markitdown) · [opendatalab/MinerU](https://github.com/opendatalab/MinerU)  
 > Áp dụng thực tế: Xử lý tài liệu 35-180 trang cho RAG Ingestion (Day 06 & Day 07)
 

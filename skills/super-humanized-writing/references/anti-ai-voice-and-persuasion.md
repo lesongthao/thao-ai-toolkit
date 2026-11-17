@@ -1,5 +1,7 @@
 # Bộ Quy Tắc Khử Mùi AI & Giao Tiếp Thấu Cảm
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > Nguồn tham chiếu: [blader/humanizer](https://github.com/blader/humanizer) · [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)  
 > Mục tiêu: Viết tự nhiên như người bản xứ, truyền cảm hứng và xây dựng mối quan hệ chân thành
 

@@ -1,34 +1,40 @@
-# Quy Chuẩn Thiết Kế Mạch In (PCB Design Rules) Trên Altium Designer & KiCad
+# Quy Chuẩn Thiết Kế Mạch In (PCB Design Rules) Trên KiCad & Altium Designer
 
-> **Mục tiêu:** Thiết kế mạch in nhiều lớp (4 - 6 Layer) chuẩn công nghiệp cho vi điều khiển tốc độ cao (ESP32, STM32, ARM) và bộ xử lý AI biên: Kiểm soát trở kháng đường truyền (Impedance Control), phân tầng lớp đất (Ground Plane) và chống suy hao tín hiệu.
+> Mức kiểm chứng: tài liệu tham khảo dựa trên chuẩn IPC-2221 và năng lực gia công phổ thông của các xưởng mạch 2–4 lớp; luôn nạp tệp Design Rules của xưởng gia công cụ thể trước khi chạy DRC.
 
----
+## 1. Cấu Trúc Xếp Lớp Mạch 4 Lớp Tiêu Chuẩn (`4-Layer Stackup` Dày `1.6 mm`)
 
-## 1. Bản Chất Các Lớp Trong Mạch In Đa Tầng (Theo Feynman)
+Với bo mạch chứa WiFi/BLE (ESP32), giao tiếp camera/USB hoặc ADC độ chính xác cao, cấu trúc xếp lớp **`Signal / GND / Power(Signal) / Signal`** cho hiệu quả chống nhiễu vượt trội so với mạch 2 lớp:
+- **L1 (`Top` — Đồng `1 oz / 35 um`):** Linh kiện chính, đường vi sai USB/Ethernet, ăng-ten RF và đường xung nhịp ngắn.
+- **L2 (`Inner 1` — `GND Plane` liền khối 100%):** Cách L1 lớp prepreg mỏng (`~0.10 – 0.21 mm`, ví dụ cấu hình `7628` hoặc `2116`), đóng vai trò mặt phẳng tham chiếu trở kháng và lá chắn từ trường.
+- **L3 (`Inner 2` — `3V3 / 5V Power`):** Phân vùng nguồn sạch cách xa nhau ít nhất `0.5 mm`.
+- **L4 (`Bottom` — Đồng `1 oz / 35 um`):** Đường tín hiệu tốc độ thấp, giắc đấu nối phụ.
 
-- **Mạch 2 lớp thông thường:** Giống như một **ngã tư đường làng không có cầu vượt**: Dây nguồn, dây tín hiệu và dây mass (GND) cắt chéo nhau lung tung. Khi có tín hiệu xung nhịp cao (Clock 240MHz của ESP32), từ trường phát ra làm méo mó tín hiệu xung quanh $\rightarrow$ Mạch chập chờn, tự khởi động lại ngẫu nhiên!
-- **Mạch 4 lớp tiêu chuẩn công nghiệp (Stackup 4-Layer):**
-  - **Lớp 1 (Top Layer):** Dành riêng cho linh kiện và đường tín hiệu tốc độ cao.
-  - **Lớp 2 (GND Plane):** Một tấm đồng liền khối 100% làm mặt phẳng tham chiếu đất. Nó giống như **một chiếc đệm hấp thụ toàn bộ sóng điện từ**, triệt tiêu nhiễu xuyên âm *(Crosstalk)*!
-  - **Lớp 3 (Power Plane):** Tấm đồng cấp nguồn ổn định (3.3V / 5.0V).
-  - **Lớp 4 (Bottom Layer):** Đường tín hiệu phụ và đường dây cơ cấu chấp hành (Relay, PWM).
+## 2. Bảng Thông Số Khai Báo DRC An Toàn (Tương Thích Xưởng Mạch Tiêu Chuẩn Không Phụ Phí)
 
----
+| Hạng mục DRC | Thông số tối thiểu xưởng hỗ trợ | Thông số khuyến nghị an toàn thực chiến |
+| :--- | :--- | :--- |
+| **Độ rộng đường tín hiệu / Khoảng cách (`Track / Clearance`)** | `0.127 mm` (`5 mil`) | `0.20 – 0.25 mm` cho tín hiệu số; `>= 0.50 mm` cho nhánh nguồn phụ |
+| **Lỗ Via thông thường (`Drill / Pad Diameter`)** | `0.20 mm / 0.40 mm` | **`0.30 mm` lỗ khoan / `0.60 mm` vòng đồng** (bền nhiệt, giá tiêu chuẩn) |
+| **Khoảng cách đồng tới mép bo (`Copper to Edge`)** | `0.25 mm` | `>= 0.40 mm` (cho đường phay V-cut chọn `>= 0.50 mm`) |
+| **Chữ in lụa (`Silkscreen Width / Height`)** | `0.15 mm / 0.80 mm` | Độ nét `0.15 mm`, cao `1.0 mm`, không đè lên pad hàn hở |
 
-## 2. Quy Tắc Đi Dây Vi Sai & Trở Kháng Đường Truyền (Differential Pairs)
+## 3. Công Thức IPC-2221 Tính Bề Rộng Đường Đồng Theo Dòng Tải & Bố Trí Ăng-Ten ESP32
 
-Khi đi dây các giao tiếp tốc độ cao như USB D+/D- ($90\Omega$) hoặc Ethernet ($100\Omega$):
-1. **Khớp độ dài tuyệt đối (Length Matching):** Độ chênh lệch chiều dài giữa 2 dây vi sai $\Delta L < 0.15\text{mm}$ (dùng kỹ thuật uốn lượn hình con rắn *Meander / Accordion*).
-2. **Khoảng cách song song cố định:** Giữ nguyên khoảng cách giữa 2 dây trên toàn bộ chiều dài, không rẽ nhánh $90^\circ$ (chỉ bẻ góc $45^\circ$ hoặc bo tròn cong mềm).
+```python
+from __future__ import annotations
 
-```text
-[IC Driver] ====( D+ )====~~~~====> [USB Connector]  (Khớp chiều dài)
-            ====( D- )============> 
+
+def ipc2221_external_width_mm(current_a: float, temp_rise_c: float = 10.0, copper_oz: float = 1.0) -> float:
+    """Tính bề rộng đường mạch lớp ngoài tối thiểu (mm) theo tiêu chuẩn IPC-2221."""
+    if current_a <= 0 or temp_rise_c <= 0 or copper_oz <= 0:
+        raise ValueError("Dòng điện, độ tăng nhiệt và độ dày đồng phải dương.")
+    area_mils2 = (current_a / (0.048 * (temp_rise_c ** 0.44))) ** (1.0 / 0.725)
+    width_mils = area_mils2 / (copper_oz * 1.378)
+    return round(width_mils * 0.0254, 3)
 ```
 
----
+- **Quy tắc sống còn với mô-đun `ESP32-WROOM-32E` / `ESP32-S3-WROOM`:** Phần ăng-ten PCB của mô-đun phải đặt **nhô hẳn ra sát mép bo mạch** (hoặc khoét vùng `Keep-Out` cấm phủ đồng và cấm đi dây ở **tất cả các lớp L1–L4** rộng ít nhất `15 mm` hai bên ăng-ten). Đặt mảng đồng GND dưới gầm ăng-ten sẽ làm suy giảm $15\text{–}25\,\text{dB}$ sóng WiFi/BLE.
 
-## 3. Checklist Kiểm Tra Mạch Trước Khi Xuất File Gerber Gia Công
-- [ ] Quy tắc 3W: Khoảng cách giữa 2 đường tín hiệu liền kề $\ge 3 \times$ độ rộng đường dây để chống nhiễu xuyên âm.
-- [ ] Không có đường hồi tiếp đất bị đứt gãy *(No Split Ground Plane)*: Đường tín hiệu tốc độ cao phải luôn chạy ngay phía trên một mặt phẳng đồng GND liên tục.
-- [ ] Đặt lỗ via tiếp đất *(Stitching Vias)* dọc theo chu vi bo mạch cách nhau $3\text{mm} - 5\text{mm}$ để tạo lồng Faraday chống bức xạ ra ngoài.
+## 4. Nguồn Tham Khảo Chính Thức
+- Espressif ESP32 Hardware Design Guidelines (PCB Layout & Antenna Placement): https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html

@@ -1,5 +1,7 @@
 # Cẩm Nang Hệ Thống Quản Lý Pin Ô Tô Điện (VinFast BMS)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Hệ thống quản lý pin (Battery Management System - BMS):** Bộ não điện tử giám sát và bảo vệ khối pin cao áp (High-Voltage Battery Pack 400V - 800V) trên xe điện VinFast, ngăn ngừa cháy nổ và kéo dài tuổi thọ cell pin.
 - **Trạng thái nạp pin (State of Charge - SoC):** Tỷ lệ phần trăm năng lượng còn lại trong pin (tương tự kim chỉ xăng trên xe truyền thống).

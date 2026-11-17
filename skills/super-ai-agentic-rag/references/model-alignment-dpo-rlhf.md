@@ -1,5 +1,7 @@
 # Cẩm Nang Căn Chỉnh Mô Hình & Phòng Vệ Bẻ Khóa (DPO, RLHF & Alignment)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Căn chỉnh mô hình ngôn ngữ (Model Alignment):** Là quá trình huấn luyện để AI hành xử hữu ích (Helpful), trung thực (Honest) và vô hại (Harmless), không phản bội lại mục tiêu của con người.
 - **Tối ưu hóa tùy chọn trực tiếp (Direct Preference Optimization - DPO):** Phương pháp toán học mới giúp huấn luyện AI chọn câu trả lời tốt mà không cần phải dựng một mạng nơ-ron phần thưởng (Reward Model) phức tạp như thời RLHF của ChatGPT ban đầu.

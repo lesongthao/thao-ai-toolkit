@@ -1,5 +1,7 @@
 # Cẩm Nang Tác Tử Thị Giác Đa Phương Thức (Multimodal Vision Agents)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Tác tử thị giác đa phương thức (Multimodal Vision Agent):** Là mô hình AI không chỉ đọc văn bản mà còn "nhìn thấy" giao diện đồ họa (GUI), ảnh chụp camera hoặc sơ đồ mạch.
 - **Ẩn dụ đời sống:** Giống như một kỹ sư ngồi trước màn hình máy tính: mắt nhìn thấy vị trí nút bấm, não phân tích tọa độ, và tay điều khiển chuột/bàn phím để bấm chính xác vào nút đó.

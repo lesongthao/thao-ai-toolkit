@@ -1,5 +1,7 @@
 # Cẩm Nang Tối Ưu Nhân Tính Toán OpenAI Triton
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **OpenAI Triton:** Ngôn ngữ lập trình và trình biên dịch cấp khối viết bằng Python, giúp kỹ sư AI tạo ra các nhân tính toán GPU siêu nhanh mà không cần phải viết hàng ngàn dòng mã C/C++ CUDA phức tạp.
 - **Ẩn dụ đời sống:** Nếu viết CUDA C++ giống như bạn tự tiện từng chiếc ốc vít bằng tay (cực kỳ tinh xảo nhưng tốn công và dễ gãy), thì Triton giống như bộ đồ chơi Lego: bạn làm việc trực tiếp với các khối dữ liệu hình học, còn việc gộp bộ nhớ hay quản lý luồng warp để trình biên dịch lo.

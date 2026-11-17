@@ -9,8 +9,10 @@ from pathlib import Path
 
 try:
     from .common import configure_output
+    from .cli_defaults import antigravity_fallback, load_defaults, resolve_argv
 except ImportError:
     from common import configure_output
+    from cli_defaults import antigravity_fallback, load_defaults, resolve_argv
 
 
 def locate(*names: str) -> str | None:
@@ -24,8 +26,8 @@ def locate(*names: str) -> str | None:
 def version(name: str, path: str | None) -> dict:
     if not path:
         return {"tool": name, "found": False}
-    command = [path, "--version"]
     try:
+        command = resolve_argv([path, "--version"])
         result = subprocess.run(command, capture_output=True, text=True,
                                 encoding="utf-8", errors="replace", timeout=15,
                                 stdin=subprocess.DEVNULL, check=False)
@@ -33,7 +35,7 @@ def version(name: str, path: str | None) -> dict:
         output = lines[0][:300] if lines else "(không có phiên bản trả về)"
         return {"tool": name, "found": True, "path": path,
                 "exit_code": result.returncode, "version": output}
-    except (OSError, subprocess.TimeoutExpired) as exc:
+    except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
         return {"tool": name, "found": True, "path": path,
                 "error": type(exc).__name__}
 
@@ -41,8 +43,8 @@ def version(name: str, path: str | None) -> dict:
 def doctor() -> dict:
     agy = locate("agy.exe", "agy")
     if not agy:
-        fallback = Path.home() / ".gemini" / "bin" / "agy.exe"
-        if fallback.is_file():
+        fallback = antigravity_fallback()
+        if fallback is not None:
             agy = str(fallback)
     paths = {
         "python": sys.executable,
@@ -53,6 +55,7 @@ def doctor() -> dict:
     }
     results = [version(name, path) for name, path in paths.items()]
     return {"ok": all(item.get("exit_code") == 0 for item in results), "tools": results,
+            "agent_defaults": load_defaults(),
             "scope": "Chỉ tìm executable và gọi --version; chưa kiểm đăng nhập, "
                      "hạn mức, quyền sandbox hoặc chất lượng phản hồi agent."}
 

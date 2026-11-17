@@ -1,5 +1,7 @@
 # Biến Đổi Truy Vấn Nâng Cao: Kỹ Thuật HyDE & Multi-Query Expansion
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Nâng cao chất lượng tìm kiếm RAG khi người dùng đặt câu hỏi quá ngắn, mơ hồ hoặc dùng từ đồng nghĩa bằng phương pháp sinh câu trả lời giả định *(HyDE - Hypothetical Document Embeddings)* và đa dạng hóa câu hỏi *(Multi-Query)*.
 
 ---

@@ -1,5 +1,7 @@
 # Cẩm Nang RAG Đồ Thị Tri Thức (GraphRAG & Knowledge Graphs)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **RAG Đồ thị (GraphRAG):** Kỹ thuật kết hợp giữa tìm kiếm tương đồng véc-tơ (Vector Search) và mạng lưới liên kết thực thể (Knowledge Graph).
 - **Ẩn dụ đời sống:** Vector RAG giống như việc bạn tìm trong thư viện những cuốn sách có bìa hoặc từ khóa giống nhau. GraphRAG giống như việc bạn nhìn vào gia phả hoặc sơ đồ mạng lưới quan hệ: bạn biết chính xác ông A là bố của ông B, và ông B đang giữ chìa khóa nhà của ông C.

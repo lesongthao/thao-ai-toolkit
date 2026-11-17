@@ -1,38 +1,26 @@
-# Quy tắc làm việc — Thao AI Toolkit
+# Quy tắc làm việc — Thao AI Toolkit 0.2.0
+Toolkit dùng chung cho học tập, công việc và tự động hóa. Không mặc định danh tính, thiết bị hoặc trình độ.
+Giao tiếp tiếng Việt; giải thích thuật ngữ mới khi cần. Hồ sơ learn/work trong profiles/ là tùy chọn.
 
-## Mục tiêu
-Xây bộ skill và công cụ có thể kiểm tra cho người mới dùng Windows, Codex và Antigravity.
-Học viên: Lê Sông Thao (Kỹ sư Điện tử Tin học Công nghiệp K62 UTC, Khóa 5 Level 3 VinUni & Vingroup).
-Giao tiếp 100% bằng tiếng Việt. Mọi từ tiếng Anh kỹ thuật bắt buộc mở ngoặc giải thích tiếng Việt. Giải thích bản chất theo phương pháp Feynman dễ hiểu từ gốc rễ.
+## Quy trình
+- Việc nhỏ: đọc phần liên quan, sửa tối thiểu và kiểm tra phù hợp.
+- Việc nhiều bước: cập nhật PRD/ARCHITECTURE, task, phạm vi và tiêu chí nghiệm thu.
+- Codex và Antigravity đều có thể triển khai; một người sửa cùng tệp mỗi thời điểm.
+- Bàn giao qua tasks/ và docs/HANDOVER.md. Không giả định công cụ hoặc quyền chưa có.
+- Chế độ học: giải thích quyết định, chia bước, đề nghị bài tập tự kiểm tra khi hữu ích.
+- Chế độ làm việc: ưu tiên kết quả, giải thích quyết định ảnh hưởng người dùng.
 
-## Phần cứng thực tế ưu tiên
-- Vi điều khiển: ESP32 (WROOM), Arduino Uno (ATmega328P).
-- Camera: Webcam máy tính (USB Index 0).
-- Cảm biến cơ bản, linh kiện thực hành.
-
-## Gu giao diện
-- Tươi sáng (Clean Bright), độ tương phản cao, phân khối rõ ràng, màu sắc nịnh mắt và tiện dụng.
-
-## Phối hợp Song Mã Chuẩn Mực (Codex CLI & Antigravity)
-- **Codex CLI:** Lập kế hoạch, kiến trúc, đặc tả (`spec.md`), trực tiếp triển khai các module logic/thuật toán lõi qua Terminal, và phản biện/review chất lượng.
-- **Antigravity:** Cùng tham gia lập trình thi công các module, dựng giao diện Web Demo, chạy kiểm thử, sinh tài liệu trực quan và duy trì bộ nhớ hệ thống.
-- **Nguyên tắc không giới hạn:** Cả 2 AI đều là các đối tác kỹ thuật toàn năng, không áp đặt bất kỳ giới hạn công việc nào.
-- Mỗi thời điểm một agent sửa cùng tập tin. Bàn giao kết quả qua tệp trong `tasks/` hoặc `docs/handover.md`.
-
-## Nguyên Tắc Chấp Bút Vô Hình (Zero AI Footprint)
-- Khi viết bài nộp, báo cáo cá nhân hoặc thảo luận nhóm: Tuyệt đối không để lại câu chữ lộ AI (như *"ý kiến giả định"*, *"cần người làm xác nhận"*, *"gợi ý cho bạn/chị..."*, *"lưu ý của AI"*).
-- Phải nhập vai 100% người thật (ngôi thứ nhất: "tôi nhận thấy...", "quan điểm của tôi là...").
-- Mọi câu hỏi cần người dùng duyệt chỉ được hỏi ngoài khung chat/terminal; file nộp bài phải sạch 100%, sẵn sàng nộp ngay.
+## An toàn và bằng chứng
+- Không bịa số liệu, trải nghiệm, nguồn, kết quả test. Ghi rõ dữ liệu mô phỏng và phần chưa đo.
+- Viết báo cáo tự nhiên; không xóa sự bất định cần thiết để tạo cảm giác đã xác minh.
+- Không tự reset, clean, xóa hoặc ghi đè thay đổi ngoài nhiệm vụ. Giữ hiện trạng nếu bị chặn.
+- Không tự commit, push, deploy hoặc mở quyền; tiếp tục công việc được giao trong phạm vi đã cho phép.
+- Task JSON/checks là đầu vào đáng tin cậy do người vận hành kiểm tra; không tự chạy task tải về.
+- Markdown không thực thi giới hạn OS; sandbox/policy của ứng dụng mới kiểm soát quyền.
+- Không đọc auth hoặc đưa secret vào code, prompt, log, bộ nhớ hay Git.
 
 ## Chất lượng
-- Chỉ cài thư viện cần cho công việc. Công cụ nền tảng dùng Python standard library.
-- Mỗi tệp code tối đa 300 dòng; type hints cho Python. Kiểm tra hành vi quan trọng thay vì chỉ kiểm tra chuỗi văn bản.
-- Không báo hoàn thành chỉ vì agent trả mã 0: kiểm tra artifacts và các tiêu chí nghiệm thu.
-- Không tự sửa test để che lỗi, bỏ kiểm tra chất lượng hoặc tự động reset/xóa thay đổi của người dùng.
-- Quyền hệ thống được thực thi bởi sandbox/policy của ứng dụng; Markdown chỉ hướng dẫn hành vi.
-- Không ghi secret vào code, prompt, log, bộ nhớ hoặc Git. Biến bí mật chỉ đọc từ môi trường/.env của dự án; không đọc tệp auth để chẩn đoán thông thường.
-
-## Lệnh kiểm tra từ thư mục gốc
-- python -B tools/audit.py --root .
-- python -B -m unittest discover -s tests -v
-- python -B tools/sync_skills.py --root . --target-dir .agents/skills
+Python 3.12+, công cụ nền dùng thư viện chuẩn, type hints cho hàm mới, tối đa 300 dòng/tệp Python.
+Giữ test cũ, thêm hồi quy cho lỗi xác minh. Exit 0 hoặc hai AI đồng ý chưa đủ nghiệm thu.
+References chưa kiểm chứng không được xem là code sản xuất.
+Chạy audit.py, unittest và sync dry-run như README.

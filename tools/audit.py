@@ -39,7 +39,7 @@ def audit(root: Path) -> dict:
             errors.append("Không tìm thấy skill hợp lệ")
         for path in sorted(root.rglob("*")):
             parts = path.relative_to(root).parts
-            if parts[0] in {".runs", ".agents", ".audit", ".ruff_cache"} or any(
+            if parts[0] in {".runs", ".agents", ".audit", ".ruff_cache", ".upgrade-backups"} or any(
                 part in {".git", ".venv", "__pycache__", ".review"} for part in parts
             ):
                 continue
@@ -59,12 +59,17 @@ def audit(root: Path) -> dict:
     except (OSError, ValueError) as exc:
         errors.append(str(exc))
     errors.extend(check_sources(root))
+    try:
+        from .catalog_checks import check_catalogs
+    except ImportError:
+        from catalog_checks import check_catalogs
+    errors.extend(check_catalogs(root))
     return {
         "ok": not errors,
         "root": str(root),
         "skills": skills,
         "errors": errors,
-        "scope": "Cấu trúc, inline Markdown links, cú pháp Python và registry nguồn; "
+        "scope": "Cấu trúc, Markdown links và đường dẫn reference trong code span, Python, danh mục; "
                  "không đánh giá hành vi, độ an toàn hay hiệu quả của skill.",
     }
 

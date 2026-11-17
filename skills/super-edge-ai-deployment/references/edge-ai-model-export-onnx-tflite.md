@@ -1,5 +1,7 @@
 # Quy Trình Xuất Mô Hình Edge AI Tối Ưu (PyTorch -> ONNX & TFLite)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Chuyển đổi mô hình Deep Learning thành định dạng siêu nhẹ (ONNX / TFLite INT8) để chạy mượt mà trên máy tính cá nhân và thiết bị nhúng với độ trễ thấp nhất.
 
 ---

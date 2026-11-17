@@ -1,5 +1,7 @@
 # Pipeline Nhận Diện Biển Số Xe Việt Nam (LPR) & Xử Lý Ảnh Chuyên Sâu
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Đúc kết từ đồ án tốt nghiệp xuất sắc (9.6/10) của kỹ sư Lê Sông Thao:** Kết hợp mô hình phát hiện YOLOv8n, căn chỉnh phối cảnh (Perspective Transform) và nhận dạng ký tự quang học OCR đạt độ chính xác 97.5%.
 
 ---

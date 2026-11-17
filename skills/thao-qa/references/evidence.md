@@ -1,5 +1,7 @@
 # Bằng chứng nghiệm thu
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 Mỗi tiêu chí ghi: thao tác, kết quả mong đợi, kết quả thật, lệnh hoặc artifact và trạng thái.
 Trạng thái được dùng: PASS, FAIL, NOT_RUN, BLOCKED_BY_ENVIRONMENT.
 Nếu môi trường chặn test, ghi thông báo và phần chưa kiểm chứng; không đổi tên thành PASS.

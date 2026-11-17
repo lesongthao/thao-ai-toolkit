@@ -1,5 +1,7 @@
 # Cẩm Nang Cổng Chuyển Tiếp Nginx & Chứng Chỉ SSL/TLS
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Cổng chuyển tiếp ngược (Reverse Proxy Nginx):** Máy chủ đứng ở tiền tuyến đón nhận toàn bộ kết nối Internet từ bên ngoài, chịu tải nén tệp, giải mã chứng chỉ bảo mật SSL/TLS, rồi chuyển tiếp yêu cầu sạch vào cụm Backend FastAPI bên trong.
 - **Ẩn dụ đời sống:** Giống như một bàn lễ tân của tòa nhà cao ốc: khách đến từ bên ngoài phải xuất trình thẻ căn cước tại bàn lễ tân (giải mã mã hóa SSL); sau khi kiểm tra an toàn, nhân viên lễ tân mới dẫn khách vào phòng họp nội bộ.

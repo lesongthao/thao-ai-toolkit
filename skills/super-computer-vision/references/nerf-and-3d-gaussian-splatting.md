@@ -1,5 +1,7 @@
 # Cẩm Nang Tái Tạo 3D Thời Gian Thực (NeRF & 3D Gaussian Splatting)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 ## 1. Bản Chất Cốt Lõi (Nguyên Lý Feynman)
 - **Trường bức xạ nơ-ron (Neural Radiance Fields - NeRF):** Dùng mạng nơ-ron sâu để học hàm ánh xạ từ tọa độ không gian 3D $(x, y, z)$ và góc nhìn $(\theta, \phi)$ sang màu sắc và mật độ thể tích.
 - **3D Gaussian Splatting (3DGS):** Bước đột phá vượt bậc năm 2023, thay thế mạng nơ-ron chậm chạp bằng hàng triệu khối hình elip 3D mềm (3D Gaussians). Mỗi khối elip mang thông tin vị trí, độ giãn nở, độ trong suốt và hàm điều hòa cầu (Spherical Harmonics) cho màu sắc thay đổi theo góc nhìn.

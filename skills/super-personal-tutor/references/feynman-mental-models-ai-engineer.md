@@ -1,5 +1,7 @@
 # 10 Mô Hình Tư Duy Feynman Cốt Lõi Cho Kỹ Sư AI Thực Chiến
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Giúp kỹ sư nắm bắt bản chất các khái niệm AI trừu tượng bằng trực giác đời thường, không học vẹt công thức toán học, tự tin giải thích và làm chủ công nghệ khi phỏng vấn tại VinFast.
 
 ---
@@ -14,7 +16,7 @@
    - Giống như tọa độ địa lý (Vĩ độ, Kinh độ) trên Google Maps. Hai địa điểm gần nhau như "Hà Nội" và "Hải Phòng" có tọa độ gần nhau. Tương tự, hai từ "xe hơi" và "ô tô" có vector nằm sát sạt nhau trong không gian đa chiều!
 4. **`RAG (Retrieval-Augmented Generation)` $\rightarrow$ "Kỳ thi được mở sách giáo khoa":**
    - Nếu bắt AI tự trả lời dựa trên trí nhớ có sẵn $\rightarrow$ Thi đóng sách, dễ bịa lung tung.
-   - Khi có RAG $\rightarrow$ AI được phát tài liệu tham khảo trước khi trả lời. Nó tra đúng trang sách rồi mới chép ra $\rightarrow$ Chính xác 100%, không bao giờ bốc phét!
+   - Khi có RAG $\rightarrow$ AI được phát tài liệu tham khảo trước khi trả lời. Nó tra đúng trang sách rồi mới chép ra $\rightarrow$ Có thêm căn cứ nhưng vẫn có thể sai; cần kiểm nguồn và nội dung.
 5. **`Overfitting (Học vẹt)` $\rightarrow$ "Học sinh chỉ nhớ đáp án đề cương cũ":**
    - Học sinh học thuộc lòng câu 1 đáp án A, câu 2 đáp án B. Vào phòng thi thầy giáo chỉ cần đổi số là cắn bút khóc ròng vì không hiểu bản chất!
 6. **`ReAct (Reason + Act)` $\rightarrow$ "Người thám tử điều tra hiện trường":**

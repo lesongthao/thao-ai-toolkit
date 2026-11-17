@@ -11,3 +11,7 @@ __pycache__/
 .agents/skills/
 .thao-skills-manifest.json
 *.log
+
+profiles/local.json
+.sync-backups/
+.upgrade-backups/

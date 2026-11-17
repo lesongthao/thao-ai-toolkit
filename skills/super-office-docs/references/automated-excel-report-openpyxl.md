@@ -1,5 +1,7 @@
 # Tự Động Hóa Báo Cáo Kỹ Thuật & Thống Kê Ra Excel Bằng OpenPyXL
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Tự động xuất số liệu kiểm định xe ra/vào bãi, kết quả đo lường mAP mô hình, hoặc chi phí linh kiện ra tệp bảng tính Microsoft Excel (`.xlsx`) có định dạng màu sắc chuyên nghiệp, kẻ viền và tự động tính toán tổng số.
 
 ---

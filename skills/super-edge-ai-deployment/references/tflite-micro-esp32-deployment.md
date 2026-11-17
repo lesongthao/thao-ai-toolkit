@@ -1,5 +1,7 @@
 # Triển Khai Mô Hình AI Lên Vi Điều Khiển ESP32 (TensorFlow Lite Micro)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Chạy trực tiếp mạng nơ-ron nhận diện giọng nói hoặc phân loại rung động cảm biến trên chip vi điều khiển ESP32-S3 với bộ nhớ RAM giới hạn dưới vài trăm Kilobyte.
 
 ---

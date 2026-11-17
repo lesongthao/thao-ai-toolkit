@@ -1,7 +1,9 @@
 # Hướng Dẫn Gia Sư Cá Nhân Feynman & Xây Dựng Second Brain
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > Nguồn tham chiếu: [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor) · [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) · [mduongvandinh/llm-wiki](https://github.com/mduongvandinh/llm-wiki)  
-> Mục tiêu: Tự học hiệu quả gấp 5 lần, ghi nhớ lâu dài bằng Active Recall và Spaced Repetition
+> Mục tiêu: Hỗ trợ tự học chủ động, ghi nhớ lâu dài bằng Active Recall và Spaced Repetition
 
 ## 1. Phương Pháp Giảng Dạy Feynman 4 Bước
 1. **Bước 1: Chọn khái niệm:** Xác định chính xác chủ đề cần nắm bắt.

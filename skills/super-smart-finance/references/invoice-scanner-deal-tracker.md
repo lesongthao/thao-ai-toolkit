@@ -1,5 +1,7 @@
 # Hướng Dẫn Quét Hóa Đơn & Săn Deal Tiêu Dùng Thông Minh
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > Nguồn tham chiếu: [pbcquoc/vietocr](https://github.com/pbcquoc/vietocr) · [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) · [congminh1254/shopee-sdk](https://github.com/congminh1254/shopee-sdk)  
 > Mục tiêu: Tự động hóa quản lý chi tiêu cá nhân và tiết kiệm từ 15-30% chi phí mua sắm
 

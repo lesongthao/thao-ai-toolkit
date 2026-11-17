@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "thao-example",
+  "mode": "learn",
+  "language": "vi",
+  "hardware": [
+    "ESP32-WROOM",
+    "Arduino Uno",
+    "USB webcam"
+  ],
+  "notes": "Ví dụ tùy chọn, không có thông tin cá nhân."
+}

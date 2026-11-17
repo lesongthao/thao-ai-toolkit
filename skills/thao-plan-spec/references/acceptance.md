@@ -1,5 +1,7 @@
 # Ví dụ đặc tả: xác nhận cảnh báo
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 Đề xuất để thảo luận, không phải yêu cầu đã chốt của dự án khác.
 
 - Input: alert_id, danh tính đã xác thực, thời điểm máy chủ, khóa idempotency nếu nghiệp vụ cần.

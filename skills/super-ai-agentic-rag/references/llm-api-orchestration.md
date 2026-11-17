@@ -1,5 +1,7 @@
 # Gọi API LLM Đa Nhà Cung Cấp & Xuất Dữ Liệu Có Cấu Trúc (Structured Outputs)
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Làm chủ kỹ thuật tương tác với các mô hình ngôn ngữ lớn *(LLM - Large Language Model)* qua API chuẩn mực (OpenAI, Gemini, Anthropic), quản trị tham số suy luận và ép kiểu dữ liệu đầu ra bằng Pydantic schema không bao giờ bị lỗi cú pháp.
 
 ---

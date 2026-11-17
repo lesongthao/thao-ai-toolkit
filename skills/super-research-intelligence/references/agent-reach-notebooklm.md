@@ -1,5 +1,7 @@
 # Tra Cứu Thông Tin Chuyên Sâu Với Agent-Reach & NotebookLM
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > Nguồn tham chiếu: [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) · [google/notebooklm-mcp](https://github.com/google/notebooklm-mcp)  
 > Áp dụng thực tế: Nghiên cứu tài liệu học tập VinUni & kiến thức công nghệ thực chiến
 

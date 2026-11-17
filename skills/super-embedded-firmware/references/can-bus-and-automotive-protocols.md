@@ -1,5 +1,7 @@
 # Giao Thức Mạng Ô Tô CAN Bus 2.0B & Ứng Dụng Đọc Dữ Liệu Xe VinFast Trên ESP32
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 > **Mục tiêu:** Nắm vững cấu trúc mạng truyền thông tiêu chuẩn trên xe hơi (CAN Bus - Controller Area Network), kết nối vi điều khiển ESP32 với bộ thu phát vi sai để đọc dữ liệu vận tốc, vòng tua máy và tình trạng pin xe điện.
 
 ---

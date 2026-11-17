@@ -1,5 +1,7 @@
 # Mẫu bàn giao
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 - Task ID và mục tiêu:
 - Người giao / người nhận:
 - Phạm vi tệp được sửa:

@@ -1,5 +1,7 @@
 # Phân biệt các nhóm lỗi
 
+> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+
 - Import: kiểm tra đường dẫn Python đang chạy và package trong interpreter đó.
 - Permission/network: ghi thao tác bị chặn; giữ cơ chế phê duyệt của môi trường, không đổi sang bypass để làm test xanh.
 - Dữ liệu: ghi ví dụ nhỏ, schema và đơn vị đo; không log video hoặc thông tin cá nhân khi không cần.
