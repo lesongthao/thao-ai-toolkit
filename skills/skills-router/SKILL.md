@@ -1,6 +1,6 @@
 ---
 name: skills-router
-description: "Bộ điều phối chọn gói kỹ năng và Super Skill tối thiểu theo nhiệm vụ (AI/RAG, Đánh giá & Quan sát Agent, Thị giác & Edge AI, Nhúng/Ô tô/IoT, Fullstack Web/DB/DevOps, Học tập & Tự động hóa)."
+description: "Bộ điều phối chọn gói kỹ năng và Super Skill tối thiểu theo nhiệm vụ (AI/RAG, Đánh giá Agent, Thị giác & Edge AI, Nhúng/Ô tô/IoT, Giao diện UI Đa Lĩnh Vực, Tài liệu Markdown/Mermaid & Fullstack)."
 ---
 # Chọn kỹ năng theo nhiệm vụ
 
@@ -10,7 +10,7 @@ Quyền và ngân sách tuân theo nhiệm vụ hiện hành; không dùng từ 
 
 | Gói | Skill thành viên |
 | --- | --- |
-| `core` | `thao-plan-spec`, `thao-debug`, `thao-qa`, `thao-security`, `thao-handoff`, `thao-source-research` |
+| `core` | `thao-plan-spec`, `thao-debug`, `thao-qa`, `thao-security`, `thao-handoff`, `thao-source-research`, `super-markdown-docs` |
 | `web` | `thao-fastapi`, `thao-web-ui`, `super-backend-api`, `super-frontend-ui`, `super-database-data`, `super-mobile-app` |
 | `ai` | `super-ai-agentic-rag`, `super-ai-eval-observability`, `super-edge-ai-deployment` |
 | `vision` | `super-computer-vision`, `super-edge-ai-deployment` |

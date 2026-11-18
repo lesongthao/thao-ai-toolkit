@@ -1,6 +1,6 @@
-# Thao AI Toolkit 0.3.0
+# Thao AI Toolkit 0.4.0
 Bộ kỹ năng tiếng Việt cho học tập, công việc và phối hợp Codex–Antigravity.
-28 kỹ năng chia theo 8 gói; 136 tài liệu tham khảo có mức kiểm chứng rõ kèm công cụ preflight.
+29 kỹ năng chia theo 8 gói; 145 tài liệu tham khảo có mức kiểm chứng rõ kèm bộ kiểm toán Preflight, Markdown & UI.
 Python 3.12+, công cụ nền không cần package ngoài. CLI AI cần đăng nhập và dùng hạn mức tài khoản.
 
 ## Bắt đầu

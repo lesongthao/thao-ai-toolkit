@@ -7,7 +7,8 @@
       "thao-qa",
       "thao-security",
       "thao-handoff",
-      "thao-source-research"
+      "thao-source-research",
+      "super-markdown-docs"
     ],
     "web": [
       "thao-fastapi",

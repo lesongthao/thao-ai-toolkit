@@ -629,19 +629,58 @@
       "verified": false
     },
     {
+      "path": "skills/super-frontend-ui/references/ai-rag-agent-and-eval-ui-patterns.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/shadcn-ui/ui/tree/968d8cb9dc42ae5d52e8fd356cf84596ec832a26",
+        "https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937"
+      ],
+      "verified": false
+    },
+    {
       "path": "skills/super-frontend-ui/references/anti-slop-design-system.md",
       "status": "needs_review",
       "source_urls": [
-        "https://github.com/Leonxlnx/taste-skill",
-        "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-        "https://github.com/pbakaus/impeccable"
+        "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/frontend-design",
+        "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/e59ff376a41f7ca47b7541ad5c116495cbade3ee",
+        "https://github.com/pbakaus/impeccable/tree/d41d9860b0094dcb68030657da63461212835aaa",
+        "https://github.com/shadcn-ui/ui/tree/968d8cb9dc42ae5d52e8fd356cf84596ec832a26"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-frontend-ui/references/computer-vision-camera-grid-ui.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937",
+        "https://react.dev/learn/managing-state"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-frontend-ui/references/python-streamlit-gradio-clean-ui.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/pbakaus/impeccable/tree/d41d9860b0094dcb68030657da63461212835aaa"
       ],
       "verified": false
     },
     {
       "path": "skills/super-frontend-ui/references/realtime-dashboard-telemetry-ui.md",
-      "status": "needs_source",
-      "source_urls": [],
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937",
+        "https://react.dev/learn/managing-state"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-frontend-ui/references/vercel-accessibility-and-ux-audit.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/e59ff376a41f7ca47b7541ad5c116495cbade3ee",
+        "https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937"
+      ],
       "verified": false
     },
     {
@@ -705,6 +744,50 @@
         "https://github.com/PhucMPham/zalo-agent-cli",
         "https://github.com/enescingoz/awesome-n8n-templates",
         "https://github.com/googleworkspace/cli"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-markdown-docs/references/diataxis-and-readme-architecture.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://diataxis.fr/",
+        "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/doc-coauthoring",
+        "https://github.com/othneildrew/Best-README-Template/tree/fc444eb7b04b2e4863f6080b1507a219e95103fa"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-markdown-docs/references/gfm-katex-tables-and-hardware-specs.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://agentskills.io/specification",
+        "https://github.github.com/gfm/"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-markdown-docs/references/mermaid-c4-and-hardware-diagrams.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/mermaid-js/mermaid/tree/e5fdf81d222d9e011ca75d9e4363f3bd7bf99616"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-markdown-docs/references/prd-adr-and-eval-card-templates.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://diataxis.fr/",
+        "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/doc-coauthoring"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-markdown-docs/references/zero-ai-footprint-engineering-prose.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/doc-coauthoring"
       ],
       "verified": false
     },
@@ -927,6 +1010,7 @@
       "path": "skills/thao-web-ui/references/monitor-ui.md",
       "status": "needs_review",
       "source_urls": [
+        "https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937",
         "https://playwright.dev/docs/best-practices",
         "https://react.dev/learn/managing-state"
       ],

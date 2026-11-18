@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-11-14",
+  "checked_on": "2026-11-18",
   "sources": [
     {
       "id": "openai-skills",
@@ -105,6 +105,78 @@
       "url": "https://docs.pytest.org/en/stable/explanation/goodpractices.html",
       "kind": "official-doc",
       "license": "Reference only; not redistributed",
+      "revision": "live documentation"
+    },
+    {
+      "id": "anthropic-frontend-design",
+      "title": "Anthropic frontend-design skill",
+      "url": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/frontend-design",
+      "kind": "upstream-reference",
+      "license": "Apache-2.0 (skills/frontend-design/LICENSE.txt); reference only",
+      "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+    },
+    {
+      "id": "anthropic-doc-coauthoring",
+      "title": "Anthropic doc-coauthoring workflow",
+      "url": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/doc-coauthoring",
+      "kind": "upstream-reference",
+      "license": "Subdirectory without standalone LICENSE; reference only, not redistributed",
+      "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+    },
+    {
+      "id": "vercel-web-interface-guidelines",
+      "title": "Vercel Labs Web Interface Guidelines",
+      "url": "https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937",
+      "kind": "upstream-reference",
+      "license": "MIT; reference only",
+      "revision": "434b7f91364665f2f733b310ec54809bf8f37937"
+    },
+    {
+      "id": "impeccable-design",
+      "title": "Impeccable design vocabulary & anti-slop rules",
+      "url": "https://github.com/pbakaus/impeccable/tree/d41d9860b0094dcb68030657da63461212835aaa",
+      "kind": "upstream-reference",
+      "license": "Apache-2.0; reference only",
+      "revision": "d41d9860b0094dcb68030657da63461212835aaa"
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "title": "Next Level Builder UI/UX Pro Max Skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/e59ff376a41f7ca47b7541ad5c116495cbade3ee",
+      "kind": "upstream-reference",
+      "license": "MIT; reference only",
+      "revision": "e59ff376a41f7ca47b7541ad5c116495cbade3ee"
+    },
+    {
+      "id": "shadcn-ui",
+      "title": "shadcn/ui component architecture",
+      "url": "https://github.com/shadcn-ui/ui/tree/968d8cb9dc42ae5d52e8fd356cf84596ec832a26",
+      "kind": "upstream-reference",
+      "license": "MIT; reference only",
+      "revision": "968d8cb9dc42ae5d52e8fd356cf84596ec832a26"
+    },
+    {
+      "id": "mermaid-js",
+      "title": "Mermaid.js diagramming syntax & specification",
+      "url": "https://github.com/mermaid-js/mermaid/tree/e5fdf81d222d9e011ca75d9e4363f3bd7bf99616",
+      "kind": "upstream-reference",
+      "license": "MIT; reference only",
+      "revision": "e5fdf81d222d9e011ca75d9e4363f3bd7bf99616"
+    },
+    {
+      "id": "best-readme-template",
+      "title": "Best-README-Template open-source README structure",
+      "url": "https://github.com/othneildrew/Best-README-Template/tree/fc444eb7b04b2e4863f6080b1507a219e95103fa",
+      "kind": "upstream-reference",
+      "license": "Unlicense; reference only",
+      "revision": "fc444eb7b04b2e4863f6080b1507a219e95103fa"
+    },
+    {
+      "id": "diataxis-framework",
+      "title": "Diátaxis technical documentation framework",
+      "url": "https://diataxis.fr/",
+      "kind": "official-doc",
+      "license": "CC-BY-SA-4.0; reference only",
       "revision": "live documentation"
     }
   ]
