@@ -15,6 +15,7 @@
       "thao-web-ui",
       "super-backend-api",
       "super-frontend-ui",
+      "super-creative-3d-game",
       "super-database-data",
       "super-mobile-app"
     ],
@@ -46,6 +47,11 @@
       "super-humanized-writing",
       "super-life-automation",
       "super-smart-finance",
+      "super-media-factory-vietnam"
+    ],
+    "creative": [
+      "super-creative-3d-game",
+      "super-frontend-ui",
       "super-media-factory-vietnam"
     ]
   }

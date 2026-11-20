@@ -30,7 +30,13 @@ SKIP_DIRS = {
     ".audit",
     ".upgrade-backups",
     "vendor",
+    "dist",
+    "build",
 }
+
+GIT_HARD_LIMIT_BYTES = 100 * 1024 * 1024
+GIT_WARN_BYTES = 50 * 1024 * 1024
+STALE_PROOF_RE = re.compile(r"(?:failure|failed).*\.png$|\.tmp$", re.IGNORECASE)
 
 SECRET_PATTERNS = (
     ("openai_key", re.compile(r"\bsk-[A-Za-z0-9]{20,}\b")),
@@ -147,15 +153,47 @@ def check_git_crlf_hash_drift(files: list[Path], root: Path) -> list[str]:
     return warnings
 
 
+def check_ts_line_limits(files: list[Path], root: Path, max_lines: int) -> list[str]:
+    """Kiểm tra giới hạn số dòng tối đa cho các tệp TypeScript nguồn."""
+    errors: list[str] = []
+    for path in files:
+        if path.suffix.lower() not in {".ts", ".tsx"}:
+            continue
+        rel = path.relative_to(root).as_posix()
+        line_count = len(path.read_text(encoding="utf-8-sig", errors="replace").splitlines())
+        if line_count > max_lines:
+            errors.append(f"{rel}: vượt giới hạn dòng ({line_count} > {max_lines})")
+    return errors
+
+
+def check_submission_hygiene(files: list[Path], root: Path) -> tuple[list[str], list[str]]:
+    """Phát hiện tệp vượt ngưỡng 100 MB của GitHub và ảnh lỗi tạm còn sót trong docs/."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    for path in files:
+        rel = path.relative_to(root).as_posix()
+        size_bytes = path.stat().st_size
+        size_mb = size_bytes / (1024 * 1024)
+        if size_bytes > GIT_HARD_LIMIT_BYTES:
+            errors.append(f"{rel}: kích thước {size_mb:.1f} MB vượt giới hạn 100 MB của GitHub; hãy dùng Release Assets hoặc nén nhỏ")
+        elif size_bytes > GIT_WARN_BYTES:
+            warnings.append(f"{rel}: tệp lớn {size_mb:.1f} MB (trên 50 MB); cân nhắc đặt ở GitHub Release nếu không cần trong git")
+        if rel.startswith("docs/") and STALE_PROOF_RE.search(path.name):
+            warnings.append(f"{rel}: có dấu hiệu tệp lỗi/tạm sót lại trong docs/; nên dọn sạch trước khi nộp")
+    return errors, warnings
+
+
 def run_preflight(root: Path, max_lines: int = 300, require_types: bool = False) -> dict[str, Any]:
     """Thực thi trọn bộ kiểm tra tiền bàn giao trên thư mục dự án."""
     resolved = root.resolve()
     files = iter_project_files(resolved)
     py_errors, py_warnings = check_python_files(files, resolved, max_lines, require_types)
+    ts_errors = check_ts_line_limits(files, resolved, max_lines)
     sec_errors = check_secrets_and_env(files, resolved)
+    hygiene_errors, hygiene_warnings = check_submission_hygiene(files, resolved)
     crlf_warnings = check_git_crlf_hash_drift(files, resolved)
-    errors = [*py_errors, *sec_errors]
-    warnings = [*py_warnings, *crlf_warnings]
+    errors = [*py_errors, *ts_errors, *sec_errors, *hygiene_errors]
+    warnings = [*py_warnings, *hygiene_warnings, *crlf_warnings]
     return {
         "ok": not errors,
         "root": str(resolved),

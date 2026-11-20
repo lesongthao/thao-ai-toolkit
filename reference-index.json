@@ -296,6 +296,30 @@
       "verified": false
     },
     {
+      "path": "skills/super-creative-3d-game/references/creative-sandbox-and-hud-ergonomics.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-creative-3d-game/references/game-feel-audio-and-combat-juice.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-creative-3d-game/references/playwright-visual-overlap-and-release.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-creative-3d-game/references/procedural-3d-art-and-shaders.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
       "path": "skills/super-database-data/references/chromadb-vector-store-tuning.md",
       "status": "needs_source",
       "source_urls": [],
