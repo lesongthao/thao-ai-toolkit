@@ -31,9 +31,16 @@ class PreflightTests(unittest.TestCase):
             "def add(a: int, b: int) -> int:\n    return a + b\n",
             encoding="utf-8",
         )
-        res = self.mod.run_preflight(self.proj, max_lines=300, require_types=True)
+        res = self.mod.run_preflight(self.proj, max_lines=500, require_types=True)
         self.assertTrue(res["ok"], res)
         self.assertEqual(res["errors"], [])
+
+        (self.proj / "medium.py").write_text("# line\n" * 360, encoding="utf-8")
+        (self.proj / "tests").mkdir(exist_ok=True)
+        (self.proj / "tests" / "test_long.py").write_text("# line\n" * 520, encoding="utf-8")
+        med = self.mod.run_preflight(self.proj)
+        self.assertTrue(med["ok"], med)
+        self.assertTrue(any("300 dòng" in w for w in med["warnings"]))
 
     def test_exceeding_line_limit_and_missing_types_flagged(self) -> None:
         (self.proj / "long.py").write_text("x = 1\n" * 12 + "def untyped(a):\n    return a\n", encoding="utf-8")

@@ -3,137 +3,13 @@
   "note": "URLs được trích từ tệp, chưa kiểm nội dung/giấy phép.",
   "references": [
     {
-      "path": "skills/super-agent-harness/references/adhd-output-discipline.md",
+      "path": "skills/super-ai-rag-eval/references/agent-workflows-and-state-machine.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-agent-harness/references/checkpoint-resume.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-agent-harness/references/context-budget-tracker.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-agent-harness/references/error-diagnosis-engine.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/agent-workflows-and-state-machine.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/context-compression-and-rerank.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/durable-agent-sqlite-idempotency.md",
-      "status": "needs_review",
-      "source_urls": [
-        "https://www.sqlite.org/lang_transaction.html"
-      ],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/evaluation-and-autograder.md",
-      "status": "needs_review",
-      "source_urls": [
-        "https://ai.pydantic.dev/evals/evaluators/overview/"
-      ],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/graph-rag-and-knowledge-graphs.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/hybrid-search-reranking.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/llm-api-orchestration.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/mamba-ssm-and-moe-architectures.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/mcp-protocol-specification-deepdive.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/model-alignment-dpo-rlhf.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/multimodal-vision-agents.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/query-transformation-hyde-multi-query.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/react-loop-architecture.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/self-correction-and-reflection-agents.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/self-rag-and-corrective-rag.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/semantic-chunking-and-metadata.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-agentic-rag/references/semantic-intent-routing.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-ai-eval-observability/references/anti-gaming-integrity-and-ratchet.md",
+      "path": "skills/super-ai-rag-eval/references/anti-gaming-integrity-and-ratchet.md",
       "status": "needs_review",
       "source_urls": [
         "https://www.anthropic.com/research/building-effective-agents"
@@ -141,7 +17,47 @@
       "verified": false
     },
     {
-      "path": "skills/super-ai-eval-observability/references/llm-judge-calibration-and-stats.md",
+      "path": "skills/super-ai-rag-eval/references/context-compression-and-rerank.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/durable-agent-sqlite-idempotency.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://www.sqlite.org/lang_transaction.html"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/evaluation-and-autograder.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://ai.pydantic.dev/evals/evaluators/overview/"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/graph-rag-and-knowledge-graphs.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/hybrid-search-reranking.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/llm-api-orchestration.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/llm-judge-calibration-and-stats.md",
       "status": "needs_review",
       "source_urls": [
         "https://academic.oup.com/aje/article-abstract/107/1/71/132362"
@@ -149,7 +65,31 @@
       "verified": false
     },
     {
-      "path": "skills/super-ai-eval-observability/references/otel-langfuse-agent-observability.md",
+      "path": "skills/super-ai-rag-eval/references/mamba-ssm-and-moe-architectures.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/mcp-protocol-specification-deepdive.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/model-alignment-dpo-rlhf.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/multimodal-vision-agents.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/otel-langfuse-agent-observability.md",
       "status": "needs_review",
       "source_urls": [
         "https://langfuse.com/docs/opentelemetry/get-started",
@@ -158,7 +98,7 @@
       "verified": false
     },
     {
-      "path": "skills/super-ai-eval-observability/references/pydantic-evals-offline-harness.md",
+      "path": "skills/super-ai-rag-eval/references/pydantic-evals-offline-harness.md",
       "status": "needs_review",
       "source_urls": [
         "https://ai.pydantic.dev/evals/"
@@ -166,12 +106,82 @@
       "verified": false
     },
     {
-      "path": "skills/super-ai-eval-observability/references/statistical-gates-bootstrap-passk.md",
+      "path": "skills/super-ai-rag-eval/references/query-transformation-hyde-multi-query.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/react-loop-architecture.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/self-correction-and-reflection-agents.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/self-rag-and-corrective-rag.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/semantic-chunking-and-metadata.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/semantic-intent-routing.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-ai-rag-eval/references/statistical-gates-bootstrap-passk.md",
       "status": "needs_review",
       "source_urls": [
         "https://arxiv.org/abs/2406.12045",
         "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html"
       ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-backend-api/references/api-contract.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "https://docs.pydantic.dev/latest/concepts/pydantic_settings/",
+        "https://fastapi.tiangolo.com/tutorial/testing/"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-backend-api/references/chromadb-vector-store-tuning.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-backend-api/references/data-engineering-airflow-dags.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-backend-api/references/distributed-streaming-kafka-flink.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-backend-api/references/duckdb-inmemory-olap-analytics.md",
+      "status": "needs_source",
+      "source_urls": [],
       "verified": false
     },
     {
@@ -204,9 +214,31 @@
       "verified": false
     },
     {
+      "path": "skills/super-backend-api/references/object-storage-s3-minio.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
       "path": "skills/super-backend-api/references/owasp-top-10-api-security.md",
       "status": "needs_source",
       "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-backend-api/references/pgvector-hnsw-deepdive-and-tuning.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-backend-api/references/postgresql-prisma-bullmq.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/OptimalBits/bull",
+        "https://github.com/prisma/prisma",
+        "https://github.com/supabase/supabase"
+      ],
       "verified": false
     },
     {
@@ -224,73 +256,13 @@
       "verified": false
     },
     {
+      "path": "skills/super-backend-api/references/sqlite-wal-concurrency-embedded.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
       "path": "skills/super-backend-api/references/websocket-realtime-streaming.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-computer-vision/references/bev-perception-autonomous-driving.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-computer-vision/references/camera-calibration-perspective.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-computer-vision/references/defect-inspection-visual-qa.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-computer-vision/references/license-plate-and-ocr-pipeline.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-computer-vision/references/lidar-point-cloud-and-sensor-fusion.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-computer-vision/references/nerf-and-3d-gaussian-splatting.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-computer-vision/references/object-detection-and-tracking.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-computer-vision/references/realtime-alert-and-incident-engine.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-computer-vision/references/rtsp-zero-latency-streaming.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-computer-vision/references/visual-slam-and-odometry.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-computer-vision/references/webcam-yolo-pipeline.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
@@ -320,101 +292,67 @@
       "verified": false
     },
     {
-      "path": "skills/super-database-data/references/chromadb-vector-store-tuning.md",
+      "path": "skills/super-cv-edge-ai/references/advanced-loss-functions-and-schedulers.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-database-data/references/data-engineering-airflow-dags.md",
+      "path": "skills/super-cv-edge-ai/references/anomaly-detection-and-recommendation.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-database-data/references/distributed-streaming-kafka-flink.md",
+      "path": "skills/super-cv-edge-ai/references/bev-perception-autonomous-driving.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-database-data/references/duckdb-inmemory-olap-analytics.md",
+      "path": "skills/super-cv-edge-ai/references/camera-calibration-perspective.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-database-data/references/object-storage-s3-minio.md",
+      "path": "skills/super-cv-edge-ai/references/classical-machine-learning-xgboost-optuna.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-database-data/references/pgvector-hnsw-deepdive-and-tuning.md",
+      "path": "skills/super-cv-edge-ai/references/cuda-cpp-kernel-programming.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-database-data/references/postgresql-prisma-bullmq.md",
-      "status": "needs_review",
-      "source_urls": [
-        "https://github.com/OptimalBits/bull",
-        "https://github.com/prisma/prisma",
-        "https://github.com/supabase/supabase"
-      ],
-      "verified": false
-    },
-    {
-      "path": "skills/super-database-data/references/sqlite-wal-concurrency-embedded.md",
+      "path": "skills/super-cv-edge-ai/references/data-drift-and-mlops-monitoring.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-edge-ai-deployment/references/advanced-loss-functions-and-schedulers.md",
+      "path": "skills/super-cv-edge-ai/references/defect-inspection-visual-qa.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-edge-ai-deployment/references/anomaly-detection-and-recommendation.md",
+      "path": "skills/super-cv-edge-ai/references/distributed-training-megatron-deepspeed.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-edge-ai-deployment/references/classical-machine-learning-xgboost-optuna.md",
+      "path": "skills/super-cv-edge-ai/references/edge-ai-model-export-onnx-tflite.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-edge-ai-deployment/references/cuda-cpp-kernel-programming.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-edge-ai-deployment/references/data-drift-and-mlops-monitoring.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-edge-ai-deployment/references/distributed-training-megatron-deepspeed.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-edge-ai-deployment/references/edge-ai-model-export-onnx-tflite.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-edge-ai-deployment/references/edge-to-cloud-event-filtering-pipeline.md",
+      "path": "skills/super-cv-edge-ai/references/edge-to-cloud-event-filtering-pipeline.md",
       "status": "needs_review",
       "source_urls": [
         "https://docs.openvino.ai/2024/openvino-workflow/model-optimization.html",
@@ -423,49 +361,97 @@
       "verified": false
     },
     {
-      "path": "skills/super-edge-ai-deployment/references/int8-ptq-calibration-dataset.md",
+      "path": "skills/super-cv-edge-ai/references/int8-ptq-calibration-dataset.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-edge-ai-deployment/references/ml-benchmarking-and-metrics.md",
+      "path": "skills/super-cv-edge-ai/references/license-plate-and-ocr-pipeline.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-edge-ai-deployment/references/model-training-and-fine-tuning.md",
+      "path": "skills/super-cv-edge-ai/references/lidar-point-cloud-and-sensor-fusion.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-edge-ai-deployment/references/onnx-graph-surgeon-and-custom-ops.md",
+      "path": "skills/super-cv-edge-ai/references/ml-benchmarking-and-metrics.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-edge-ai-deployment/references/pytorch-deep-learning-internals-amp.md",
+      "path": "skills/super-cv-edge-ai/references/model-training-and-fine-tuning.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-edge-ai-deployment/references/tensorrt-engine-optimization.md",
+      "path": "skills/super-cv-edge-ai/references/nerf-and-3d-gaussian-splatting.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-edge-ai-deployment/references/tflite-micro-esp32-deployment.md",
+      "path": "skills/super-cv-edge-ai/references/object-detection-and-tracking.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-edge-ai-deployment/references/triton-kernel-optimization.md",
+      "path": "skills/super-cv-edge-ai/references/onnx-graph-surgeon-and-custom-ops.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-cv-edge-ai/references/pytorch-deep-learning-internals-amp.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-cv-edge-ai/references/realtime-alert-and-incident-engine.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-cv-edge-ai/references/rtsp-zero-latency-streaming.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-cv-edge-ai/references/tensorrt-engine-optimization.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-cv-edge-ai/references/tflite-micro-esp32-deployment.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-cv-edge-ai/references/triton-kernel-optimization.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-cv-edge-ai/references/visual-slam-and-odometry.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-cv-edge-ai/references/webcam-yolo-pipeline.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
@@ -682,6 +668,16 @@
       "verified": false
     },
     {
+      "path": "skills/super-frontend-ui/references/monitor-ui.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937",
+        "https://playwright.dev/docs/best-practices",
+        "https://react.dev/learn/managing-state"
+      ],
+      "verified": false
+    },
+    {
       "path": "skills/super-frontend-ui/references/python-streamlit-gradio-clean-ui.md",
       "status": "needs_review",
       "source_urls": [
@@ -704,15 +700,6 @@
       "source_urls": [
         "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/e59ff376a41f7ca47b7541ad5c116495cbade3ee",
         "https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937"
-      ],
-      "verified": false
-    },
-    {
-      "path": "skills/super-humanized-writing/references/anti-ai-voice-and-persuasion.md",
-      "status": "needs_review",
-      "source_urls": [
-        "https://github.com/JuliusBrussee/caveman",
-        "https://github.com/blader/humanizer"
       ],
       "verified": false
     },
@@ -762,16 +749,6 @@
       "verified": false
     },
     {
-      "path": "skills/super-life-automation/references/morning-briefing-n8n-zalo.md",
-      "status": "needs_review",
-      "source_urls": [
-        "https://github.com/PhucMPham/zalo-agent-cli",
-        "https://github.com/enescingoz/awesome-n8n-templates",
-        "https://github.com/googleworkspace/cli"
-      ],
-      "verified": false
-    },
-    {
       "path": "skills/super-markdown-docs/references/diataxis-and-readme-architecture.md",
       "status": "needs_review",
       "source_urls": [
@@ -816,157 +793,94 @@
       "verified": false
     },
     {
-      "path": "skills/super-media-factory-vietnam/references/vietocr-vieneu-tts.md",
+      "path": "skills/super-sdlc-devops/references/ci-cd-github-actions-pipeline.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-devops/references/devsecops-trivy-vulnerability-scanning.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-devops/references/docker-compose-production-stack.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-devops/references/docker-containerization-multi-stage.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-devops/references/formal-verification-and-tla-plus.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-devops/references/kubernetes-helm-orchestration.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-devops/references/load-testing-k6-locust.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-devops/references/nvidia-docker-gpu-passthrough.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-devops/references/openspec-specification-driven-development.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/super-sdlc-devops/references/system-observability-prometheus-grafana.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/thao-context-harness/references/acceptance.md",
       "status": "needs_review",
       "source_urls": [
-        "https://github.com/pbcquoc/vietocr",
-        "https://github.com/pnnbao97/VieNeu-TTS"
+        "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "https://fastapi.tiangolo.com/tutorial/testing/"
       ],
       "verified": false
     },
     {
-      "path": "skills/super-media-factory-vietnam/references/viral-shorts-lofi-podcast.md",
-      "status": "needs_review",
-      "source_urls": [
-        "https://github.com/OpenCut-app/OpenCut",
-        "https://github.com/harry0703/MoneyPrinterTurbo",
-        "https://github.com/pnnbao97/VieNeu-TTS"
-      ],
-      "verified": false
-    },
-    {
-      "path": "skills/super-mobile-app/references/cross-platform-mobile-architecture.md",
-      "status": "needs_review",
-      "source_urls": [
-        "https://github.com/expo/expo",
-        "https://github.com/jsuarezruiz/mobile-dev-mcp-server"
-      ],
-      "verified": false
-    },
-    {
-      "path": "skills/super-office-docs/references/automated-excel-report-openpyxl.md",
+      "path": "skills/thao-context-harness/references/adhd-output-discipline.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-office-docs/references/markitdown-pdf-pipeline.md",
-      "status": "needs_review",
-      "source_urls": [
-        "https://github.com/microsoft/markitdown",
-        "https://github.com/opendatalab/MinerU"
-      ],
-      "verified": false
-    },
-    {
-      "path": "skills/super-office-docs/references/pdf-table-and-formula-extraction.md",
+      "path": "skills/thao-context-harness/references/checkpoint-resume.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-personal-tutor/references/feynman-learning-second-brain.md",
-      "status": "needs_review",
-      "source_urls": [
-        "https://github.com/HKUDS/DeepTutor",
-        "https://github.com/kepano/obsidian-skills",
-        "https://github.com/mduongvandinh/llm-wiki"
-      ],
-      "verified": false
-    },
-    {
-      "path": "skills/super-personal-tutor/references/feynman-mental-models-ai-engineer.md",
+      "path": "skills/thao-context-harness/references/context-budget-tracker.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/super-personal-tutor/references/vietnamese-tech-glossary.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-research-intelligence/references/agent-reach-notebooklm.md",
-      "status": "needs_review",
-      "source_urls": [
-        "https://github.com/Panniantong/Agent-Reach",
-        "https://github.com/google/notebooklm-mcp"
-      ],
-      "verified": false
-    },
-    {
-      "path": "skills/super-sdlc-spec-gate/references/ci-cd-github-actions-pipeline.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-sdlc-spec-gate/references/devsecops-trivy-vulnerability-scanning.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-sdlc-spec-gate/references/docker-compose-production-stack.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-sdlc-spec-gate/references/docker-containerization-multi-stage.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-sdlc-spec-gate/references/formal-verification-and-tla-plus.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-sdlc-spec-gate/references/kubernetes-helm-orchestration.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-sdlc-spec-gate/references/load-testing-k6-locust.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-sdlc-spec-gate/references/nvidia-docker-gpu-passthrough.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-sdlc-spec-gate/references/openspec-specification-driven-development.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-sdlc-spec-gate/references/system-observability-prometheus-grafana.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
-      "path": "skills/super-smart-finance/references/invoice-scanner-deal-tracker.md",
-      "status": "needs_review",
-      "source_urls": [
-        "https://github.com/D4Vinci/Scrapling",
-        "https://github.com/congminh1254/shopee-sdk",
-        "https://github.com/pbcquoc/vietocr"
-      ],
-      "verified": false
-    },
-    {
-      "path": "skills/thao-debug/references/diagnosis.md",
+      "path": "skills/thao-context-harness/references/diagnosis.md",
       "status": "needs_review",
       "source_urls": [
         "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging"
@@ -974,30 +888,17 @@
       "verified": false
     },
     {
-      "path": "skills/thao-fastapi/references/api-contract.md",
-      "status": "needs_review",
-      "source_urls": [
-        "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
-        "https://docs.pydantic.dev/latest/concepts/pydantic_settings/",
-        "https://fastapi.tiangolo.com/tutorial/testing/"
-      ],
+      "path": "skills/thao-context-harness/references/error-diagnosis-engine.md",
+      "status": "needs_source",
+      "source_urls": [],
       "verified": false
     },
     {
-      "path": "skills/thao-handoff/references/handover.md",
+      "path": "skills/thao-context-harness/references/handover.md",
       "status": "needs_review",
       "source_urls": [
         "https://antigravity.google/docs/cli/headless/",
         "https://learn.chatgpt.com/docs/cli/reference"
-      ],
-      "verified": false
-    },
-    {
-      "path": "skills/thao-plan-spec/references/acceptance.md",
-      "status": "needs_review",
-      "source_urls": [
-        "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
-        "https://fastapi.tiangolo.com/tutorial/testing/"
       ],
       "verified": false
     },
@@ -1012,31 +913,11 @@
       "verified": false
     },
     {
-      "path": "skills/thao-security/references/permissions.md",
+      "path": "skills/thao-qa/references/permissions.md",
       "status": "needs_review",
       "source_urls": [
         "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
         "https://learn.chatgpt.com/docs/agent-approvals-security"
-      ],
-      "verified": false
-    },
-    {
-      "path": "skills/thao-source-research/references/provenance.md",
-      "status": "needs_review",
-      "source_urls": [
-        "https://agentskills.io/specification",
-        "https://antigravity.google/docs/skills",
-        "https://learn.chatgpt.com/docs/build-skills"
-      ],
-      "verified": false
-    },
-    {
-      "path": "skills/thao-web-ui/references/monitor-ui.md",
-      "status": "needs_review",
-      "source_urls": [
-        "https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937",
-        "https://playwright.dev/docs/best-practices",
-        "https://react.dev/learn/managing-state"
       ],
       "verified": false
     }

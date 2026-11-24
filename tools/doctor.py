@@ -9,10 +9,10 @@ from pathlib import Path
 
 try:
     from .common import configure_output
-    from .cli_defaults import antigravity_fallback, load_defaults, resolve_argv
+    from .cli_utils import antigravity_fallback, resolve_argv
 except ImportError:
     from common import configure_output
-    from cli_defaults import antigravity_fallback, load_defaults, resolve_argv
+    from cli_utils import antigravity_fallback, resolve_argv
 
 
 def locate(*names: str) -> str | None:
@@ -55,7 +55,6 @@ def doctor() -> dict:
     }
     results = [version(name, path) for name, path in paths.items()]
     return {"ok": all(item.get("exit_code") == 0 for item in results), "tools": results,
-            "agent_defaults": load_defaults(),
             "scope": "Chỉ tìm executable và gọi --version; chưa kiểm đăng nhập, "
                      "hạn mức, quyền sandbox hoặc chất lượng phản hồi agent."}
 

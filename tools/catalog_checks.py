@@ -3,9 +3,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 try:
-    from .task_config import relative_path
+    from .common import relative_path
 except ImportError:
-    from task_config import relative_path
+    from common import relative_path
 
 
 def check_catalogs(root: Path) -> list[str]:

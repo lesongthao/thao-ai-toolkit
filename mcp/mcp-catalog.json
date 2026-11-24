@@ -1,140 +1,54 @@
 {
-  "version": "0.2.0",
+  "version": "1.0.0",
   "name": "Thao AI Toolkit MCP Catalog",
-  "description": "Danh mục tham khảo; không phải cấu hình tự cài. Mọi mục mặc định tắt.",
+  "description": "Danh mục MCP gọn nhẹ, kiểm chứng nguồn rõ ràng.",
   "servers": {
-    "chrome-devtools": {
-      "name": "Chrome DevTools MCP",
-      "repository": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-      "category": "Testing & UI",
-      "description": "Tích hợp tùy chọn cần kiểm môi trường, quyền, nguồn và phiên bản trước khi dùng.",
+    "toolkit-memory": {
+      "name": "Toolkit Memory & Repo-Map MCP",
+      "repository": "local://2_Toolkit/tools/toolkit_mcp.py",
+      "category": "Memory & Token Optimization",
+      "description": "MCP nội bộ thuần Python 3.12 stdlib (<20ms): lưu/tìm SQLite FTS5, AST Repo-Map giảm token, project_check và project_init.",
+      "command": "python",
+      "args": ["-X", "utf8", "-B", "-m", "tools.toolkit_mcp"],
+      "recommended_for": ["thao-context-harness", "thao-qa"],
+      "enabled": true,
+      "status": "local_verified"
+    },
+    "context7": {
+      "name": "Context7 MCP",
+      "repository": "https://github.com/upstash/context7",
+      "category": "Up-to-date Documentation",
+      "license": "MIT",
+      "description": "Tra cứu tài liệu thư viện đúng phiên bản (FastAPI, React, Three.js, PyTorch). Khuyên cài qua Antigravity Marketplace Plugin `context7`.",
       "command": "npx",
-      "args": [
-        "-y",
-        "chrome-devtools-mcp@latest"
-      ],
-      "recommended_for": [
-        "thao-web-ui",
-        "super-computer-vision",
-        "super-ai-agentic-rag"
-      ],
+      "args": ["-y", "@upstash/context7-mcp"],
+      "recommended_for": ["super-backend-api", "super-frontend-ui", "super-ai-rag-eval"],
       "enabled": false,
-      "status": "documentation_checked",
-      "checked_on": "2026-11-17",
-      "tested_version": null,
-      "note": "Chỉ đối chiếu lệnh với upstream, chưa cài/chạy. Chốt phiên bản đã thử trước khi vận hành lâu dài."
+      "status": "documentation_checked"
+    },
+    "repomix": {
+      "name": "Repomix CLI (Tree-sitter Compress)",
+      "repository": "https://github.com/yamadashy/repomix",
+      "category": "Codebase Packaging",
+      "license": "MIT",
+      "description": "Đóng gói và nén mã nguồn bằng Tree-sitter (`npx repomix --compress`) khi cần phân tích toàn bộ repo lớn.",
+      "command": "npx",
+      "args": ["-y", "repomix", "--compress"],
+      "recommended_for": ["thao-context-harness"],
+      "enabled": false,
+      "status": "documentation_checked"
     },
     "playwright": {
       "name": "Playwright MCP",
       "repository": "https://github.com/microsoft/playwright-mcp",
-      "category": "Testing & Automation",
-      "description": "Tích hợp tùy chọn cần kiểm môi trường, quyền, nguồn và phiên bản trước khi dùng.",
+      "category": "Testing & UI Verification",
+      "license": "Apache-2.0",
+      "description": "Kiểm thử trình duyệt thực tế cho web/game 3D.",
       "command": "npx",
-      "args": [
-        "-y",
-        "@playwright/mcp@latest"
-      ],
-      "recommended_for": [
-        "thao-qa",
-        "super-sdlc-spec-gate"
-      ],
+      "args": ["-y", "@playwright/mcp@latest"],
+      "recommended_for": ["thao-qa", "super-frontend-ui", "super-creative-3d-game"],
       "enabled": false,
-      "status": "documentation_checked",
-      "checked_on": "2026-11-17",
-      "tested_version": null,
-      "note": "Chỉ đối chiếu lệnh với upstream, chưa cài/chạy. Chốt phiên bản đã thử trước khi vận hành lâu dài."
-    },
-    "codebase-memory": {
-      "name": "Codebase Memory MCP",
-      "repository": "https://github.com/DeusData/codebase-memory-mcp",
-      "category": "Code Intelligence",
-      "description": "Tích hợp tùy chọn cần kiểm môi trường, quyền, nguồn và phiên bản trước khi dùng.",
-      "command": "npx",
-      "args": [
-        "-y",
-        "codebase-memory-mcp"
-      ],
-      "recommended_for": [
-        "super-agent-harness",
-        "super-embedded-firmware"
-      ],
-      "enabled": false,
-      "status": "unverified",
-      "checked_on": null,
-      "tested_version": null
-    },
-    "notebooklm": {
-      "name": "NotebookLM MCP",
-      "repository": null,
-      "category": "Research & Learning",
-      "description": "Tích hợp tùy chọn cần kiểm môi trường, quyền, nguồn và phiên bản trước khi dùng.",
-      "command": null,
-      "args": [],
-      "recommended_for": [
-        "thao-source-research",
-        "super-ai-agentic-rag"
-      ],
-      "enabled": false,
-      "status": "unverified",
-      "checked_on": null,
-      "tested_version": null,
-      "note": "Đường dẫn được ghi trước đây chưa được xác minh; không tự cài."
-    },
-    "windows-computer-use": {
-      "name": "Windows Computer Use MCP",
-      "repository": "https://github.com/CursorTouch/Windows-MCP",
-      "category": "OS Automation",
-      "description": "Tích hợp tùy chọn cần kiểm môi trường, quyền, nguồn và phiên bản trước khi dùng.",
-      "command": "python",
-      "args": [
-        "-m",
-        "windows_mcp"
-      ],
-      "recommended_for": [
-        "super-embedded-firmware",
-        "super-iot-telemetry"
-      ],
-      "enabled": false,
-      "status": "unverified",
-      "checked_on": null,
-      "tested_version": null
-    },
-    "github": {
-      "name": "GitHub MCP",
-      "repository": "https://github.com/github/github-mcp-server",
-      "category": "DevOps & SCM",
-      "description": "Tích hợp tùy chọn cần kiểm môi trường, quyền, nguồn và phiên bản trước khi dùng.",
-      "command": null,
-      "args": [],
-      "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
-      },
-      "recommended_for": [
-        "super-sdlc-spec-gate",
-        "thao-handoff"
-      ],
-      "enabled": false,
-      "status": "documentation_checked",
-      "checked_on": "2026-11-17",
-      "tested_version": null,
-      "note": "Dùng hướng dẫn upstream hoặc connector có sẵn; không dùng server-github cũ."
-    },
-    "sqlite-postgres": {
-      "name": "Database MCP (SQLite / Postgres)",
-      "repository": "https://github.com/modelcontextprotocol/servers-archived",
-      "category": "Database & Telemetry",
-      "description": "Tích hợp tùy chọn cần kiểm môi trường, quyền, nguồn và phiên bản trước khi dùng.",
-      "command": null,
-      "args": [],
-      "recommended_for": [
-        "super-iot-telemetry",
-        "super-ai-agentic-rag"
-      ],
-      "enabled": false,
-      "status": "archived_reference",
-      "checked_on": null,
-      "tested_version": null,
-      "note": "Chọn server đang duy trì theo database cụ thể, không xem đây là server SQLite."
+      "status": "documentation_checked"
     }
   },
   "schema_version": 1

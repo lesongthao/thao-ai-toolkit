@@ -4,11 +4,27 @@ import hashlib
 import re
 import sys
 from collections.abc import Iterator
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
 LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\(\s*(<[^>]+>|[^\s)]+)(?:\s+['\"][^\n]*?['\"])?\s*\)")
 IMAGE = re.compile(r"!\[[^\]\n]*\]\(\s*(<[^>]+>|[^\s)]+)\s*\)")
+PROTECTED = {".git", ".codex", ".gemini", ".ssh", ".aws", ".venv", "node_modules", ".runs"}
+
+
+def relative_path(value: str) -> str:
+    """Kiểm tra đường dẫn tương đối an toàn, không chứa ký tự thoát thư mục hoặc tệp bí mật."""
+    if not isinstance(value, str) or not value or "\\" in value or ":" in value:
+        raise ValueError("Đường dẫn phải tương đối, dùng dấu /")
+    clean = value.rstrip("/")
+    path = PurePosixPath(clean)
+    if path.is_absolute() or ".." in path.parts or clean == "." or str(path) != clean:
+        raise ValueError("Đường dẫn ngoài phạm vi")
+    if any(p.casefold() in PROTECTED or p.casefold().startswith(".env") for p in path.parts):
+        raise ValueError("Không cho phép sửa đường dẫn được bảo vệ")
+    if path.suffix.lower() in {".key", ".pem", ".p12", ".pfx"} or path.name.lower() == "auth.json":
+        raise ValueError("Không cho phép sửa tệp riêng tư")
+    return value
 
 
 def configure_output() -> None:

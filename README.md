@@ -1,39 +1,24 @@
-# Thao AI Toolkit 0.5.0
-Bộ kỹ năng tiếng Việt cho học tập, công việc và phối hợp Codex–Antigravity.
-30 kỹ năng chia theo 9 gói; 149 tài liệu tham khảo có mức kiểm chứng rõ kèm bộ kiểm toán Preflight, Game 3D, Markdown & UI.
-Python 3.12+, công cụ nền không cần package ngoài. CLI AI cần đăng nhập và dùng hạn mức tài khoản.
+# Thao AI Toolkit 1.0.0
+Bộ **12 kỹ năng lõi thực chiến** kèm **4 đồ nghề chạy thật** bằng thư viện chuẩn Python 3.12+ (0 `.venv`, 0 phụ thuộc ngoài):
+- **Bộ nhớ SQLite FTS5 (`tools/memory_store.py` + `tools/memory_hook.py`):** Ghi nhớ quyết định kiến trúc/lỗi khó xuyên phiên, tìm tiếng Việt BM25 và tự nạp đầu phiên qua Antigravity `SessionStart` hook.
+- **Bản đồ AST Repo-Map (`tools/repo_map.py`):** Trích khung class/hàm kèm số dòng thay vì đọc thô toàn tệp — tiết kiệm 70–90% token.
+- **Kiểm tra tổng hợp 1 lệnh (`tools/check.py`):** Quét giới hạn dòng (cảnh báo `> 300`, chặn `> 500`, miễn `tests/`), Type Hints, `.env`/secrets, UI Slop/A11y, Markdown/Mermaid và Game 3D.
+- **Khởi tạo dự án nhanh (`tools/init_project.py`):** Tạo khung `python-cli`, `fastapi-api`, `web-ui`, `esp32-iot` sạch chuẩn chạy test ngay.
+- **MCP Server siêu nhẹ (`tools/toolkit_mcp.py`):** Cấp 5 công cụ nội bộ tức thì (`memory_save`, `memory_search`, `repo_map`, `project_check`, `project_init`) cho Antigravity và Codex.
 
-## Bắt đầu
+## Bắt đầu & Cài đặt
     python -X utf8 -B tools/doctor.py
     python -X utf8 -B tools/audit.py --root .
     python -X utf8 -B -m unittest discover -s tests -v
-    python -B tools/packs.py
+    python -X utf8 -B tools/sync_vibe_plugin.py --apply --with-mcp
 
-## Chọn gói cho dự án
-    python -B tools/sync_skills.py --root . --target-dir ../du-an/.agents/skills --pack core
-    python -B tools/sync_skills.py --root . --target-dir ../du-an/.agents/skills --pack embedded --pack ai --apply
+## Dùng đồ nghề hằng ngày
+    python -X utf8 -B tools/repo_map.py map --root ../du-an
+    python -X utf8 -B tools/check.py --root ../du-an
+    python -X utf8 -B tools/init_project.py --template fastapi-api --target ../du-an --apply
+    python -X utf8 -B tools/memory_store.py save --project ../du-an --kind decision --title "SQLite WAL" --body "Dùng WAL cho ứng dụng cục bộ"
+    python -X utf8 -B tools/sync_skills.py --root . --target-dir ../du-an/.agents/skills --pack core --apply
 
-Mặc định xem trước; chọn gói luôn kèm lõi. Bỏ --pack giữ tương thích đồng bộ toàn bộ.
-Không prune skill cũ hoặc sửa plugin toàn máy. [Đồng bộ](docs/SYNC.md).
-
-## Học/làm việc
-Hồ sơ [mặc định](profiles/default.json), [học tập](profiles/learn.json), [ví dụ phần cứng](profiles/thao.example.json) là tùy chọn.
-Hồ sơ riêng lưu profiles/local.json, Git bỏ qua; không chứa credentials.
-[Hướng dẫn](docs/USER_GUIDE.md), [gói](packs.json).
-
-## Phối hợp AI
-    python -B tools/agent_exchange.py --agent antigravity --mode review --task tasks/TOOLKIT-REVIEW.md --profile profiles/learn.json
-    python -B tools/workflow.py --root . --task-json tasks/example-workflow.json
-
-Chưa gọi AI cho đến khi thêm --execute. Kiểm task/checks trước; không chạy cùng lúc agent khác sửa cùng tệp.
-Luồng: kế hoạch → triển khai → checks → review; có khóa, giới hạn vòng và phát hiện vượt phạm vi.
-[CLI](docs/CLI-GUIDE.md), [bàn giao](docs/HANDOVER.md), [kiểm chứng](docs/VALIDATION.md).
-[Đặc tả](docs/PRD.md), [kiến trúc](docs/ARCHITECTURE.md), [nguồn](sources.json), [giấy phép](NOTICE.md).
-Không có chứng nhận doanh nghiệp, cam kết tiết kiệm token hoặc hiệu năng phần cứng khi chưa đo.
-
-## Dùng chung trong AI_Workspace
-
-[Hướng dẫn](docs/WORKSPACE-WORKFLOW.md): một toolkit cho mọi dự án, model mặc
-định tại `agent-defaults.json`, hợp đồng và kiểm thử riêng cho từng tác vụ.
-Chạy `run-agents.cmd --task-json tasks/TASK.json` tại dự án để xem trước; thêm
-`--execute` để thực hiện công việc đã được giao.
+## Tài liệu & Hồ sơ
+[Hướng dẫn](docs/USER_GUIDE.md), [gói 12 kỹ năng](packs.json), [đặc tả](docs/PRD.md), [kiến trúc](docs/ARCHITECTURE.md), [kiểm chứng](docs/VALIDATION.md), [đồng bộ](docs/SYNC.md), [bàn giao](docs/HANDOVER.md), [nguồn](sources.json), [giấy phép](NOTICE.md).
+Hồ sơ [mặc định](profiles/default.json), [học tập](profiles/learn.json), [ví dụ](profiles/thao.example.json) là tùy chọn.

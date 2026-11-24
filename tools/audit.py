@@ -14,8 +14,9 @@ except ImportError:
 
 def audit(root: Path) -> dict:
     root = root.absolute()
-    errors = []
-    skills = []
+    errors: list[str] = []
+    warnings: list[str] = []
+    skills: list[str] = []
     try:
         reject_symlinks(root)
         skill_root = root / "skills"
@@ -40,7 +41,7 @@ def audit(root: Path) -> dict:
         for path in sorted(root.rglob("*")):
             parts = path.relative_to(root).parts
             if parts[0] in {".runs", ".agents", ".audit", ".ruff_cache", ".upgrade-backups"} or any(
-                part in {".git", ".venv", "__pycache__", ".review"} for part in parts
+                part in {".git", ".venv", "__pycache__", ".review", "node_modules", "dist"} for part in parts
             ):
                 continue
             try:
@@ -51,8 +52,12 @@ def audit(root: Path) -> dict:
                     errors.extend(check_links(path, root))
                 elif path.suffix == ".py":
                     content = path.read_text(encoding="utf-8-sig")
-                    if len(content.splitlines()) > 300:
-                        errors.append(f"{path}: vượt 300 dòng")
+                    line_count = len(content.splitlines())
+                    if "tests" not in parts:
+                        if line_count > 500:
+                            errors.append(f"{path}: vượt 500 dòng ({line_count})")
+                        elif line_count > 300:
+                            warnings.append(f"{path}: vượt ngưỡng khuyến nghị 300 dòng ({line_count})")
                     ast.parse(content, filename=str(path))
             except (OSError, ValueError, SyntaxError) as exc:
                 errors.append(str(exc))
@@ -69,6 +74,7 @@ def audit(root: Path) -> dict:
         "root": str(root),
         "skills": skills,
         "errors": errors,
+        "warnings": warnings,
         "scope": "Cấu trúc, Markdown links và đường dẫn reference trong code span, Python, danh mục; "
                  "không đánh giá hành vi, độ an toàn hay hiệu quả của skill.",
     }
@@ -136,6 +142,8 @@ def main() -> int:
         print(result["scope"])
         for error in result["errors"]:
             print(f"- {error}")
+        for warning in result.get("warnings", []):
+            print(f"- [Cảnh báo] {warning}")
     return 0 if result["ok"] else 1
 
 

@@ -1,26 +1,19 @@
-# Quy tắc làm việc — Thao AI Toolkit 0.2.0
-Toolkit dùng chung cho học tập, công việc và tự động hóa. Không mặc định danh tính, thiết bị hoặc trình độ.
-Giao tiếp tiếng Việt; giải thích thuật ngữ mới khi cần. Hồ sơ learn/work trong profiles/ là tùy chọn.
+# Quy Tắc Làm Việc — Thao AI Toolkit 1.0.0
 
-## Quy trình
-- Việc nhỏ: đọc phần liên quan, sửa tối thiểu và kiểm tra phù hợp.
-- Việc nhiều bước: cập nhật PRD/ARCHITECTURE, task, phạm vi và tiêu chí nghiệm thu.
-- Codex và Antigravity đều có thể triển khai; một người sửa cùng tệp mỗi thời điểm.
-- Bàn giao qua tasks/ và docs/HANDOVER.md. Không giả định công cụ hoặc quyền chưa có.
-- Chế độ học: giải thích quyết định, chia bước, đề nghị bài tập tự kiểm tra khi hữu ích.
-- Chế độ làm việc: ưu tiên kết quả, giải thích quyết định ảnh hưởng người dùng.
+Bộ **12 kỹ năng lõi** và **bộ đồ nghề thực chiến** thuần Python stdlib (`memory_store`, `repo_map`, `check`, `init_project`, `memory_hook`, `toolkit_mcp`).
+Giao tiếp bằng tiếng Việt rõ ràng; giải thích ngắn gọn thuật ngữ kỹ thuật khi cần.
 
-## An toàn và bằng chứng
-- Không bịa số liệu, trải nghiệm, nguồn, kết quả test. Ghi rõ dữ liệu mô phỏng và phần chưa đo.
-- Viết báo cáo tự nhiên; không xóa sự bất định cần thiết để tạo cảm giác đã xác minh.
-- Không tự reset, clean, xóa hoặc ghi đè thay đổi ngoài nhiệm vụ. Giữ hiện trạng nếu bị chặn.
-- Không tự commit, push, deploy hoặc mở quyền; tiếp tục công việc được giao trong phạm vi đã cho phép.
-- Task JSON/checks là đầu vào đáng tin cậy do người vận hành kiểm tra; không tự chạy task tải về.
-- Markdown không thực thi giới hạn OS; sandbox/policy của ứng dụng mới kiểm soát quyền.
-- Không đọc auth hoặc đưa secret vào code, prompt, log, bộ nhớ hay Git.
+## 1. Quy Trình Thực Thi & Tối Ưu Token
+- **Tiết kiệm token đọc mã:** Với dự án mới hoặc từ 5 tệp trở lên, ưu tiên chạy `repo_map` (MCP hoặc `tools/repo_map.py`) lấy bản đồ AST trước khi đọc tệp thô.
+- **Ghi nhớ xuyên phiên:** Đầu phiên xem lại ký ức dự án nếu có; sau khi chốt quyết định quan trọng hoặc sửa lỗi hiểm, lưu vào SQLite FTS5 bằng `memory_save` (tuyệt đối không lưu secrets).
+- **Việc nhỏ vs nhiều bước:** Việc nhỏ làm tối thiểu và kiểm chứng ngay; việc nhiều bước lập kế hoạch gọn, kiểm tra sau mỗi bước và chạy `tools/check.py` trước khi bàn giao.
+- **Đội hình `/swarm`:** Chỉ dùng khi người dùng chủ động gọi `/swarm` (áp dụng `thao-swarm-squad`, tách phạm vi tệp độc quyền).
 
-## Chất lượng
-Python 3.12+, công cụ nền dùng thư viện chuẩn, type hints cho hàm mới, tối đa 300 dòng/tệp Python.
-Giữ test cũ, thêm hồi quy cho lỗi xác minh. Exit 0 hoặc hai AI đồng ý chưa đủ nghiệm thu.
-References chưa kiểm chứng không được xem là code sản xuất.
-Chạy audit.py, unittest và sync dry-run như README.
+## 2. An Toàn & Bằng Chứng
+- Không bịa số liệu, nguồn tham khảo hoặc kết quả kiểm thử; phân biệt rõ dữ liệu thật và dữ liệu giả lập kiểm thử.
+- Không tự `reset`, `clean`, xóa tệp hoặc ghi đè thay đổi ngoài phạm vi nhiệm vụ.
+- Không tự `commit`, `push`, `deploy` hoặc nâng quyền hệ thống; không đọc `auth.json` hay đưa khóa bí mật (`.env`, token, mật khẩu) vào mã, log, memory DB hay Git.
+
+## 3. Cổng Chất Lượng
+- Python 3.12+, toàn bộ công cụ trong `tools/` chỉ dùng thư viện chuẩn, đầy đủ *Type Hints*; khuyến nghị tệp logic quanh **300 dòng** (cảnh báo), tối đa **500 dòng** (miễn chặn cho `tests/`).
+- Luôn kiểm tra bằng `python -X utf8 -B tools/audit.py --root .`, `unittest` và `sync_skills.py` xem trước trước khi hoàn tất.

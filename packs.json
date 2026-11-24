@@ -2,57 +2,26 @@
   "schema_version": 1,
   "packs": {
     "core": [
-      "thao-plan-spec",
-      "thao-debug",
+      "thao-context-harness",
       "thao-qa",
-      "thao-security",
-      "thao-handoff",
-      "thao-source-research",
-      "super-markdown-docs"
+      "super-markdown-docs",
+      "thao-swarm-squad"
     ],
     "web": [
-      "thao-fastapi",
-      "thao-web-ui",
       "super-backend-api",
       "super-frontend-ui",
-      "super-creative-3d-game",
-      "super-database-data",
-      "super-mobile-app"
+      "super-creative-3d-game"
     ],
     "ai": [
-      "super-ai-agentic-rag",
-      "super-ai-eval-observability",
-      "super-edge-ai-deployment"
-    ],
-    "vision": [
-      "super-computer-vision",
-      "super-edge-ai-deployment"
+      "super-ai-rag-eval",
+      "super-cv-edge-ai"
     ],
     "embedded": [
       "super-embedded-firmware",
       "super-iot-telemetry"
     ],
-    "learning": [
-      "super-personal-tutor",
-      "super-office-docs",
-      "super-research-intelligence"
-    ],
-    "automation": [
-      "super-agent-harness",
-      "super-sdlc-spec-gate",
-      "super-ai-eval-observability",
-      "skills-router"
-    ],
-    "personal": [
-      "super-humanized-writing",
-      "super-life-automation",
-      "super-smart-finance",
-      "super-media-factory-vietnam"
-    ],
-    "creative": [
-      "super-creative-3d-game",
-      "super-frontend-ui",
-      "super-media-factory-vietnam"
+    "devops": [
+      "super-sdlc-devops"
     ]
   }
 }

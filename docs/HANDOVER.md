@@ -1,11 +1,10 @@
-# Bàn giao 0.2.0
-- Task ID: TOOLKIT-UPGRADE-002.
-- Mục tiêu: dùng chung, gói tùy chọn, học/làm việc và tự động hóa có kiểm chứng.
-- Người triển khai: Codex, theo yêu cầu cải tiến diện rộng.
-- Git base ban đầu: 871cf6e; working tree sạch lúc bắt đầu.
-- Phạm vi: tài liệu, skills, profiles, packs, tools, tests, ví dụ, CI.
-- Trạng thái: DONE (đã áp dụng và qua kiểm tra offline). Kết quả nghiệm thu thực tế ở VALIDATION.md.
-- Không sửa plugin toàn máy, không commit/push/deploy.
-- Một bên sửa cùng tệp mỗi thời điểm; người nhận đọc lại task và kiểm bằng chứng.
+# Bàn giao hiện tại (1.0.0) và lịch sử
 
-- Đã thử task thật: EXAMPLE-WORKFLOW-9fc7031c, DONE sau một vòng; xem VALIDATION.md.
+## Bàn giao 1.0.0 — 25/11/2026
+- **Mục tiêu:** Đại tu `2_Toolkit` từ 31 skill rời rạc sang **12 kỹ năng lõi thực chiến** và bổ sung **5 đồ nghề chạy thật** (SQLite FTS5 Memory, AST Repo-Map, Kiểm tra tổng hợp `check.py`, Tạo khung `init_project.py`, Hook `SessionStart` & MCP `toolkit-memory`).
+- **Tài liệu liên quan:** [Đặc tả 1.0.0](PRD.md), [Kiến trúc 1.0.0](ARCHITECTURE.md), [Kiểm chứng 1.0.0](VALIDATION.md).
+
+---
+
+## Lịch sử 0.2.0 (tham khảo cũ)
+- Task ID: TOOLKIT-UPGRADE-002 (Git base `871cf6e`), chuẩn hóa bộ kỹ năng, gói và kiểm thử đồng bộ.

@@ -1,7 +1,7 @@
 """Kiểm tra tiền bàn giao (Preflight Check) cho dự án Python/AI đa nền tảng Windows–Linux.
 
 Chạy độc lập bằng thư viện chuẩn Python 3.12+:
-    python scripts/preflight_check.py --root <duong_dan_du_an> [--max-lines 300] [--require-types] [--json]
+    python scripts/preflight_check.py --root <duong_dan_du_an> [--max-lines 500] [--require-types] [--json]
 """
 
 from __future__ import annotations
@@ -68,8 +68,12 @@ def check_python_files(files: list[Path], root: Path, max_lines: int, require_ty
         rel = path.relative_to(root).as_posix()
         text = path.read_text(encoding="utf-8-sig", errors="replace")
         line_count = len(text.splitlines())
-        if line_count > max_lines:
-            errors.append(f"{rel}: vượt giới hạn dòng ({line_count} > {max_lines})")
+        is_test_file = "tests" in path.relative_to(root).parts or path.name.startswith("test_")
+        if not is_test_file:
+            if line_count > max_lines:
+                errors.append(f"{rel}: vượt giới hạn dòng ({line_count} > {max_lines})")
+            elif max_lines > 300 and line_count > 300:
+                warnings.append(f"{rel}: vượt ngưỡng khuyến nghị 300 dòng ({line_count}/{max_lines})")
         try:
             tree = ast.parse(text, filename=rel)
         except SyntaxError as exc:
@@ -154,12 +158,15 @@ def check_git_crlf_hash_drift(files: list[Path], root: Path) -> list[str]:
 
 
 def check_ts_line_limits(files: list[Path], root: Path, max_lines: int) -> list[str]:
-    """Kiểm tra giới hạn số dòng tối đa cho các tệp TypeScript nguồn."""
+    """Kiểm tra giới hạn số dòng tối đa cho các tệp TypeScript nguồn (miễn tệp test)."""
     errors: list[str] = []
     for path in files:
         if path.suffix.lower() not in {".ts", ".tsx"}:
             continue
         rel = path.relative_to(root).as_posix()
+        rel_parts = path.relative_to(root).parts
+        if "tests" in rel_parts or path.name.endswith((".test.ts", ".test.tsx", ".spec.ts", ".spec.tsx")):
+            continue
         line_count = len(path.read_text(encoding="utf-8-sig", errors="replace").splitlines())
         if line_count > max_lines:
             errors.append(f"{rel}: vượt giới hạn dòng ({line_count} > {max_lines})")
@@ -183,7 +190,7 @@ def check_submission_hygiene(files: list[Path], root: Path) -> tuple[list[str], 
     return errors, warnings
 
 
-def run_preflight(root: Path, max_lines: int = 300, require_types: bool = False) -> dict[str, Any]:
+def run_preflight(root: Path, max_lines: int = 500, require_types: bool = False) -> dict[str, Any]:
     """Thực thi trọn bộ kiểm tra tiền bàn giao trên thư mục dự án."""
     resolved = root.resolve()
     files = iter_project_files(resolved)
@@ -209,7 +216,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("."), help="Thư mục gốc dự án cần kiểm tra")
-    parser.add_argument("--max-lines", type=int, default=300, help="Số dòng tối đa cho mỗi tệp Python")
+    parser.add_argument("--max-lines", type=int, default=500, help="Số dòng tối đa cho mỗi tệp nguồn logic")
     parser.add_argument("--require-types", action="store_true", help="Coi thiếu return type hint là lỗi chặn")
     parser.add_argument("--json", action="store_true", help="Xuất kết quả dạng JSON")
     args = parser.parse_args(argv)

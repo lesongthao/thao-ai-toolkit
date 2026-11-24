@@ -215,8 +215,16 @@ class ToolkitTest(unittest.TestCase):
         self.assertTrue(any("broken.py" in error for error in errors))
 
     def test_audit_line_limit(self) -> None:
-        (self.root / "long.py").write_text("# line\n" * 301, encoding="utf-8")
-        self.assertTrue(any("300 dòng" in error for error in audit(self.root)["errors"]))
+        (self.root / "medium.py").write_text("# line\n" * 350, encoding="utf-8")
+        tests_dir = self.root / "tests"
+        tests_dir.mkdir(exist_ok=True)
+        (tests_dir / "test_big.py").write_text("# line\n" * 520, encoding="utf-8")
+        ok_report = audit(self.root)
+        self.assertTrue(ok_report["ok"], ok_report["errors"])
+        self.assertTrue(any("300 dòng" in w for w in ok_report["warnings"]))
+
+        (self.root / "long.py").write_text("# line\n" * 501, encoding="utf-8")
+        self.assertTrue(any("500 dòng" in error for error in audit(self.root)["errors"]))
 
     def test_missing_vendor_license_rejected(self) -> None:
         path = self.root / "sources.json"
