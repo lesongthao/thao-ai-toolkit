@@ -9,7 +9,7 @@
 - **Ẩn dụ đời sống:** Giống như bảng đồng hồ taplo trên xe ô tô: cho tài xế biết ngay lập tức vận tốc hiện tại, nhiệt độ nước làm mát động cơ và mức pin còn lại.
 
 ## 2. Kiến Trúc Luân Chuyển Dữ Liệu Đo Đạc
-```
+```text
 [Ứng dụng Python / C++ / ESP32] ──> Phát luồng [Endpoint /metrics]
                                                       │ (Kéo định kỳ 5s / Pull)
                                                       ▼

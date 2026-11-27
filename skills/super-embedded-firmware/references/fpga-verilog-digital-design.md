@@ -8,7 +8,7 @@
 - **Ngôn ngữ mô tả phần cứng (Hardware Description Language - Verilog):** Khác biệt hoàn toàn với C hay Python: các câu lệnh chạy song song đồng thời cùng lúc trên phần cứng vật lý tại mỗi sườn xung nhịp Clock.
 
 ## 2. Kiến Trúc Khối Đếm Xung Tần Số Cao & Máy Trạng Thái (FSM)
-```
+```text
 [Xung nhịp Clock 100MHz] ──> [Thanh ghi Flip-Flop] ──> [Mạng Logic Tổ Hợp]
                                        │ (Đồng bộ nhịp)
                                        ▼

@@ -8,7 +8,7 @@
 - **Device Tree & Kconfig:** Toàn bộ phần cứng được mô tả bằng ngôn ngữ cấu trúc cây `.dts` tách biệt hoàn toàn khỏi mã nguồn C, giúp chuyển đổi giữa chip ESP32, STM32 và Nordic nRF chỉ trong một nốt nhạc.
 
 ## 2. Vòng Đời Tác Vụ Đa Nhiệm Tiền Định (Preemptive Scheduling)
-```
+```text
 (Tạo mới / Ready) ──> [Đang chạy (Running)] ──> (Ngừng trệ / Blocked)
                              │                       │ (Chờ hàng đợi / Mutex)
                              ▼                       ▼

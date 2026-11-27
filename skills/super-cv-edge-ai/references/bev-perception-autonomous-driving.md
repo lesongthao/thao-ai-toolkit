@@ -8,7 +8,7 @@
 - **Biến đổi Lift-Splat-Shoot (LSS):** Nâng các điểm ảnh 2D lên không gian 3D dựa trên phân bố độ sâu dự đoán (Lift), bắn các điểm đó vào các ô lưới thể tích (Splat), và tổng hợp thành bản đồ đặc trưng BEV phẳng (Shoot).
 
 ## 2. Luồng Xử Lý Đa Camera Hướng Tới Lưới Chiếm Chỗ 3D
-```
+```text
 [N Khung hình Camera xung quanh xe]
                 │
                 ▼

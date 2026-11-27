@@ -8,7 +8,7 @@
 - **Nguyên tắc "Zero Hardcoded Secrets":** Không bao giờ được phép xuất hiện dù chỉ một ký tự mật khẩu hay token trong mã nguồn, tệp cấu hình hay lịch sử Git.
 
 ## 2. Kiến Trúc Cấp Phát Thông Tin Mật Động (Dynamic Secrets)
-```
+```text
 [Ứng dụng Backend / AI Agent]
               │
               │ 1. Xác thực định danh (K8s ServiceAccount / AppRole)

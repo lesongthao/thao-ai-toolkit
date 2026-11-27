@@ -8,7 +8,7 @@
 - **Gói ứng dụng Helm (Helm Charts):** Đóng vai trò như trình quản lý gói `apt` hoặc `pip` nhưng dành riêng cho Kubernetes, đóng gói toàn bộ Pods, Services, Ingress và ConfigMaps vào một thư mục có thể cài đặt bằng một câu lệnh `helm install`.
 
 ## 2. Kiến Trúc Triển Khai Pod & Tự Động Co Giãn (HPA)
-```
+```text
 [Internet Người Dùng] ──> [Ingress Controller (Nginx / Traefik)]
                                      │
                                      ▼

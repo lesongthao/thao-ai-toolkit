@@ -8,7 +8,7 @@
 - **Đường dẫn có chữ ký giới hạn thời gian (Presigned URLs):** Tạo ra một đường link an toàn chỉ có hiệu lực trong 5 phút cho phép ứng dụng tải trực tiếp video lên máy chủ lưu trữ mà không cần đi vòng qua Backend API làm nghẽn mạng.
 
 ## 2. Luồng Tải Ảnh Trực Tiếp Giảm Tải Cho Máy Chủ Backend
-```
+```text
 [Camera AI / Thiết Bị Biên]
            │
            │ 1. Xin đường dẫn an toàn (Get Presigned Upload URL)

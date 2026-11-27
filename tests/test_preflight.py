@@ -5,13 +5,14 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 import tempfile
+from types import ModuleType
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_PATH = ROOT / "skills" / "thao-qa" / "scripts" / "preflight_check.py"
 
 
-def _load_preflight():
+def _load_preflight() -> ModuleType:
     spec = importlib.util.spec_from_file_location("preflight_check", SCRIPT_PATH)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
@@ -31,16 +32,19 @@ class PreflightTests(unittest.TestCase):
             "def add(a: int, b: int) -> int:\n    return a + b\n",
             encoding="utf-8",
         )
-        res = self.mod.run_preflight(self.proj, max_lines=500, require_types=True)
+        res = self.mod.run_preflight(self.proj, max_lines=600, require_types=True)
         self.assertTrue(res["ok"], res)
         self.assertEqual(res["errors"], [])
 
-        (self.proj / "medium.py").write_text("# line\n" * 360, encoding="utf-8")
+        (self.proj / "medium.py").write_text("# line\n" * 420, encoding="utf-8")
+        long_fn = "def big_fn(x: int) -> int:\n" + ("    x += 1\n" * 62) + "    return x\n"
+        (self.proj / "long_func.py").write_text(long_fn, encoding="utf-8")
         (self.proj / "tests").mkdir(exist_ok=True)
-        (self.proj / "tests" / "test_long.py").write_text("# line\n" * 520, encoding="utf-8")
+        (self.proj / "tests" / "test_long.py").write_text("# line\n" * 620, encoding="utf-8")
         med = self.mod.run_preflight(self.proj)
         self.assertTrue(med["ok"], med)
-        self.assertTrue(any("300 dòng" in w for w in med["warnings"]))
+        self.assertTrue(any("400 dòng" in w for w in med["warnings"]))
+        self.assertTrue(any("60 dòng" in w and "big_fn" in w for w in med["warnings"]))
 
     def test_exceeding_line_limit_and_missing_types_flagged(self) -> None:
         (self.proj / "long.py").write_text("x = 1\n" * 12 + "def untyped(a):\n    return a\n", encoding="utf-8")

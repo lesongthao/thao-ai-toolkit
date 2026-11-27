@@ -8,7 +8,7 @@
 - **Tập lệnh véc-tơ mở rộng (RISC-V Vector Extension - RVV):** Cung cấp các lệnh xử lý dữ liệu song song (SIMD) trên các thanh ghi véc-tơ độ dài thay đổi (VLEN), tăng tốc gấp 10-20 lần các phép toán tích vô hướng ma trận trong AI.
 
 ## 2. Cấu Trúc Khối Đồng Xử Lý Tăng Tốc (NPU Coprocessor on FPGA)
-```
+```text
 [Lõi vi xử lý RISC-V RV32IMFD]
               │
     (Giao diện mở rộng tùy biến / RoCC Interface)

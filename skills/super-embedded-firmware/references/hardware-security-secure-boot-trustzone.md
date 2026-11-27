@@ -8,7 +8,7 @@
 - **Hàm chống sao chép vật lý (Physically Unclonable Function - PUF):** Tận dụng sự sai khác siêu vi mô không thể lặp lại trong quá trình sản xuất silicon của chip để sinh ra "vân tay sinh học" duy nhất cho mỗi con chip làm khóa mã hóa gốc.
 
 ## 2. Chuỗi Tin Cậy Khởi Động An Toàn (Chain of Trust)
-```
+```text
 [Mã Boot ROM ghi cứng trong chip silicon (Root of Trust)]
                           │ (Xác minh chữ ký số RSA/ECDSA)
                           ▼

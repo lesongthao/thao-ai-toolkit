@@ -7,7 +7,7 @@
 - **Ẩn dụ đời sống:** SQLite lưu dữ liệu theo từng hàng (tốt cho việc thêm xóa từng xe một cách nhanh chóng); DuckDB lưu dữ liệu theo từng cột: khi cần tính "trung bình thời gian đỗ của 1 triệu lượt xe", DuckDB chỉ quét đúng duy nhất cột thời gian mà không cần đọc tên xe, biển số hay ảnh chụp, giúp tốc độ nhanh gấp 100 lần.
 
 ## 2. So Sánh Kiến Trúc Hàng vs Cột (Row-based vs Columnar)
-```
+```text
 Lưu trữ theo Hàng (Postgres / SQLite):
 [ID=1, Biển='29A-1234', Giờ=2.5h] [ID=2, Biển='30E-5678', Giờ=1.2h] -> Quét cả khối!
 

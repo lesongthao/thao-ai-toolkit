@@ -8,7 +8,7 @@
 - **Ẩn dụ đời sống:** Transformer giống như một hội đồng 100 giáo sư cùng nghe và thảo luận từng từ bạn nói (rất sâu sắc nhưng tốn thời gian); MoE giống như lễ tân bệnh viện: bạn đau răng thì chỉ dẫn bạn vào gặp bác sĩ nha khoa, không làm phiền 99 bác sĩ còn lại!
 
 ## 2. So Sánh Độ Phức Tạp Xử Lý Ngữ Cảnh Siêu Dài
-```
+```text
 Độ phức tạp tính toán & Bộ nhớ:
 - Transformer (Attention): O(N²) -> Chuỗi dài 100.000 tokens là tràn sạch bộ nhớ VRAM!
 - Mamba SSM (Linear State): O(N)  -> Chuỗi dài 1.000.000 tokens chạy êm ru và mượt mà!

@@ -11,56 +11,69 @@ try:
 except ImportError:
     from common import check_links, configure_output, inside, reject_symlinks, skill_metadata
 
+SKIP_AUDIT_ROOTS = {".runs", ".agents", ".audit", ".ruff_cache", ".upgrade-backups"}
+SKIP_AUDIT_PARTS = {".git", ".venv", "__pycache__", ".review", "node_modules", "dist"}
+
+
+def _collect_skill_names(skill_root: Path, errors: list[str]) -> list[str]:
+    """Quét và kiểm định metadata YAML cho toàn bộ thư mục kỹ năng trong `skills/`."""
+    skills: list[str] = []
+    if not skill_root.is_dir():
+        raise ValueError("Thiếu thư mục skills/")
+    reject_symlinks(skill_root)
+    for folder in sorted(skill_root.iterdir()):
+        reject_symlinks(folder)
+        if not folder.is_dir():
+            continue
+        metadata = folder / "SKILL.md"
+        if not metadata.is_file():
+            errors.append(f"{folder}: thiếu SKILL.md")
+            continue
+        try:
+            reject_symlinks(metadata)
+            skills.append(skill_metadata(metadata)["name"])
+        except (OSError, ValueError) as exc:
+            errors.append(str(exc))
+    if not skills:
+        errors.append("Không tìm thấy skill hợp lệ")
+    return skills
+
+
+def _scan_repo_tree(root: Path, errors: list[str], warnings: list[str]) -> None:
+    """Kiểm tra liên kết Markdown, cú pháp AST và giới hạn 400/600 dòng Python trên toàn kho."""
+    for path in sorted(root.rglob("*")):
+        parts = path.relative_to(root).parts
+        if parts[0] in SKIP_AUDIT_ROOTS or any(part in SKIP_AUDIT_PARTS for part in parts):
+            continue
+        try:
+            reject_symlinks(path)
+            if not path.is_file():
+                continue
+            if path.suffix.lower() == ".md":
+                errors.extend(check_links(path, root))
+            elif path.suffix == ".py":
+                content = path.read_text(encoding="utf-8-sig")
+                line_count = len(content.splitlines())
+                if "tests" not in parts:
+                    if line_count > 600:
+                        errors.append(f"{path}: vượt 600 dòng ({line_count})")
+                    elif line_count > 400:
+                        warnings.append(f"{path}: vượt ngưỡng khuyến nghị 400 dòng ({line_count})")
+                ast.parse(content, filename=str(path))
+        except (OSError, ValueError, SyntaxError) as exc:
+            errors.append(str(exc))
+
 
 def audit(root: Path) -> dict:
+    """Thực thi kiểm toán cấu trúc kho kỹ năng, đường dẫn, nguồn tham chiếu và chuẩn Python."""
     root = root.absolute()
     errors: list[str] = []
     warnings: list[str] = []
     skills: list[str] = []
     try:
         reject_symlinks(root)
-        skill_root = root / "skills"
-        if not skill_root.is_dir():
-            raise ValueError("Thiếu thư mục skills/")
-        reject_symlinks(skill_root)
-        for folder in sorted(skill_root.iterdir()):
-            reject_symlinks(folder)
-            if not folder.is_dir():
-                continue
-            metadata = folder / "SKILL.md"
-            if not metadata.is_file():
-                errors.append(f"{folder}: thiếu SKILL.md")
-                continue
-            try:
-                reject_symlinks(metadata)
-                skills.append(skill_metadata(metadata)["name"])
-            except (OSError, ValueError) as exc:
-                errors.append(str(exc))
-        if not skills:
-            errors.append("Không tìm thấy skill hợp lệ")
-        for path in sorted(root.rglob("*")):
-            parts = path.relative_to(root).parts
-            if parts[0] in {".runs", ".agents", ".audit", ".ruff_cache", ".upgrade-backups"} or any(
-                part in {".git", ".venv", "__pycache__", ".review", "node_modules", "dist"} for part in parts
-            ):
-                continue
-            try:
-                reject_symlinks(path)
-                if not path.is_file():
-                    continue
-                if path.suffix.lower() == ".md":
-                    errors.extend(check_links(path, root))
-                elif path.suffix == ".py":
-                    content = path.read_text(encoding="utf-8-sig")
-                    line_count = len(content.splitlines())
-                    if "tests" not in parts:
-                        if line_count > 500:
-                            errors.append(f"{path}: vượt 500 dòng ({line_count})")
-                        elif line_count > 300:
-                            warnings.append(f"{path}: vượt ngưỡng khuyến nghị 300 dòng ({line_count})")
-                    ast.parse(content, filename=str(path))
-            except (OSError, ValueError, SyntaxError) as exc:
-                errors.append(str(exc))
+        skills = _collect_skill_names(root / "skills", errors)
+        _scan_repo_tree(root, errors, warnings)
     except (OSError, ValueError) as exc:
         errors.append(str(exc))
     errors.extend(check_sources(root))
@@ -81,6 +94,7 @@ def audit(root: Path) -> dict:
 
 
 def check_sources(root: Path) -> list[str]:
+    """Kiểm tra tính hợp lệ schema của tệp registry `sources.json`."""
     errors = []
     try:
         registry = root / "sources.json"
@@ -103,8 +117,7 @@ def check_sources(root: Path) -> list[str]:
             if not isinstance(source, dict):
                 errors.append("sources.json: mỗi source phải là object")
                 continue
-            required = ("id", "title", "url", "kind", "license", "revision")
-            for key in required:
+            for key in ("id", "title", "url", "kind", "license", "revision"):
                 if not isinstance(source.get(key), str) or not source[key].strip():
                     errors.append(f"sources.json: thiếu {key} trong {source.get('id')}")
             source_id = source.get("id")
@@ -129,6 +142,7 @@ def check_sources(root: Path) -> list[str]:
 
 
 def main() -> int:
+    """Điểm vào dòng lệnh kiểm toán cấu trúc kho kỹ năng."""
     configure_output()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])

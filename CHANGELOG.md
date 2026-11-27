@@ -1,22 +1,25 @@
+# 2.4.0 — 2026-11-28 (Bộ Dọn Rác & Kiểm Toán Đồ Thừa 3 Tầng `tk.py clean`)
+- **Dọn rác 3 tầng có khóa an toàn Git (`tools/janitor.py` + `tk.py clean`):** Quét dung lượng thực của bộ đệm (`cache`), thư mục bản dựng (`build` như `out/`, `dist/`) và môi trường `.venv`/`node_modules` ngủ đông (`dormant`); mặc định `dry-run` 100%, và khi bật `--apply` luôn kiểm tra `git ls-files` để không bao giờ xóa nhầm tệp thuộc Git.
+- **Radar mã chết, tệp vá tạm & gói cài thừa (`tools/deadcode_scan.py`):** Tận dụng đồ thị import từ `repo_graph.py` và `tomllib` để chỉ điểm các module mồ côi (`0` lượt tham chiếu), script vá tạm bỏ quên (`*.patch`, `*transform*.mjs`), các tệp `HANDOFF_*.md` cũ chồng chéo và thư viện khai báo thừa trong `pyproject.toml`/`requirements.txt`/`package.json`.
+
+# 2.3.0 — 2026-11-28 (Hệ Thống Giao Diện Chuẩn Thương Mại Anti-Slop + 3 CSS Presets + `tk.py ui`)
+- **Ba bộ CSS Preset chuẩn thương mại (`skills/super-frontend-ui/assets/`):** Bổ sung `linear-dark.css` (Desktop/Electron), `stripe-editorial.css` (Web SaaS/Học viện) và `industrial-ops.css` (Camera AI/Telemetry ISA-101) khóa sẵn phông tiếng Việt (`Plus Jakarta Sans` / `Inter` + `JetBrains Mono` `tabular-nums`), bố cục phẳng hairline `1px` và chấm trạng thái `6px`.
+- **Nâng cấp bộ lọc "Mùi Chữ, Dấu Câu & Hộp Chồng Hộp" (`ui_slop_audit.py` + `tk.py ui`):** Bắt dấu gạch ngang dài (`—`, `–`, `'---'`), chuỗi nối chấm (`·`, `•`), icon Unicode giả (`☀ ↻ ▶ ⚡`), nhãn IN HOA nhiều từ, mật độ bọc thẻ/pill dày (`CARD_NESTING_SOUP`), lạm dụng `!important`, font rơi về hệ điều hành (`CSS_RAW_SYSTEM_FONT`) và hiệu ứng glow/radial gradient.
+- **Nâng cấp `init_project.py` (`web-ui`) & Tài liệu kiểm tra trực quan (`143` references):** Bổ sung quy trình kiểm tra 7 điểm ở `1440x900` và đồng bộ `tk.py ui presets|install|audit`.
+
+# 2.2.0 — 2026-11-28 (Công cụ ACI Diff/Search, Deep TS/FastAPI Parser & Kỹ năng thứ 13 `super-quant-ml`)
+- **Bộ phân tích sâu TypeScript & FastAPI (`tools/repo_graph.py`):** Tự động gắn nhãn endpoint FastAPI (`[POST /...]`, `@tool`) lên chữ ký Python AST; nâng cấp trình phân tích TypeScript/JS nhận diện typed arrow components (`React.FC`), theo dõi độ sâu ngoặc `{}` chính xác từng hàm/class (`Lstart-Lend`) và trích xuất tóm tắt phương thức trong class TS.
+- **Công cụ ACI `tools/diff_impact.py` (`tk.py diff` & `tk.py search`):** Phân tích `git diff` theo khoảng hàm AST vừa chạm, tính bán kính tệp phụ thuộc ngược (*Blast Radius*), phát hiện bí mật lộ trên dòng `+`, và tìm chuỗi mã gắn kèm tên hàm bao quanh; tích hợp vào `repo_map(mode="diff"|"search")` giữ nguyên 5 công cụ MCP gọn nhẹ.
+- **Bổ sung kỹ năng thứ 13 `super-quant-ml` + 2 script kiểm toán tất định (`0` phụ thuộc ngoài):**
+  - `skills/super-quant-ml/scripts/ml_bundle_audit.py` (`tk.py bundle`): kiểm tra rò rỉ nhóm (`Group Overlap`), rò rỉ tương lai (`Walk-Forward`) trên CSV/JSONL và kiểm tra CRC32/SHA-256/secrets cho gói ZIP Colab.
+  - `skills/super-ai-rag-eval/scripts/eval_gate.py`: chặn dữ liệu giả lập `mock` (`tokens=0`), tính Wilson 95% CI, Cohen's Kappa và Paired Bootstrap.
+- **Nâng cấp chiều sâu 14 tài liệu chuyên sâu:** Bổ sung `langgraph-hitl-sse-and-unit-economics.md`, `electron-sqlite-abi-and-playwright-sniffer.md`, `feynman-study-and-lab-autograder.md`, `multi-member-file-ownership-and-pr-merge.md`, nâng cấp các tệp stub trong `thao-context-harness`, `thao-qa`, `super-backend-api`, và thêm lệnh `tk.py mem curate` dọn bàn giao cũ trùng lặp.
+
+# 2.1.0 — 2026-11-28 (Phương án B `400/600` + Không gian Mẹ Đa Dự Án + Zero-Warning Strict Gate)
+- Bổ sung `tools/workspace_hub.py` (`tk.py ws` & Umbrella `SessionStart` Hook) tổng hợp ký ức các dự án con khi mở thẳng `AI_Workspace`; nâng ngưỡng `400/600` dòng (hàm `<= 60` dòng) và xử lý sạch toàn bộ 28 cảnh báo `--strict`.
+
+# 2.0.0 — 2026-11-28 (PageRank Repo-Map, Ký ức Phân tầng & Cổng Git `--changed`)
+- Tái kiến trúc `repo_map.py`, `memory_store.py`, `check.py`, `doctor.py` và CLI 1 cửa `tk.py`.
+
 # 1.0.0 — 2026-11-25 (Đại tu Tinh gọn & Đồ nghề Chạy thật)
-- **Tinh gọn từ 31 xuống đúng 12 kỹ năng lõi thực chiến** across 5 gói (`core`, `web`, `ai`, `embedded`, `devops`), hợp nhất toàn bộ nhóm trùng vai (`thao-context-harness`, `thao-qa`, `super-backend-api`, `super-frontend-ui`, `super-ai-rag-eval`, `super-cv-edge-ai`, `super-sdlc-devops`) giữ nguyên 135 tài liệu chuyên sâu và xóa hẳn 9 skill ngách/vỏ mỏng cùng rác tĩnh cũ (`memory/`, `examples/`, `templates/`).
-- **Thêm 5 công cụ thực chiến thuần Python 3.12 stdlib (0 phụ thuộc ngoài):**
-  - `tools/memory_store.py`: Bộ nhớ dự án SQLite WAL + FTS5 BM25 hỗ trợ tiếng Việt và chặn rò rỉ khóa bí mật.
-  - `tools/repo_map.py`: Bản đồ ký hiệu AST Repo-Map (`map`, `symbol`, `pack`) giảm 70–90% token đọc mã.
-  - `tools/check.py`: Cổng kiểm tra tổng hợp 1 lệnh (dòng code `300/500`, Type Hints, secrets, CRLF/LF, UI Slop/A11y, Markdown/Mermaid, Game 3D).
-  - `tools/init_project.py`: Khởi tạo khung dự án chuẩn `python-cli`, `fastapi-api`, `web-ui`, `esp32-iot`.
-  - `tools/memory_hook.py` & `tools/toolkit_mcp.py`: Hook `SessionStart` tự nạp ngữ cảnh đầu phiên + MCP Server `toolkit-memory` chạy nội bộ `< 20ms`.
-- Nâng cấp `tools/sync_vibe_plugin.py` hỗ trợ đồng bộ plugin kèm `hooks.json` và `--with-mcp` cho cả `agy` và `codex`.
-
-# 0.5.0 — 2026-11-21
-- Thêm Super Skill `super-creative-3d-game` và gói `creative` (cũng tích hợp vào `web`): quy trình 2 lượt chống đồ họa "đồ chơi" (Three.js PBR, hình khối hữu cơ `LatheGeometry`/`TubeGeometry`, `CanvasTexture` 0 KB asset ngoài, GLSL Shader, `InstancedMesh`), Game Feel 3 kênh phản hồi & Web Audio ngũ cung, tách lõi sáng tạo giữ nguyên Test Contract, HUD Flexbox chống chồng lấn `1280×640`, Bí Kíp Sandbox & Playwright Bounding-Box Overlap QA, kèm công cụ tự động `skills/super-creative-3d-game/scripts/game_craft_audit.py`.
-- Nâng cấp `thao-qa` (`skills/thao-qa/scripts/preflight_check.py`): mở rộng kiểm tra giới hạn dòng cho `.ts`/`.tsx`, cảnh báo/chặn tệp quá ngưỡng GitHub (`50 MB`/`100 MB`) và tệp lỗi tạm sót trong `docs/`, bổ sung chuẩn nghiệm thu đa khung hình & kiểm tra GitHub Public API.
-
-# 0.4.0 — 2026-11-18
-- Thêm `super-markdown-docs` (`md_quality_check.py`) vào gói `core`, tái kiến trúc `super-frontend-ui` (`ui_slop_audit.py`), cập nhật `sources.json`.
-
-# 0.3.0 — 2026-11-18
-- Thêm `super-ai-eval-observability`, mở rộng chiều sâu `super-embedded-firmware`, `super-iot-telemetry`, `super-edge-ai-deployment`.
-
-# 0.2.0 — 2026-11-17
-- Lõi dùng chung, profiles learn/work, sync có manifest và khóa tệp, kiểm toán `audit.py`.
+- Tinh gọn 31 xuống 12 kỹ năng lõi thực chiến và xây dựng 5 đồ nghề Python 3.12 stdlib đầu tiên.

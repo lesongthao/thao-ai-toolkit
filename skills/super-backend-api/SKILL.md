@@ -5,10 +5,10 @@ description: "Thiết kế và xây dựng Backend API & Cơ sở dữ liệu th
 
 # Kiến Trúc Backend API & Dữ Liệu (`super-backend-api`)
 
-1. Ghi rõ hợp đồng request/response, trạng thái lỗi và phân tách *Authentication (Xác thực danh tính)* với *Authorization (Phân quyền truy cập)* ở phía máy chủ trước khi code endpoint.
-2. Nạp bí mật từ `.env` qua `pydantic-settings` (`BaseSettings`), không hardcode token hay tin `role` do client gửi.
-3. Tách xử lý nghiệp vụ thuần để kiểm thử độc lập; không để tác vụ I/O hoặc video/AI nặng chặn vòng lặp `async`.
-4. Chọn database vừa tầm bài toán (ưu tiên SQLite WAL cho ứng dụng cục bộ, PostgreSQL/pgvector khi cần đồng thời lớn); đo truy vấn trước khi tối ưu chỉ mục.
+1. **Hợp đồng chặt trước khi viết mã:** Chốt schema yêu cầu/phản hồi bằng Pydantic v2, mã trạng thái HTTP chuẩn và tách biệt *Authentication (Xác thực danh tính)* với *Authorization (Phân quyền truy cập)* tại máy chủ.
+2. **Quản trị cấu hình & Bí mật:** Nạp biến môi trường qua `pydantic-settings` (`BaseSettings`), có `.env.example` đồng bộ; không hardcode khóa bí mật hay tin trường quyền hạn do client tự truyền.
+3. **Bất đồng bộ sạch & Tách lõi nghiệp vụ:** Viết tầng dịch vụ thuần dữ liệu để kiểm thử đơn vị không cần bật máy chủ mạng; đẩy tác vụ nặng (suy luận AI/YOLO, giải mã video, đồng bộ lô lớn) sang worker/threadpool để không làm nghẽn vòng lặp `asyncio`.
+4. **Kỷ luật SQLite WAL trên Windows & Đồng bộ lũy đẳng:** Với ứng dụng cục bộ hoặc biên, bật `PRAGMA journal_mode=WAL`, `busy_timeout >= 3000`, luôn đóng kết nối bằng `contextlib.closing()` để tránh lỗi khóa tệp `[WinError 32]`, và dùng khóa tự nhiên/con trỏ tăng dần (*Incremental Cursor*) khi đồng bộ dữ liệu ngoài.
 
 ## Tham khảo theo nhu cầu
 

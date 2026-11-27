@@ -8,7 +8,7 @@
 - **Cân bằng tải (Load Balancing):** Phân chia đều lưu lượng truy cập tới nhiều máy chủ Backend phía sau bằng thuật toán xoay vòng Round-Robin hoặc ít kết nối nhất Least Connections.
 
 ## 2. Kiến Trúc Luồng Dữ Liệu An Toàn Nginx
-```
+```text
 [Khách hàng Internet (HTTPS Cổng 443)]
                   │ (Mã hóa đường truyền TLS 1.3)
                   ▼

@@ -8,7 +8,7 @@
 - **Kỹ thuật phân tích tiếng ồn và rung động ô tô (NVH - Noise, Vibration, Harshness):** Đo đạc chấn động của động cơ điện và khung gầm xe để phát hiện sớm các hiện tượng mòn ổ bi, lỏng ốc vít hoặc lệch trục cơ khí trước khi xảy ra sự cố gãy vỡ.
 
 ## 2. Quy Trình Chuyển Đổi Sang Biểu Đồ Phổ Mel (Mel-Spectrogram)
-```
+```text
 [Tín hiệu Micro / Cảm biến gia tốc IMU thô]
                       │
                       ▼

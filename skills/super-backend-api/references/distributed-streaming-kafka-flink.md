@@ -8,7 +8,7 @@
 - **Cam kết xử lý duy nhất một lần (Exactly-Once Semantics - EOS):** Cơ chế kết hợp giữa cơ chế khôi phục Checkpoint của Apache Flink và cơ chế ghi giao dịch phân tán (Two-Phase Commit) của Kafka để đảm bảo không một gói tin nào bị mất hoặc bị tính trùng lặp hai lần.
 
 ## 2. Kiến Trúc Luân Chuyển Dữ Liệu Từ Xe Tự Hành Về Trạm Giám Sát
-```
+```text
 [Hàng ngàn xe bãi đỗ & cảm biến IoT]
                    │
                    ▼ (MQTT Gateway)

@@ -8,7 +8,7 @@
 - **Thuật toán phân cụm Leiden (Leiden Community Detection):** Gom các nút mạng có mối quan hệ gắn bó khăng khít thành các cụm chủ đề lớn, giúp AI tóm tắt được toàn bộ bức tranh dự án mà không bị sót ngữ cảnh.
 
 ## 2. Kiến Trúc Truy Vấn Lai Ghép (Hybrid Cypher + Vector Search)
-```
+```text
 [Câu hỏi người dùng]
        │
   ┌────┴──────────────────────────┐

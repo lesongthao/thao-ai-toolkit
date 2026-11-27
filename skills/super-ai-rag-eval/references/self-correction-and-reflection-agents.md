@@ -8,7 +8,7 @@
 - **Ẩn dụ đời sống:** Giống như một kỳ thủ cờ vua: trước khi đặt quân cờ xuống bàn, anh ta tính toán trước 3 đến 5 nước đi trong đầu, thấy nước đi nào dính bẫy thì loại bỏ ngay, chỉ đi nước cờ có xác suất thắng cao nhất.
 
 ## 2. Vòng Lặp Phản Tư Tự Sửa Lỗi (Self-Correction Loop)
-```
+```text
 [Tác vụ lập trình] ──> [Sinh mã nguồn (Generate Code)]
                               │
                               ▼

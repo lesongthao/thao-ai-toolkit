@@ -1,21 +1,34 @@
-# Kiến trúc 1.0.0 — Thao AI Toolkit
+# Kiến trúc 2.4.0 — Thao AI Toolkit
 
-```text
-2_Toolkit/
-├── skills/           # 12 kỹ năng lõi (SKILL.md + 135 references + 4 audit scripts)
-├── packs.json        # 5 gói: core, web, ai, embedded, devops
-├── tools/            # Bộ đồ nghề thuần Python 3.12 stdlib
-│   ├── memory_store.py    # SQLite WAL + FTS5 BM25 (~/.thao-toolkit/memory.db)
-│   ├── repo_map.py        # AST Repo-Map & trích hàm giảm 70-90% token
-│   ├── check.py           # Kiểm tra tổng hợp 1 lệnh
-│   ├── init_project.py    # Tạo khung dự án chuẩn
-│   ├── memory_hook.py     # Hook SessionStart tự nạp ký ức đầu phiên
-│   ├── toolkit_mcp.py     # MCP Stdio Server nội bộ 5 công cụ
-│   └── audit.py / sync_skills.py / sync_vibe_plugin.py / doctor.py
-└── tests/            # Kiểm thử hồi quy unittest toàn bộ công cụ
+```mermaid
+flowchart LR
+    CLI["CLI 1 cửa (tools/tk.py)"] --> WH["Workspace Hub (tools/workspace_hub.py)"]
+    CLI --> DI["ACI Diff & Search (tools/diff_impact.py)"]
+    CLI --> JN["3-Tier Janitor & Deadcode (tools/janitor.py)"]
+    MCP["MCP 5 công cụ (tools/toolkit_mcp.py)"] --> RM["PageRank Repo-Map (tools/repo_map.py)"]
+    MCP --> DI
+    MCP --> MS["Tiered SQLite FTS5 (tools/memory_store.py)"]
+    MCP --> CK["Git-Scoped Check (tools/check.py)"]
+    CLI --> RM
+    CLI --> MS
+    CLI --> CK
+    CLI --> UI["Commercial UI Presets & Audit (ui_slop_audit.py)"]
+    CLI --> BDL["ML/Eval Gates (ml_bundle_audit.py / eval_gate.py)"]
+    CLI --> DOC["Hooks & Env Doctor (tools/doctor.py)"]
+    RM --> GF["Git Scanner (tools/git_files.py)"]
+    CK --> GF
+    WH --> GF
+    DI --> GF
+    JN --> GF
+    HK["SessionStart Hook (tools/memory_hook.py)"] --> MS
 ```
 
-## Nguyên tắc thiết kế
-- **Không phụ thuộc ngoài (`dependencies = []`):** chạy trực tiếp trên Python 3.12+, không `.venv`.
-- **Không gọi LLM ngoài trong đồ nghề:** hook và MCP server đều chạy cục bộ `< 20ms`, không đốt thêm credit/token.
-- **Bảo mật dữ liệu:** từ chối đọc `.env`/`auth.json`/symlink trong `repo_map` và chặn lưu token/private key trong `memory_store`.
+## Cấu trúc mô-đun sâu (*Deep Modules*)
+- `tools/tk.py`: Giao diện CLI duy nhất (`ws`, `map`, `outline`, `sym`, `diff`, `search`, `ui`, `clean`, `bundle`, `handoff`, `brief`, `mem`, `check`, `init`, `doctor`).
+- `tools/janitor.py` & `tools/deadcode_scan.py`: Dọn rác 3 tầng (`cache`, `build`, `dormant`) kèm khóa chống xóa tệp Git tracked và bộ quét chỉ-đọc phát hiện module mồ côi, tệp vá tạm, gói cài thừa.
+- `skills/super-frontend-ui/`: Chứa 3 CSS preset (`linear-dark.css`, `stripe-editorial.css`, `industrial-ops.css`) và `ui_slop_audit.py` chặn lỗi WCAG, dấu mùi AI và `!important`.
+- `tools/diff_impact.py`: Phân tích tác động `git diff` theo ký hiệu AST, cảnh báo bí mật, tính *Blast Radius* và tìm mã gắn tên hàm.
+- `tools/repo_graph.py` & `tools/repo_map.py`: Phân tích Python AST + `@router`/`@tool`, trình quét TypeScript nhận diện khoảng dòng & method class, xếp hạng PageRank.
+- `tools/workspace_hub.py` & `tools/git_files.py`: Radar 20+ dự án con trong `AI_Workspace` và lọc tệp siêu tốc tôn trọng `.gitignore`.
+- `tools/memory_db.py` & `tools/memory_store.py`: Bộ nhớ 3 tầng SQLite FTS5 kèm lệnh `curate` dọn bàn giao trùng lặp.
+- `skills/` (**13 kỹ năng lõi**): Tổng `144` tài liệu chuyên sâu được lập chỉ mục tại `reference-index.json`.

@@ -1,13 +1,13 @@
 ---
 name: super-cv-edge-ai
-description: "Thị giác máy tính & triển khai Edge AI thực chiến: OpenCV, YOLOv8/v11, ByteTrack, RTSP độ trễ thấp, Homography, LPR, Visual QA, LiDAR/SLAM/BEV/3DGS, huấn luyện PyTorch AMP, XGBoost/Optuna, lượng tử hóa INT8 PTQ, ONNX, TensorRT và TFLite Micro (ESP32-S3)."
+description: "Thị giác máy tính & triển khai Edge AI thực chiến: OpenCV, YOLOv8/v11, Pose/ByteTrack, lọc sự kiện đa khung hình, RTSP độ trễ thấp, Homography, LPR, LiDAR/SLAM/BEV/3DGS, PyTorch AMP, XGBoost/Optuna, INT8 PTQ, ONNX, TensorRT và TFLite Micro."
 ---
 
 # Thị Giác Máy Tính & Triển Khai Edge AI (`super-cv-edge-ai`)
 
-1. Xác nhận nguồn ảnh/camera thực, thiết bị đích (`CPU/GPU/Jetson/ESP32-S3`), mục tiêu độ trễ và độ sụt giảm chính xác cho phép trước khi chọn mô hình; không báo FPS khi chưa đo thực tế.
-2. Tiền xử lý đúng tỷ lệ (*Letterbox*) và xử lý mất kết nối/dừng luồng an toàn; lọc sự kiện chống dội tại biên trước khi đẩy lên đám mây.
-3. Lượng tử hóa *INT8 PTQ (Lượng tử hóa sau huấn luyện 8-bit)* luôn phải dùng tập hiệu chuẩn đại diện và đo đối chiếu trước/sau nén.
+1. **Đo thực tế trên thiết bị đích:** Chốt nguồn luồng hình (`RTSP` / `USB Webcam Index 0` / tệp video chuẩn), phần cứng chạy (`CPU`, `GPU`, `Jetson`, `ESP32-S3`), ngân sách độ trễ `P50/P95` và mức sụt giảm `mAP` tối đa trước khi chọn kiến trúc; không công bố FPS nếu chưa chạy đo thật.
+2. **Máy trạng thái sự kiện chống báo giả (*Temporal Debouncing*):** Phát hiện trên 1 khung hình đơn lẻ không phải là sự kiện cảnh báo — với bài toán té ngã, ẩu đả, xâm nhập vùng cấm hoặc lỗi sản phẩm, bắt buộc kết hợp theo vết ID (*ByteTrack*), cửa sổ xác nhận `N/M` khung hình, thời gian hồi (*Cooldown*) và cắt lưu bằng chứng ảnh/clip quanh thời điểm xảy ra.
+3. **Chuẩn hóa tiền xử lý & Nén mô hình an toàn:** Dùng *Letterbox* giữ nguyên tỷ lệ khung hình, tự kết nối lại luồng RTSP bằng thuật toán lùi mũ (*Exponential Backoff*), và luôn đối chiếu độ chính xác trước/sau khi lượng tử hóa *INT8 PTQ (Lượng tử hóa 8-bit sau huấn luyện)* trên tập hiệu chuẩn thực tế.
 
 ## Tham khảo theo nhu cầu
 

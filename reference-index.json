@@ -51,6 +51,15 @@
       "verified": false
     },
     {
+      "path": "skills/super-ai-rag-eval/references/langgraph-hitl-sse-and-unit-economics.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://www.anthropic.com/engineering/code-execution-with-mcp",
+        "https://www.anthropic.com/research/building-effective-agents"
+      ],
+      "verified": false
+    },
+    {
       "path": "skills/super-ai-rag-eval/references/llm-api-orchestration.md",
       "status": "needs_source",
       "source_urls": [],
@@ -659,11 +668,26 @@
       "verified": false
     },
     {
+      "path": "skills/super-frontend-ui/references/commercial-ui-presets-and-visual-critique.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
       "path": "skills/super-frontend-ui/references/computer-vision-camera-grid-ui.md",
       "status": "needs_review",
       "source_urls": [
         "https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937",
         "https://react.dev/learn/managing-state"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-frontend-ui/references/electron-sqlite-abi-and-playwright-sniffer.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://playwright.dev/docs/best-practices",
+        "https://www.electronjs.org/docs/latest/tutorial/security"
       ],
       "verified": false
     },
@@ -793,6 +817,32 @@
       "verified": false
     },
     {
+      "path": "skills/super-quant-ml/references/leakage-free-splits-walk-forward-and-group-oof.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://scikit-learn.org/stable/modules/cross_validation.html",
+        "https://www.jmlr.org/papers/"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-quant-ml/references/markov-chains-and-ev-decision-optimization.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://math.dartmouth.edu/~prob/prob/prob.pdf"
+      ],
+      "verified": false
+    },
+    {
+      "path": "skills/super-quant-ml/references/probability-calibration-and-conformal-hazard.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://arxiv.org/abs/2107.07511",
+        "https://scikit-learn.org/stable/modules/calibration.html"
+      ],
+      "verified": false
+    },
+    {
       "path": "skills/super-sdlc-devops/references/ci-cd-github-actions-pipeline.md",
       "status": "needs_source",
       "source_urls": [],
@@ -869,14 +919,21 @@
     },
     {
       "path": "skills/thao-context-harness/references/checkpoint-resume.md",
-      "status": "needs_source",
-      "source_urls": [],
+      "status": "needs_review",
+      "source_urls": [
+        "https://docs.letta.com/concepts/memgpt/",
+        "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging"
+      ],
       "verified": false
     },
     {
       "path": "skills/thao-context-harness/references/context-budget-tracker.md",
-      "status": "needs_source",
-      "source_urls": [],
+      "status": "needs_review",
+      "source_urls": [
+        "https://arxiv.org/abs/2405.15793",
+        "https://www.anthropic.com/engineering/code-execution-with-mcp",
+        "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+      ],
       "verified": false
     },
     {
@@ -889,6 +946,12 @@
     },
     {
       "path": "skills/thao-context-harness/references/error-diagnosis-engine.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/thao-context-harness/references/feynman-study-and-lab-autograder.md",
       "status": "needs_source",
       "source_urls": [],
       "verified": false
@@ -919,6 +982,18 @@
         "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
         "https://learn.chatgpt.com/docs/agent-approvals-security"
       ],
+      "verified": false
+    },
+    {
+      "path": "skills/thao-qa/references/workspace-janitor-and-deadcode-hygiene.md",
+      "status": "needs_source",
+      "source_urls": [],
+      "verified": false
+    },
+    {
+      "path": "skills/thao-swarm-squad/references/multi-member-file-ownership-and-pr-merge.md",
+      "status": "needs_source",
+      "source_urls": [],
       "verified": false
     }
   ]

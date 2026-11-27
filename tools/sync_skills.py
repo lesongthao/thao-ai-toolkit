@@ -71,6 +71,9 @@ def source_snapshot(source: Path, selected: set[str] | None = None) -> dict[str,
         name = skill_metadata(metadata)["name"]
         files = {}
         for path in sorted(folder.rglob("*")):
+            rel_parts = path.relative_to(folder).parts
+            if "__pycache__" in rel_parts or path.suffix.lower() in {".pyc", ".pyo"}:
+                continue
             reject_symlinks(path)
             if not inside(path.resolve(), folder.resolve()):
                 raise ValueError(f"Nguồn thoát thư mục skill: {path}")

@@ -7,7 +7,7 @@
 - **Ẩn dụ đời sống:** Giống như dây chuyền kiểm định xe hơi tự động: mỗi khi lắp ráp xong một bộ phận, xe chạy qua trạm đo phanh, trạm xịt nước thử kín và trạm đo khí thải; nếu có bất kỳ trạm nào báo lỗi (đèn đỏ), dây chuyền lập tức dừng lại, không cho phép xe xuất xưởng.
 
 ## 2. Đường Ống 4 Giai Đoạn Chuẩn Mực (CI/CD Pipeline)
-```
+```text
 [Git Push / Pull Request]
            │
            ▼

@@ -7,7 +7,7 @@
 - **Ẩn dụ đời sống:** Giống như một công thức nấu ăn chuyên nghiệp: bạn phải vo gạo và cắm cơm trước (Bước 1), trong lúc đó xào thịt bò (Bước 2), và chỉ khi cả cơm lẫn thịt chín thì mới dọn ra bàn ăn (Bước 3); nếu nồi cơm bị sống (lỗi), hệ thống sẽ nấu lại (Retry) mà không dọn món ăn hỏng lên bàn.
 
 ## 2. Cấu Trúc Luồng Thu Thập & Xử Lý Dữ Liệu Bãi Đỗ Xe
-```
+```text
 [1. Kéo log camera từ trạm biên] ──> [2. Tiền xử lý & Khử nhiễu OCR]
                                                     │
                                                     ▼

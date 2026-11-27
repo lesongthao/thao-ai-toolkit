@@ -2,11 +2,14 @@
 name: super-embedded-firmware
 description: "Kỹ thuật hệ thống nhúng, vi điều khiển & điện tử ô tô: ESP32, STM32, ARM Cortex-M, RISC-V, FreeRTOS, Zephyr, PlatformIO/Unity HIL, PID/PWM/FOC, Modbus RS485, ESP-NOW, CAN/CAN XL/UDS/AUTOSAR, BMS, FPGA, Embedded Rust và thiết kế PCB/EMI."
 ---
-# super-embedded-firmware
 
-- Xác nhận chip, mức điện áp logic (`3.3V` vs `5.0V`), chân nối strapping/ADC1 và SDK trước khi viết mã.
-- Tách lớp logic thuần khỏi thanh ghi phần cứng (`HAL`) để biên dịch và chạy kiểm thử đơn vị `Unity` bằng dòng lệnh khi chưa cắm mạch.
-- ISR phải gọn với giới hạn đo được; cấp phát bộ đệm tĩnh và cấu hình Watchdog theo vòng đời ứng dụng.
+# Kỹ Thuật Hệ Thống Nhúng & Điện Tử Ô Tô (`super-embedded-firmware`)
+
+1. **Kiểm tra an toàn điện áp & chân vi điều khiển trước khi viết mã:**
+   - **ESP32-WROOM (`3.3V`):** Tránh treo tải kéo mức lúc nạp/khởi động trên chân *Strapping* (`GPIO 0, 2, 12, 15`), không dùng các chân nối Flash SPI (`GPIO 6–11`), và chỉ đọc analog trên **ADC1 (`GPIO 32–39`)** khi đang bật Wi-Fi/BLE (`ADC2` bị tranh chấp phần cứng).
+   - **Arduino Uno (`5.0V`):** Khi giao tiếp UART/SPI với cảm biến hoặc ESP32 `3.3V`, bắt buộc có cầu phân áp hoặc mạch chuyển mức logic hai chiều.
+2. **Tách lớp phần cứng (*HAL Separation*):** Cô lập thuật toán điều khiển/lọc nhiễu/đóng gói khung truyền khỏi thanh ghi phần cứng để biên dịch và chạy kiểm thử đơn vị `Unity` ngay trên máy tính khi chưa cắm mạch thật.
+3. **Thời gian thực tất định:** Giữ hàm ngắt (*ISR*) siêu ngắn (chỉ đặt cờ hoặc đẩy vào hàng đợi không khóa), ưu tiên bộ đệm tĩnh thay vì cấp phát động phân mảnh trên vòng lặp dài ngày và bật *Watchdog Timer* gắn với tiến trình sống thật.
 
 ## Tham khảo theo nhu cầu
 

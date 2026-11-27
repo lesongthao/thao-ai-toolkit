@@ -1,7 +1,7 @@
 [project]
 name = "thao-ai-toolkit"
-version = "1.0.0"
-description = "12 core Vietnamese coding skills + SQLite FTS5 memory, AST repo-map, unified check & scaffolding"
+version = "2.4.0"
+description = "13 battle-tested Vietnamese AI/Systems skills + 3-Tier Workspace Janitor & Dead-Code Radar, Commercial UI Presets, ACI Diff/Search, Deep Repo-Map & Umbrella Harness"
 requires-python = ">=3.12"
 dependencies = []
 
@@ -10,8 +10,8 @@ dev = ["ruff==0.17.5"]
 
 [tool.ruff]
 target-version = "py312"
-line-length = 100
-extend-exclude = ["vendor", ".agents", ".runs", ".audit", ".upgrade-backups", ".sync-backups", "node_modules", "dist"]
+line-length = 120
+extend-exclude = ["vendor", ".agents", ".runs", ".audit", ".upgrade-backups", ".sync-backups", "node_modules", "dist", "out", ".vite"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "UP"]

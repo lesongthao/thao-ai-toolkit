@@ -1,18 +1,19 @@
-# Ví dụ đặc tả: xác nhận cảnh báo
+# Mẫu Đặc Tả Nghiệm Thu Trước Khi Code (*Specification-First Contract*)
 
-> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+> Nguồn tham chiếu: [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [FastAPI Testing](https://fastapi.tiangolo.com/tutorial/testing/)
 
-Đề xuất để thảo luận, không phải yêu cầu đã chốt của dự án khác.
+## 1. Khi nào cần viết đặc tả 5 dòng trước khi sửa?
+Mọi tác vụ động vào từ **3 tệp trở lên**, thay đổi schema SQLite/API, hoặc chỉnh sửa luồng nghiệp vụ nhiều vai trò phải chốt 5 mục sau trước khi đặt tay viết mã:
 
-- Input: alert_id, danh tính đã xác thực, thời điểm máy chủ, khóa idempotency nếu nghiệp vụ cần.
-- Output: trạng thái xác nhận, confirmed_by và confirmed_at.
-- Quyền: lập bảng hành động cho bảo vệ và quản lý; kiểm ở backend cho từng yêu cầu.
-- Lỗi: chưa đăng nhập, sai quyền, không tìm thấy cảnh báo, trạng thái không cho phép.
-- Gửi lại cùng thao tác không được tạo nhật ký sai hoặc lặp escalation.
-- Lưu và tải lại phải giữ kết quả; kiểm tra restart nếu có lưu trữ.
-- Việc xác nhận và phê duyệt escalation là hai chuyển trạng thái khác nhau.
+| Mục đặc tả | Nội dung cần chốt rõ |
+| :--- | :--- |
+| **1. Đầu vào & Hợp đồng** | Định dạng `request` / CLI / Schema, kiểu dữ liệu tường minh, khóa lũy đẳng (*Idempotency Key*) nếu dễ gửi trùng |
+| **2. Đầu ra & Lưu trữ** | Cấu trúc trả về, tên bảng/cột DB, điều kiện giữ nguyên tương thích dữ liệu cũ (*Migration*) |
+| **3. Phân quyền & Ranh giới** | Bảng `Vai trò × Hành động` (VD: `guard` vs `manager`); danh tính `actor` luôn rút từ JWT phía máy chủ |
+| **4. Trường hợp biên & Lỗi** | Hành vi khi rỗng, quá hạn (`timeout`), trùng khóa, mất mạng hoặc quyền không hợp lệ (`401/403/429`) |
+| **5. Tiêu chí nghiệm thu** | Đường đi đúng + tối thiểu 2 ca sai/biên kèm lệnh kiểm thử thực tế bắt buộc đạt mã thoát `0` |
 
-Tiêu chí kiểm tra cần gồm một đường đi hợp lệ và các tình huống sai quyền, dữ liệu thiếu, yêu cầu lặp liên quan.
-Lựa chọn ngưỡng, vai trò và giao thức phải được ghi như quyết định của dự án.
-
-Nguồn tham khảo: [OWASP Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [FastAPI testing](https://fastapi.tiangolo.com/tutorial/testing/).
+## 2. Mẫu kiểm tra đặc tả tính năng xác nhận cảnh báo / HITL
+- **Hợp lệ:** Quản lý/bảo vệ đúng quyền gửi `/decision`, trạng thái chuyển từ `awaiting_approval` → `approved`, ghi đúng `confirmed_by` từ JWT và giữ nguyên sau khởi động lại server.
+- **Sai quyền / Giả mạo:** Client tự chèn `role: "manager"` hoặc tài khoản không sở hữu ca bị từ chối `403`.
+- **Lũy đẳng & Quá hạn:** Gửi lại cùng yêu cầu không tạo log kép; ca quá hạn bị chặn chuyển sang `expired` bởi `sweep-expired`, không tự duyệt.

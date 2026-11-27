@@ -11,7 +11,7 @@
   - **Class C:** Luôn luôn mở bộ thu nhận sóng, dùng cho thiết bị cắm nguồn điện lưới liên tục.
 
 ## 2. Quy Trình Xác Thực Kích Hoạt Qua Sóng (OTAA Join Procedure)
-```
+```text
 [Thiết bị cảm biến (End Device)]                 [Trạm chủ mạng (ChirpStack / TTN)]
               │                                                │
               │ ── 1. Gửi gói tin tham gia (Join Request) ───> │

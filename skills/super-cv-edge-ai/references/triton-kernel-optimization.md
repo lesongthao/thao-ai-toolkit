@@ -8,7 +8,7 @@
 - **Lập trình cấp khối (Block-level Programming):** Thay vì suy nghĩ ở cấp từng luồng đơn lẻ (`threadIdx.x`), kỹ sư viết hàm thao tác trực tiếp trên các khối ma trận 1D/2D (ví dụ khối 128x64 phần tử).
 
 ## 2. Quy Trình Tự Động Tối Ưu Của Trình Biên Dịch Triton
-```
+```text
 [Mã nguồn Python Triton]
            │
            ▼

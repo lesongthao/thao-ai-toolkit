@@ -1,14 +1,19 @@
-# Phân biệt các nhóm lỗi
+# Phân Loại Nguyên Nhân Gốc & Chẩn Đoán 4 Bước (*Systematic Debugging*)
 
-> Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
+> Nguồn tham chiếu: [Superpowers Systematic Debugging (MIT)](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging)
 
-- Import: kiểm tra đường dẫn Python đang chạy và package trong interpreter đó.
-- Permission/network: ghi thao tác bị chặn; giữ cơ chế phê duyệt của môi trường, không đổi sang bypass để làm test xanh.
-- Dữ liệu: ghi ví dụ nhỏ, schema và đơn vị đo; không log video hoặc thông tin cá nhân khi không cần.
-- Trạng thái: so sánh trước/sau thao tác và kiểm tra yêu cầu trùng, restart, race condition liên quan.
-- Test fail: xác minh test phản ánh yêu cầu; chỉ đổi test nếu yêu cầu/test sai đã được chứng minh.
+## 1. Bốn bước chẩn đoán bắt buộc (không sửa mò)
+1. **Tái hiện tất định:** Ghi chính xác lệnh, dữ liệu đầu vào và thông báo lỗi gốc đầu tiên (chứ không phải chuỗi lỗi dây chuyền phía sau).
+2. **Kiểm tra môi trường & Hooks:** Chạy `python -X utf8 -B tools/tk.py doctor --workspace .` để loại trừ sai trình thông dịch (`.venv` vs Python hệ thống), sai ABI `better-sqlite3` (Node vs Electron) hoặc cấu hình `.agents/hooks.json` lỗi.
+3. **Đặt đúng 1 giả thuyết kiểm chứng được:** Xác định tại ranh giới nào dữ liệu biến dạng bằng `tk.py diff` hoặc nhật ký đo thực tế.
+4. **Sửa tối thiểu + Kiểm thử hồi quy:** Viết ca kiểm thử tái hiện lỗi đỏ trước khi vá, sửa đúng nguyên nhân gốc, chạy lại lệnh kiểm chứng đạt mã thoát `0` và lưu `bugfix`/`gotcha` vào `memory.db`.
 
-Giữ bản sửa cục bộ có thể xem diff. Khi cần khôi phục, chỉ đề xuất phạm vi đã biết; bảo toàn thay đổi chưa commit.
+## 2. Bảng tra cứu 5 nhóm lỗi hay gặp trên Windows + AI/CV
 
-Nguồn quy trình: [Superpowers systematic-debugging, MIT](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging).
-Bản hướng dẫn này tự viết; không bao gồm các script Bash hay dependencies upstream.
+| Nhóm lỗi | Triệu chứng phổ biến | Bước kiểm tra nhanh nhất |
+| :--- | :--- | :--- |
+| **Environment / ABI** | `ModuleNotFoundError`, `NODE_MODULE_VERSION` mismatch | Kiểm tra `sys.executable`, tiến trình `electron.exe` đang mở và `npm rebuild` |
+| **Windows File Lock** | `PermissionError [WinError 32]` trên SQLite / file `.node` | Kiểm tra kết nối SQLite đã bọc `contextlib.closing()`, bật `WAL` + `busy_timeout=3000` |
+| **Encoding / EOL Drift** | Sai dấu tiếng Việt, lệch SHA-256 giữa Windows và CI Linux | Truyền `-X utf8`, mở tệp `encoding="utf-8-sig"`, đặt `* text=auto eol=lf` trong `.gitattributes` |
+| **Data / State Sync** | `NaN`, nhãn lệch vị trí, dữ liệu cũ đè dữ liệu mới | Đối chiếu trước/sau chuyển đổi, kiểm tra tính lũy đẳng khi gửi trùng |
+| **Hook / MCP Silent Fail** | Hook `SessionStart`/`PreInvocation` im re không chạy | Chạy `tk.py doctor --workspace .` kiểm tra phân biệt schema phẳng vs `{matcher, hooks}` |

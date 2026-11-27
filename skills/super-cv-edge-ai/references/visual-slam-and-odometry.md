@@ -8,7 +8,7 @@
 - **Ẩn dụ đời sống:** Giống như một người đi vào một khu rừng lạ trong sương mù: anh ta nhìn các gốc cây hoặc tảng đá đặc biệt (điểm mốc Feature Points) để nhớ đường đi, và khi quay lại gặp đúng tảng đá cũ thì anh ta nhận ra mình đã đi giáp một vòng tròn (Đóng vòng lặp - Loop Closure).
 
 ## 2. Kiến Trúc Ba Luồng Xử Lý Của ORB-SLAM3
-```
+```text
 [Khung hình Camera] ──> [Luồng theo dõi (Tracking Thread)]
                                 │ (Ước lượng vị trí tốc độ cao 30 FPS)
                                 ▼

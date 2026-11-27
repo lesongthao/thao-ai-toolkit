@@ -1,4 +1,4 @@
-"""Hook Antigravity `SessionStart`: tự nạp tóm tắt ký ức dự án từ SQLite FTS5 lúc mở phiên."""
+"""Hook Antigravity `SessionStart`: tự nạp tóm tắt ký ức phân tầng từ SQLite FTS5 lúc mở phiên."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ except ImportError:
 
 
 def build_session_start_response(payload: dict[str, Any], db_path: Path | None = None) -> dict[str, Any]:
-    """Đọc `workspacePaths` / `cwd` từ hook stdin và tạo `injectSteps` gọn nếu có ký ức dự án."""
+    """Đọc `workspacePaths` / `cwd` từ hook stdin và tạo `injectSteps` giàu tín hiệu nếu có ký ức dự án."""
     candidates: list[str] = []
     raw_ws = payload.get("workspacePaths")
     if isinstance(raw_ws, list):
@@ -34,15 +34,15 @@ def build_session_start_response(payload: dict[str, Any], db_path: Path | None =
         if key in seen_dirs:
             continue
         seen_dirs.add(key)
-        brief = format_session_brief(p, limit=5, max_chars=800, db_path=db_path)
+        brief = format_session_brief(p, limit=6, max_chars=1150, db_path=db_path)
         if brief:
             briefs.append(brief)
-        if len("\n\n".join(briefs)) >= 900:
+        if len("\n\n".join(briefs)) >= 1300:
             break
 
     if not briefs:
         return {}
-    message = "\n\n".join(briefs)[:950]
+    message = "\n\n".join(briefs)[:1400]
     return {"injectSteps": [{"systemMessage": {"systemMessage": message}}]}
 
 

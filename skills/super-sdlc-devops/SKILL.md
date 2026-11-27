@@ -1,12 +1,13 @@
 ---
 name: super-sdlc-devops
-description: "Đóng gói và vận hành phần mềm chuẩn sản xuất: Docker Multi-Stage/Compose, NVIDIA GPU Container, GitHub Actions CI/CD, quét bảo mật Trivy, Prometheus/Grafana, k6/Locust, Kubernetes/Helm, OpenSpec, TLA+ và khởi tạo khung dự án chuẩn."
+description: "Đóng gói, cộng tác PR đa thành viên và vận hành sản xuất: Docker Multi-Stage/Compose, NVIDIA GPU Container, GitHub Actions CI/CD, Trivy, Prometheus/Grafana, k6/Locust, Kubernetes/Helm, OpenSpec, TLA+ và khởi tạo dự án chuẩn."
 ---
 
 # Đóng Gói, CI/CD & Hạ Tầng Phát Hành (`super-sdlc-devops`)
 
-1. Khởi tạo dự án mới nhanh gọn bằng `python -X utf8 -B tools/init_project.py --template <mau> --target <thu_muc> --apply` để có sẵn `.gitignore`, `.env.example`, cấu trúc mã và kiểm thử.
-2. Chọn mức quy trình theo độ lớn thực tế: sửa nhỏ chạy check nhanh; hệ thống nhiều dịch vụ mới cần Docker Compose, CI/CD, giám sát và kiểm thử tải. Không ép buộc Kubernetes hay TLA+ cho tác vụ nhỏ.
+1. **Khởi tạo khung chuẩn & Vệ sinh Git ngay từ đầu:** Dùng `python -X utf8 -B tools/tk.py init --template <mau> --target <thu_muc> --apply` để tạo sẵn `.gitignore` (chặn `.env`, `.venv/`, `node_modules/`, `out/`, `.vite/`, trọng số mô hình lớn), `.env.example` và cấu trúc kiểm thử; thêm `* text=auto eol=lf` vào `.gitattributes` khi làm việc chéo Windows–Linux.
+2. **Kỷ luật nhánh & PR đa thành viên:** Giữ mỗi nhánh/PR tập trung một mục tiêu rõ ràng, không chạm vào tệp ngoài phạm vi phụ trách để tránh xung đột ghép nhánh; chạy `tk.py check --root . --changed` và toàn bộ cổng CI cục bộ trước khi mở PR.
+3. **Chọn hạ tầng vừa vặn bài toán:** Tác vụ nhỏ/cục bộ dùng kiểm thử trực tiếp; dịch vụ triển khai thực tế đóng gói bằng Multi-Stage `Dockerfile` chạy quyền người dùng thường (`non-root`) kèm `HEALTHCHECK`; chỉ đưa Kubernetes/Helm hay kiểm chứng hình thức TLA+ vào khi quy mô thực sự đòi hỏi.
 
 ## Tham khảo theo nhu cầu
 

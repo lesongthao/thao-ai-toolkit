@@ -8,7 +8,7 @@
 - **Kỹ thuật Đánh dấu Vùng (Set-of-Mark - SoM):** Vẽ lưới tọa độ hoặc gắn các số thứ tự `[1]`, `[2]`, `[3]` lên từng thành phần giao diện trước khi đưa vào mô hình VLM, giúp mô hình ra lệnh bấm chính xác 100% không sợ lệch tọa độ pixel.
 
 ## 2. Quy Trình Phân Tích Giao Diện & Tương Tác (Action Loop)
-```
+```text
 [Ảnh chụp màn hình (Screenshot)] 
            ↓
 [Đánh dấu phần tử (Set-of-Mark SoM / OCR Box)]

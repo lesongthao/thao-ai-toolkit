@@ -8,7 +8,7 @@
 - **k6:** Công cụ kiểm thử hiệu năng cao viết bằng ngôn ngữ Go, thực thi kịch bản bằng JavaScript, tiêu tốn rất ít RAM và CPU của máy kiểm thử.
 
 ## 2. Đường Cong Tăng Tải (Ramp-up / Stress Profile)
-```
+```text
 Tải người dùng (VUs)
    1000 │                    ┌────────────────┐ (Đỉnh tải / Plateau)
         │                   /                      500 │         ┌────────/                            │        /                               \ (Hạ tải / Ramp-down)

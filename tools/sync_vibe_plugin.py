@@ -1,4 +1,4 @@
-"""Đồng bộ kỹ năng lõi, manifest, hook tự nhớ ngữ cảnh và MCP sang plugin `thao-vibe-coding`."""
+"""Đồng bộ kỹ năng lõi, manifest, hook ký ức phân tầng/đa dự án và MCP 2.1 sang plugin `thao-vibe-coding`."""
 
 from __future__ import annotations
 
@@ -14,11 +14,11 @@ try:
 except ImportError:
     from common import configure_output
 
-TOOLKIT_VERSION = "1.0.0"
+TOOLKIT_VERSION = "2.4.0"
 
 
 def _build_hooks_config(toolkit_root: Path) -> dict[str, object]:
-    """Tạo cấu hình hook `SessionStart` tự nạp tóm tắt SQLite FTS5 đầu phiên."""
+    """Tạo cấu hình hook `SessionStart` tự nạp tóm tắt phân tầng SQLite FTS5 đầu phiên."""
     hook_script = toolkit_root.resolve() / "tools" / "memory_hook.py"
     exe = sys.executable
     if " " not in exe and " " not in str(hook_script):
@@ -27,13 +27,7 @@ def _build_hooks_config(toolkit_root: Path) -> dict[str, object]:
         cmd = f'""{exe}" -X utf8 -B "{hook_script}""' if sys.platform == "win32" else f'"{exe}" -X utf8 -B "{hook_script}"'
     return {
         "toolkit-memory-recall": {
-            "SessionStart": [
-                {
-                    "type": "command",
-                    "command": cmd,
-                    "timeout": 5,
-                }
-            ]
+            "SessionStart": [{"type": "command", "command": cmd, "timeout": 5}]
         }
     }
 
@@ -52,53 +46,16 @@ def _register_mcp(toolkit_root: Path, remove: bool = False) -> dict[str, str]:
             results[cli_name] = "removed"
             continue
         if cli_name == "agy":
-            cmd = [
-                exe, "mcp", "add", "--env", f"PYTHONPATH={root_str}", "toolkit-memory",
-                "--", sys.executable, "-X", "utf8", "-B", "-m", "tools.toolkit_mcp",
-            ]
+            cmd = [exe, "mcp", "add", "--env", f"PYTHONPATH={root_str}", "toolkit-memory", "--", sys.executable, "-X", "utf8", "-B", "-m", "tools.toolkit_mcp"]
         else:
-            cmd = [
-                exe, "mcp", "add", "toolkit-memory", "--env", f"PYTHONPATH={root_str}",
-                "--", sys.executable, "-X", "utf8", "-B", "-m", "tools.toolkit_mcp",
-            ]
+            cmd = [exe, "mcp", "add", "toolkit-memory", "--env", f"PYTHONPATH={root_str}", "--", sys.executable, "-X", "utf8", "-B", "-m", "tools.toolkit_mcp"]
         proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
         results[cli_name] = "registered" if proc.returncode == 0 else f"error ({proc.returncode})"
     return results
 
 
-def sync_plugin(
-    toolkit_root: Path,
-    plugin_dir: Path,
-    apply: bool = False,
-    with_mcp: bool = False,
-) -> dict[str, object]:
-    """Sao chép sạch 12 kỹ năng lõi, cập nhật `plugin.json` và `hooks.json` vào plugin Antigravity."""
-    src_skills = toolkit_root / "skills"
-    if not src_skills.is_dir():
-        raise FileNotFoundError(f"Không tìm thấy thư mục kỹ năng: {src_skills}")
-
-    skill_names = sorted(
-        entry.name for entry in src_skills.iterdir() if entry.is_dir() and (entry / "SKILL.md").is_file()
-    )
-    if not apply:
-        return {
-            "applied": False,
-            "version": TOOLKIT_VERSION,
-            "skill_count": len(skill_names),
-            "target": str(plugin_dir),
-            "with_mcp": with_mcp,
-        }
-
-    dst_skills = plugin_dir / "skills"
-    dst_rules = plugin_dir / "rules"
-    plugin_dir.mkdir(parents=True, exist_ok=True)
-    dst_skills.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(src_skills, dst_skills, dirs_exist_ok=True)
-    valid_names = set(skill_names)
-    for stale in dst_skills.iterdir():
-        if stale.is_dir() and stale.name not in valid_names:
-            shutil.rmtree(stale, ignore_errors=True)
-
+def _write_plugin_metadata(plugin_dir: Path, toolkit_root: Path, skill_count: int) -> None:
+    """Cập nhật `plugin.json` và `hooks.json` chuẩn hóa cho phiên bản `2.1.0`."""
     manifest_path = plugin_dir / "plugin.json"
     manifest: dict[str, object] = {}
     if manifest_path.is_file():
@@ -109,35 +66,46 @@ def sync_plugin(
     manifest.update(
         {
             "name": "thao-vibe-coding",
-            "displayName": f"Thao AI Toolkit {TOOLKIT_VERSION} (12 Core Skills + Memory & Repo-Map)",
+            "displayName": f"Thao AI Toolkit {TOOLKIT_VERSION} (PageRank Repo-Map + Tiered Memory + Umbrella Hub)",
             "version": TOOLKIT_VERSION,
             "description": (
-                f"Bộ {len(skill_names)} kỹ năng lõi thực chiến, bộ nhớ SQLite FTS5, bản đồ AST Repo-Map "
-                "và kiểm định tổng hợp cho Lê Sông Thao."
+                f"Bộ {skill_count} kỹ năng thực chiến, bộ nhớ phân tầng SQLite FTS5 tự tổng hợp đa dự án, "
+                "bản đồ PageRank Repo-Map và cổng kiểm tra Git 400/600 dòng cho Lê Sông Thao."
             ),
             "suggestedPrompts": [
-                "Lập bản đồ Repo-Map trước khi sửa để tiết kiệm token và kiểm tra dự án bằng tools/check.py",
-                "Khởi tạo dự án chuẩn bằng tools/init_project.py và lưu quyết định kiến trúc vào SQLite Memory",
-                "Thiết kế giao diện Clean Bright hoặc ứng dụng Three.js/WebGL2 đạt chuẩn UI/Game Audit",
+                "Chạy tk.py ws nếu mở thư mục tổng AI_Workspace hoặc tk.py map trong từng dự án con",
+                "Kiểm tra nhanh tệp vừa sửa bằng tk.py check --changed (chuẩn 400/600 dòng, hàm <=60L)",
+                "Lưu bàn giao phiên kèm nhánh/commit Git tự động bằng tk.py handoff",
             ],
         }
     )
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (plugin_dir / "hooks.json").write_text(
-        json.dumps(_build_hooks_config(toolkit_root), ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    dst_rules.mkdir(parents=True, exist_ok=True)
+    (plugin_dir / "hooks.json").write_text(json.dumps(_build_hooks_config(toolkit_root), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+
+def sync_plugin(toolkit_root: Path, plugin_dir: Path, apply: bool = False, with_mcp: bool = False) -> dict[str, object]:
+    """Sao chép sạch 12 kỹ năng lõi, cập nhật `plugin.json` và `hooks.json` vào plugin Antigravity."""
+    src_skills = toolkit_root / "skills"
+    if not src_skills.is_dir():
+        raise FileNotFoundError(f"Không tìm thấy thư mục kỹ năng: {src_skills}")
+
+    skill_names = sorted(e.name for e in src_skills.iterdir() if e.is_dir() and (e / "SKILL.md").is_file())
+    if not apply:
+        return {"applied": False, "version": TOOLKIT_VERSION, "skill_count": len(skill_names), "target": str(plugin_dir), "with_mcp": with_mcp}
+
+    dst_skills, dst_rules = plugin_dir / "skills", plugin_dir / "rules"
+    plugin_dir.mkdir(parents=True, exist_ok=True)
+    dst_skills.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(src_skills, dst_skills, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo"))
+    valid_names = set(skill_names)
+    for stale in dst_skills.iterdir():
+        if stale.is_dir() and stale.name not in valid_names:
+            shutil.rmtree(stale, ignore_errors=True)
+
+    _write_plugin_metadata(plugin_dir, toolkit_root, len(skill_names))
+    dst_rules.mkdir(parents=True, exist_ok=True)
     mcp_status = _register_mcp(toolkit_root) if with_mcp else {}
-    return {
-        "applied": True,
-        "version": TOOLKIT_VERSION,
-        "skill_count": len(skill_names),
-        "target": str(plugin_dir),
-        "hooks_installed": True,
-        "mcp": mcp_status,
-    }
+    return {"applied": True, "version": TOOLKIT_VERSION, "skill_count": len(skill_names), "target": str(plugin_dir), "hooks_installed": True, "mcp": mcp_status}
 
 
 def main() -> int:

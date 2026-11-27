@@ -13,3 +13,4 @@ jobs:
           python-version: '3.12'
       - run: python -X utf8 -B tools/audit.py --root .
       - run: python -X utf8 -B -m unittest discover -s tests -v
+      - run: python -X utf8 -B tools/tk.py check --root . --strict

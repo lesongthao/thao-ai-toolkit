@@ -14,7 +14,8 @@
     ],
     "ai": [
       "super-ai-rag-eval",
-      "super-cv-edge-ai"
+      "super-cv-edge-ai",
+      "super-quant-ml"
     ],
     "embedded": [
       "super-embedded-firmware",
