@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import sqlite3
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -143,13 +145,11 @@ def _dispatch_code_cmd(args: argparse.Namespace) -> int:
         res = compact_code_search(args.root, args.query, max_hits=args.limit)
         txt = res["report_text"]
     print(json.dumps(res, ensure_ascii=False, indent=2) if args.json else txt)
-    return 0
+    return 0 if res.get("ok", True) else 1
 
 
-def main(argv: list[str] | None = None) -> int:
-    """Điểm vào hợp nhất giúp gọi mọi đồ nghề trong <80ms không tốn độ trễ nạp schema MCP."""
-    configure_output()
-    args = _build_parser().parse_args(argv)
+def _dispatch(args: argparse.Namespace) -> int:
+    """Chuyển tiếp tham số đã phân tích tới các lệnh nghiệp vụ hiện có."""
     if args.cmd in {"map", "ws", "outline", "sym", "diff", "search"}:
         return _dispatch_code_cmd(args)
     if args.cmd == "handoff":
@@ -181,6 +181,24 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         d_argv.append("--json")
     return doctor_main(d_argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Điểm vào CLI; trả lỗi ngắn gọn và mã thoát khác 0 thay vì traceback."""
+    configure_output()
+    raw = list(sys.argv[1:] if argv is None else argv)
+    if len(raw) > 1 and raw[0] in {"ui", "mem", "bundle"} and raw[1].startswith("-") and raw[1] not in {"--", "-h", "--help"}:
+        raw.insert(1, "--")
+    args = _build_parser().parse_args(raw)
+    try:
+        return _dispatch(args)
+    except (OSError, ValueError, SyntaxError, sqlite3.Error) as exc:
+        message = exc.msg if isinstance(exc, SyntaxError) else str(exc)
+        if getattr(args, "json", False) or any("--json" in getattr(args, key, []) for key in ("ui_args", "mem_args", "bundle_args")):
+            print(json.dumps({"ok": False, "error": message}, ensure_ascii=False))
+        else:
+            print(f"Lỗi: {message}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

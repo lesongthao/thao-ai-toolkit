@@ -3,77 +3,31 @@
 from __future__ import annotations
 
 import re
-import subprocess
 from pathlib import Path
 from typing import Any
 
 try:
     from .git_files import list_project_files
+    from .git_diff import read_diff
+    from .path_safety import project_root
     from .memory_db import SECRET_RE
-    from .repo_graph import CODE_EXTS, MAX_FILE_BYTES, analyze_file, is_sensitive
+    from .repo_graph import CODE_EXTS, MAX_FILE_BYTES, analyze_file, is_sensitive, parse_generic, parse_python
 except ImportError:
     from git_files import list_project_files
+    from git_diff import read_diff
+    from path_safety import project_root
     from memory_db import SECRET_RE
-    from repo_graph import CODE_EXTS, MAX_FILE_BYTES, analyze_file, is_sensitive
+    from repo_graph import CODE_EXTS, MAX_FILE_BYTES, analyze_file, is_sensitive, parse_generic, parse_python
 
-HUNK_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
 SKIP_SEARCH_EXTS = {
     ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".exe", ".dll", ".pyd", ".so",
     ".onnx", ".pt", ".pth", ".tflite", ".bin", ".zip", ".nupkg", ".db", ".sqlite", ".sqlite3",
 }
 
 
-def _run_git_text(root: Path, args: list[str]) -> str | None:
-    """Chạy lệnh `git -C` đọc văn bản UTF-8 an toàn không đổi trạng thái kho."""
-    try:
-        proc = subprocess.run(
-            ["git", "-C", str(root), *args],
-            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=6, check=False,
-        )
-        return proc.stdout if proc.returncode == 0 else None
-    except (OSError, subprocess.TimeoutExpired):
-        return None
-
-
-def _parse_numstat(root: Path, base_ref: str) -> dict[str, tuple[int, int]]:
-    """Đọc số dòng thêm/bớt cho từng tệp trong `git diff --numstat`."""
-    raw = _run_git_text(root, ["diff", "--numstat", base_ref])
-    if raw is None:
-        raw = _run_git_text(root, ["diff", "--numstat"]) or ""
-    stats: dict[str, tuple[int, int]] = {}
-    for line in raw.splitlines():
-        parts = line.split("\t")
-        if len(parts) >= 3:
-            add_s, del_s, rel = parts[0], parts[1], parts[-1].replace("\\", "/")
-            stats[rel] = (int(add_s) if add_s.isdigit() else 0, int(del_s) if del_s.isdigit() else 0)
-    return stats
-
-
-def _parse_hunks_and_secrets(root: Path, base_ref: str) -> tuple[dict[str, list[tuple[int, int]]], list[str]]:
-    """Trích khoảng dòng sửa đổi theo từng tệp và phát hiện bí mật mới lộ trên dòng `+`."""
-    raw = _run_git_text(root, ["diff", "--unified=0", base_ref])
-    if raw is None:
-        raw = _run_git_text(root, ["diff", "--unified=0"]) or ""
-    hunks: dict[str, list[tuple[int, int]]] = {}
-    secret_hits: list[str] = []
-    curr = ""
-    for line in raw.splitlines():
-        if line.startswith("+++ b/"):
-            curr = line[6:].strip().replace("\\", "/")
-        elif curr and line.startswith("@@ "):
-            m = HUNK_RE.match(line)
-            if m:
-                start = int(m.group(1))
-                span = max(1, int(m.group(2) or "1"))
-                hunks.setdefault(curr, []).append((start, start + span - 1))
-        elif curr and line.startswith("+") and not line.startswith("+++ ") and SECRET_RE.search(line[1:]):
-            secret_hits.append(curr)
-    return hunks, sorted(set(secret_hits))
-
-
 def _touched_symbols(fp: Path, spans: list[tuple[int, int]]) -> list[str]:
     """Khớp khoảng dòng hunk với danh sách class/hàm AST của tệp bị sửa."""
-    if not fp.is_file() or fp.suffix.lower() not in CODE_EXTS or not spans:
+    if is_sensitive(fp) or not fp.is_file() or fp.suffix.lower() not in CODE_EXTS or not spans:
         return []
     _, _, _, syms = analyze_file(fp)
     hit: list[str] = []
@@ -111,12 +65,11 @@ def _reverse_dependents(root: Path, changed_rels: set[str]) -> list[str]:
 
 def analyze_diff_impact(root_dir: str | Path, base_ref: str = "HEAD", max_chars: int = 8000) -> dict[str, Any]:
     """Phân tích `git diff` theo ký hiệu AST, cảnh báo rò rỉ bí mật và bán kính tệp phụ thuộc ngược."""
-    root = Path(root_dir).expanduser().resolve()
+    root = project_root(root_dir)
     if not (root / ".git").exists():
         raise ValueError(f"Thư mục `{root}` chưa phải kho Git.")
     changed_paths = list_project_files(root, changed_only=True, base_ref=base_ref)
-    numstat = _parse_numstat(root, base_ref)
-    hunks, diff_secrets = _parse_hunks_and_secrets(root, base_ref)
+    numstat, hunks, diff_secrets = read_diff(root, base_ref)
 
     changed_rels = sorted({fp.relative_to(root).as_posix() for fp in changed_paths} | set(numstat))
     if not changed_rels:
@@ -170,7 +123,7 @@ def compact_code_search(root_dir: str | Path, query: str, max_hits: int = 30) ->
     clean_q = query.strip()
     if not clean_q:
         raise ValueError("Cần nhập từ khóa `query` khi tìm kiếm mã.")
-    root = Path(root_dir).expanduser().resolve()
+    root = project_root(root_dir)
     q_low = clean_q.lower()
     hits: list[dict[str, Any]] = []
 
@@ -187,7 +140,8 @@ def compact_code_search(root_dir: str | Path, query: str, max_hits: int = 30) ->
             continue
         if q_low not in text.lower():
             continue
-        syms = analyze_file(fp)[3] if fp.suffix.lower() in CODE_EXTS else []
+        ext = fp.suffix.lower()
+        syms = (parse_python(text) if ext == ".py" else parse_generic(text, ext))[1] if ext in CODE_EXTS else []
         rel = fp.relative_to(root).as_posix()
         for idx, line in enumerate(text.splitlines(), start=1):
             if q_low in line.lower():

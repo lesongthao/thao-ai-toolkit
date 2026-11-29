@@ -11,9 +11,11 @@ from typing import Any
 try:
     from .git_files import discover_subrepos, list_project_files
     from .repo_graph import CODE_EXTS, MAX_FILE_BYTES, analyze_file, is_sensitive
+    from .path_safety import is_link
 except ImportError:
     from git_files import discover_subrepos, list_project_files
     from repo_graph import CODE_EXTS, MAX_FILE_BYTES, analyze_file, is_sensitive
+    from path_safety import is_link
 
 MODULE_EXTS = {".py", ".ts", ".tsx", ".js", ".jsx", ".mjs"}
 CANDIDATE_ROOTS = {"src", "app", "lib", "packages"}
@@ -67,10 +69,12 @@ def _declared_dependencies(repo: Path) -> list[tuple[str, str, str]]:
     """Đọc danh sách gói phụ thuộc chính từ `pyproject.toml`, `requirements.txt` và `package.json`."""
     declared: list[tuple[str, str, str]] = []
     pyproj = repo / "pyproject.toml"
-    if pyproj.is_file():
+    if pyproj.is_file() and not is_link(pyproj):
         try:
             data = tomllib.loads(pyproj.read_text(encoding="utf-8-sig", errors="replace"))
-            for raw in data.get("project", {}).get("dependencies", []):
+            project = data.get("project", {})
+            deps = project.get("dependencies", []) if isinstance(project, dict) else []
+            for raw in deps if isinstance(deps, list) else []:
                 parsed = _norm_py_pkg(str(raw))
                 if parsed:
                     declared.append(("pyproject.toml", parsed[0], parsed[1]))
@@ -78,7 +82,7 @@ def _declared_dependencies(repo: Path) -> list[tuple[str, str, str]]:
             pass
 
     req_txt = repo / "requirements.txt"
-    if req_txt.is_file():
+    if req_txt.is_file() and not is_link(req_txt):
         try:
             for line in req_txt.read_text(encoding="utf-8-sig", errors="replace").splitlines():
                 parsed = _norm_py_pkg(line)
@@ -88,10 +92,10 @@ def _declared_dependencies(repo: Path) -> list[tuple[str, str, str]]:
             pass
 
     pkg_json = repo / "package.json"
-    if pkg_json.is_file():
+    if pkg_json.is_file() and not is_link(pkg_json):
         try:
             pdata = json.loads(pkg_json.read_text(encoding="utf-8-sig", errors="replace"))
-            deps = pdata.get("dependencies", {})
+            deps = pdata.get("dependencies", {}) if isinstance(pdata, dict) else {}
             if isinstance(deps, dict):
                 for name in deps:
                     low = str(name).strip()

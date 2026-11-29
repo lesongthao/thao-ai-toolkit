@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import os
 import re
@@ -64,7 +65,6 @@ def default_db_path() -> Path:
     """Xác định tệp `memory.db` nằm ngoài các kho mã để tránh rò lên Git."""
     custom = os.environ.get("THAO_TOOLKIT_HOME", "").strip()
     base = Path(custom).expanduser() if custom else (Path.home() / ".thao-toolkit")
-    base.mkdir(parents=True, exist_ok=True)
     return base / "memory.db"
 
 
@@ -94,14 +94,28 @@ def open_db(db_path: Path | None = None) -> sqlite3.Connection:
     """Mở kết nối SQLite chế độ WAL và bảo đảm lược đồ phân tầng v2.0 + FTS5 sẵn sàng."""
     path = db_path or default_db_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(path), timeout=5.0)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL")
-    conn.execute("PRAGMA synchronous=NORMAL")
-    conn.execute("PRAGMA busy_timeout=3000")
-    conn.executescript(SCHEMA_SQL)
-    ensure_v2_columns(conn)
-    return conn
+    with contextlib.ExitStack() as stack:
+        conn = stack.enter_context(contextlib.closing(sqlite3.connect(str(path), timeout=5.0)))
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA busy_timeout=3000")
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.execute("PRAGMA synchronous=NORMAL")
+        _initialize_schema(conn)
+        stack.pop_all()
+        return conn
+
+
+def _initialize_schema(conn: sqlite3.Connection) -> None:
+    """Chỉ nâng cấp khi thiếu lược đồ; tái lập FTS cho dữ liệu cũ trong cùng giao dịch."""
+    names = {r[0] for r in conn.execute("SELECT name FROM sqlite_master")}
+    columns = {r[1] for r in conn.execute("PRAGMA table_info(memories)")}
+    required = {"memories", "memories_fts", "memories_ai", "memories_ad", "memories_au"}
+    if required <= names and {"status", "pinned", "superseded_by"} <= columns:
+        return
+    with conn:
+        conn.executescript("BEGIN IMMEDIATE;\n" + SCHEMA_SQL)
+        ensure_v2_columns(conn)
+        conn.execute("INSERT INTO memories_fts(memories_fts) VALUES ('rebuild')")
 
 
 def row_to_dict(row: sqlite3.Row) -> dict[str, Any]:

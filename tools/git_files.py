@@ -7,6 +7,11 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+try:
+    from .path_safety import is_link, is_sensitive, source_file
+except ImportError:
+    from path_safety import is_link, is_sensitive, source_file
+
 DEFAULT_SKIP_DIRS: frozenset[str] = frozenset(
     {
         ".git", ".venv", "venv", "env", "node_modules", "dist", "build", "out", ".vite",
@@ -36,18 +41,16 @@ def _filter_paths(root: Path, rel_candidates: list[str], skip_dirs: frozenset[st
     found: list[Path] = []
     seen: set[str] = set()
     for raw in rel_candidates:
-        clean = raw.strip().replace("\\", "/")
+        clean = raw.replace("\\", "/")
         if not clean or clean in seen:
             continue
         seen.add(clean)
         parts = tuple(p for p in clean.split("/") if p and p != ".")
-        if any(part in skip_dirs for part in parts):
+        if any(part.casefold() in skip_dirs for part in parts):
             continue
-        candidate = root / Path(*parts)
         try:
-            if not candidate.is_symlink() and candidate.is_file():
-                found.append(candidate)
-        except OSError:
+            found.append(source_file(root, clean))
+        except (OSError, ValueError):
             continue
     found.sort()
     return found
@@ -78,7 +81,7 @@ def list_project_files(
 ) -> list[Path]:
     """Liệt kê tệp dự án siêu tốc qua `git ls-files` hoặc `os.walk` cắt nhánh sớm."""
     resolved = root.expanduser().resolve()
-    skip_dirs = DEFAULT_SKIP_DIRS | frozenset(extra_skip_dirs or set())
+    skip_dirs = frozenset(p.casefold() for p in DEFAULT_SKIP_DIRS | frozenset(extra_skip_dirs or set()))
 
     if changed_only:
         rels = _git_changed_rels(resolved, base_ref)
@@ -92,12 +95,12 @@ def list_project_files(
 
     walked: list[Path] = []
     for dirpath, dirs, filenames in os.walk(resolved, topdown=True, followlinks=False):
-        dirs[:] = sorted(d for d in dirs if d not in skip_dirs and not Path(dirpath, d).is_symlink())
+        dirs[:] = sorted(d for d in dirs if d.casefold() not in skip_dirs and not is_link(Path(dirpath, d)) and not is_sensitive(Path(d)))
         base_dir = Path(dirpath)
         for fname in sorted(filenames):
             fpath = base_dir / fname
             try:
-                if not fpath.is_symlink() and fpath.is_file():
+                if not is_link(fpath) and not is_sensitive(fpath) and fpath.is_file():
                     walked.append(fpath)
             except OSError:
                 continue
@@ -115,6 +118,8 @@ def git_head_summary(root: Path) -> dict[str, Any]:
     branch = "HEAD"
     if lines and lines[0].startswith("## "):
         head_info = lines[0][3:].strip()
+        for prefix in ("No commits yet on ", "Initial commit on "):
+            head_info = head_info.removeprefix(prefix)
         branch = head_info.split("...", 1)[0].split(" ", 1)[0].strip()
     dirty_count = sum(1 for ln in lines[1:] if ln.strip())
 
@@ -128,7 +133,7 @@ def git_head_summary(root: Path) -> dict[str, Any]:
 
 def _is_candidate_dir(path: Path) -> bool:
     """Kiểm tra thư mục con hợp lệ để quét làm dự án độc lập (tránh thư mục ẩn và symlink)."""
-    return path.is_dir() and not path.is_symlink() and not path.name.startswith(".") and path.name not in DEFAULT_SKIP_DIRS
+    return path.is_dir() and not is_link(path) and not path.name.startswith(".") and path.name.casefold() not in DEFAULT_SKIP_DIRS
 
 
 def discover_subrepos(root: Path) -> list[Path]:

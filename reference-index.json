@@ -683,6 +683,15 @@
       "verified": false
     },
     {
+      "path": "skills/super-frontend-ui/references/concierge-showcase-demo-patterns.md",
+      "status": "needs_review",
+      "source_urls": [
+        "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
+        "https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937"
+      ],
+      "verified": false
+    },
+    {
       "path": "skills/super-frontend-ui/references/electron-sqlite-abi-and-playwright-sniffer.md",
       "status": "needs_review",
       "source_urls": [

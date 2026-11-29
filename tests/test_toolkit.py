@@ -147,7 +147,11 @@ class ToolkitTest(unittest.TestCase):
         try:
             (self.skill / "bad.txt").symlink_to(outside)
         except OSError:
-            self.skipTest("Hệ điều hành không cho tạo symlink trong bài kiểm tra")
+            # Máy không có quyền symlink: kiểm chứng nhánh bảo vệ bằng loại tệp giả lập.
+            candidate = self.skill / "bad.txt"
+            candidate.touch()
+            original = Path.is_symlink
+            self.enterContext(patch.object(Path, "is_symlink", lambda path: path == candidate or original(path)))
         with self.assertRaisesRegex(ValueError, "symlink"):
             sync(self.root, self.target, apply=True)
         self.assertFalse(self.target.exists())
@@ -159,7 +163,9 @@ class ToolkitTest(unittest.TestCase):
         try:
             self.target.symlink_to(outside, target_is_directory=True)
         except OSError:
-            self.skipTest("Hệ điều hành không cho tạo symlink trong bài kiểm tra")
+            self.target.mkdir()
+            original = Path.is_symlink
+            self.enterContext(patch.object(Path, "is_symlink", lambda path: path == self.target or original(path)))
         with self.assertRaisesRegex(ValueError, "symlink"):
             sync(self.root, self.target, apply=True)
         self.assertEqual(list(outside.iterdir()), [])

@@ -1,0 +1,494 @@
+/* Commercial UI Preset: Showcase Concierge (AI Product Demo / Consumer Concierge / Hospitality) */
+/* Đổi nhanh bản sắc thương hiệu bằng 3 biến: --primary, --gold, --accent */
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Be Vietnam Pro', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Geist Mono', ui-monospace, monospace;
+
+  --bg: #dde7ee;
+  --surface: #ffffff;
+  --surface-stage: #f5f9fb;
+  --surface-soft: #e5eff5;
+  --surface-warm: #fbf4e6;
+  --surface-tint: #dff0f5;
+  --border: #b6cbd7;
+  --border-strong: #86a4b6;
+
+  --fg: #07161d;
+  --fg-soft: #162d37;
+  --fg-muted: #334c58;
+  --primary: #085063;
+  --primary-deep: #042d3a;
+  --primary-soft: #daf0f6;
+  --primary-border: #87c0d1;
+  --accent: #d94c1c;
+  --accent-hover: #b63b11;
+  --accent-fg: #ffffff;
+  --gold: #bd8326;
+  --gold-light: #fbe1a6;
+  --ring: #d94c1c;
+
+  --ok: #055a3f;
+  --ok-bg: #dcf4ea;
+  --ok-border: #6fcba4;
+  --info: #064b73;
+  --info-bg: #dceefb;
+  --info-border: #7ec0ea;
+  --warn: #7a3c04;
+  --warn-bg: #fef0d4;
+  --warn-border: #e2b05e;
+  --crit: #8e132e;
+  --crit-bg: #fde6ec;
+  --crit-border: #e896ac;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --shadow-xs: 0 1px 3px rgba(4, 42, 54, 0.08);
+  --shadow-sm: 0 5px 14px rgba(4, 42, 54, 0.09), 0 1px 3px rgba(4, 42, 54, 0.06);
+  --shadow-md: 0 16px 36px rgba(4, 42, 54, 0.13), 0 3px 10px rgba(4, 42, 54, 0.07);
+  --shadow-lg: 0 28px 64px rgba(4, 38, 48, 0.18), 0 4px 14px rgba(4, 38, 48, 0.08);
+
+  --pattern-topo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='210' viewBox='0 0 420 210'%3E%3Cg fill='none' stroke='%23085063' stroke-opacity='0.065' stroke-width='1.1'%3E%3Cpath d='M-20 42 Q85 10 210 42 T440 42'/%3E%3Cpath d='M-20 106 Q85 74 210 106 T440 106'/%3E%3Cpath d='M-20 170 Q85 138 210 170 T440 170'/%3E%3Cellipse cx='315' cy='105' rx='76' ry='36' stroke='%23bd8326' stroke-opacity='0.07'/%3E%3C/g%3E%3C/svg%3E");
+  --pattern-compass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23085063' stroke-opacity='0.065' stroke-width='1.2'%3E%3Ccircle cx='160' cy='160' r='132' stroke-dasharray='6 6'/%3E%3Ccircle cx='160' cy='160' r='104'/%3E%3Ccircle cx='160' cy='160' r='68' stroke='%23bd8326' stroke-opacity='0.09'/%3E%3Cpath d='M160 12 L160 308 M12 160 L308 160'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.56;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-color: var(--bg);
+  background-image: var(--pattern-topo), linear-gradient(180deg, #d7e3eb 0%, #e1ebf1 540px, #d8e4ec 100%);
+  background-size: 420px 210px, auto;
+}
+
+:is(button, a, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 2.5px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
+  }
+}
+
+.ui-display {
+  font-family: var(--font-sans);
+  letter-spacing: -0.022em;
+}
+
+.ui-num,
+.ui-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-hidden,
+[hidden] {
+  display: none;
+}
+
+/* Sticky Glass Topbar */
+.ui-topbar-glass {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1.5px solid #9ab4c3;
+  box-shadow: var(--rim-light), 0 4px 18px rgba(4, 42, 54, 0.09);
+}
+
+.ui-topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ui-nav-pills {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #e1ecf2;
+  border: 1.5px solid var(--border);
+}
+
+.ui-nav-pills a {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg-soft);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.ui-nav-pills a.active {
+  background: var(--surface);
+  color: var(--primary-deep);
+  border: 1px solid var(--primary-border);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Status Indicator (6px Dot + Text) */
+.ui-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ok);
+}
+
+.ui-status.is-busy {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn);
+}
+
+.ui-status.is-err {
+  background: var(--crit-bg);
+  border-color: var(--crit-border);
+  color: var(--crit);
+}
+
+.ui-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background-color: currentColor;
+}
+
+/* Hero Panorama & Scrim */
+.ui-hero {
+  position: relative;
+  min-height: 360px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background: #04252f;
+  border-bottom: 2px solid #0b4d5f;
+}
+
+.ui-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(98deg, rgba(3, 24, 32, 0.94) 0%, rgba(5, 38, 49, 0.78) 48%, rgba(8, 64, 78, 0.18) 100%),
+    linear-gradient(180deg, rgba(4, 24, 32, 0.24) 0%, rgba(4, 28, 36, 0.80) 100%);
+}
+
+.ui-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 44px 24px 96px;
+  color: #ffffff;
+}
+
+/* Main Shell & Elevated Concierge Dock */
+.ui-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+
+.ui-concierge-dock {
+  position: relative;
+  z-index: 15;
+  margin-top: -72px;
+  margin-bottom: 24px;
+  background-color: var(--surface);
+  background-image: var(--pattern-compass);
+  background-repeat: no-repeat;
+  background-position: calc(100% + 70px) calc(100% + 70px);
+  background-size: 300px 300px;
+  border: 2px solid #8faec0;
+  border-radius: var(--radius-lg);
+  padding: 24px 24px 22px;
+  box-shadow: var(--rim-light), var(--shadow-lg);
+}
+
+.ui-concierge-dock::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: -1px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary) 0%, #1c859e 42%, var(--gold) 74%, var(--accent) 100%);
+  pointer-events: none;
+}
+
+/* Segmented Booking/Parameter Strip */
+.ui-booking-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  border: 1.5px solid #84a4b6;
+  border-radius: 16px;
+  background: var(--surface);
+  margin-bottom: 16px;
+  box-shadow: var(--rim-light), var(--shadow-xs);
+}
+
+.ui-booking-cell {
+  position: relative;
+  padding: 11px 16px;
+  border-right: 1.5px solid #bfd2dd;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  transition: background-color 150ms ease;
+}
+
+.ui-booking-cell:hover,
+.ui-booking-cell:focus-within {
+  background: #eff6fa;
+}
+
+.ui-booking-cell:last-child {
+  border-right: none;
+}
+
+/* Buttons (1 Primary Accent CTA + Ghost Controls) */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--fg-soft);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.ui-btn:hover:not(:disabled) {
+  background-color: var(--surface-soft);
+  border-color: var(--primary);
+  color: var(--primary-deep);
+  transform: translateY(-1px);
+}
+
+.ui-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ui-btn-cta {
+  min-width: 176px;
+  height: 44px;
+  padding: 0 22px;
+  border: 1.5px solid #ad340b;
+  background: linear-gradient(180deg, #ee6433 0%, #cf4314 100%);
+  color: var(--accent-fg);
+  font-weight: 800;
+  box-shadow: inset 0 1.5px 0 rgba(255, 240, 214, 0.55), 0 8px 22px rgba(207, 67, 20, 0.32);
+}
+
+.ui-btn-cta:hover:not(:disabled) {
+  background: linear-gradient(180deg, #df5322 0%, #b5360d 100%);
+  border-color: #962c09;
+  color: var(--accent-fg);
+}
+
+/* Segmented Tabs & Asymmetric 2-Column Workspace */
+.ui-tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 7px;
+  background: #cddfe9;
+  border: 1.5px solid #8eabbd;
+  border-radius: 17px;
+  padding: 7px;
+  margin-bottom: 18px;
+}
+
+.ui-tab-btn {
+  border: 1.5px solid transparent;
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--fg-soft);
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.ui-tab-btn.active {
+  background: linear-gradient(180deg, #ffffff 0%, #f5fbfd 100%);
+  color: var(--primary-deep);
+  font-weight: 800;
+  border-color: var(--primary);
+  box-shadow: var(--rim-light), 0 6px 16px rgba(4, 45, 58, 0.16);
+}
+
+.ui-tab-panel {
+  background-color: var(--surface-stage);
+  border: 1.5px solid #9ebbcb;
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: var(--rim-light), var(--shadow-md);
+}
+
+.ui-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(340px, 0.88fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.ui-sticky-aside {
+  display: grid;
+  gap: 18px;
+  position: sticky;
+  top: 78px;
+  min-width: 0;
+}
+
+.ui-panel {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--rim-light), var(--shadow-sm);
+  min-width: 0;
+}
+
+/* Boarding-Pass Receipt Header & Flat Table */
+.ui-voucher-head {
+  padding: 18px 22px;
+  background: linear-gradient(135deg, #042b37 0%, #0a586d 100%);
+  color: #ffffff;
+  border-bottom: 2px solid var(--gold);
+  border-radius: calc(var(--radius-md) - 2px) calc(var(--radius-md) - 2px) 0 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ui-voucher-total {
+  margin-top: 4px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.ui-table th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--fg-muted);
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+
+.ui-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg);
+}
+
+.ui-table th.num,
+.ui-table td.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ui-shimmer {
+  0% { background-position: -460px 0; }
+  100% { background-position: 460px 0; }
+}
+
+.ui-skel-row {
+  height: 92px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  background: #f2f6f8 linear-gradient(90deg, #f2f6f8 0px, #ffffff 180px, #f2f6f8 360px);
+  background-size: 920px 100%;
+  animation: ui-shimmer 1.4s infinite linear;
+}
+
+@media (max-width: 980px) {
+  .ui-booking-strip,
+  .ui-workspace {
+    grid-template-columns: 1fr;
+  }
+  .ui-booking-cell {
+    border-right: none;
+    border-bottom: 1.5px solid #bfd2dd;
+  }
+  .ui-sticky-aside {
+    position: static;
+  }
+}
+
+@media print {
+  .ui-no-print {
+    display: none;
+  }
+  body {
+    background: #ffffff;
+    background-image: none;
+  }
+  .ui-workspace {
+    display: block;
+  }
+}

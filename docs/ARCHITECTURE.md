@@ -26,9 +26,9 @@ flowchart LR
 ## Cấu trúc mô-đun sâu (*Deep Modules*)
 - `tools/tk.py`: Giao diện CLI duy nhất (`ws`, `map`, `outline`, `sym`, `diff`, `search`, `ui`, `clean`, `bundle`, `handoff`, `brief`, `mem`, `check`, `init`, `doctor`).
 - `tools/janitor.py` & `tools/deadcode_scan.py`: Dọn rác 3 tầng (`cache`, `build`, `dormant`) kèm khóa chống xóa tệp Git tracked và bộ quét chỉ-đọc phát hiện module mồ côi, tệp vá tạm, gói cài thừa.
-- `skills/super-frontend-ui/`: Chứa 3 CSS preset (`linear-dark.css`, `stripe-editorial.css`, `industrial-ops.css`) và `ui_slop_audit.py` chặn lỗi WCAG, dấu mùi AI và `!important`.
+- `skills/super-frontend-ui/`: Chứa 4 CSS preset (`linear-dark.css`, `stripe-editorial.css`, `industrial-ops.css`, `showcase-concierge.css`) và `ui_slop_audit.py` chặn lỗi WCAG, dấu mùi AI và `!important`.
 - `tools/diff_impact.py`: Phân tích tác động `git diff` theo ký hiệu AST, cảnh báo bí mật, tính *Blast Radius* và tìm mã gắn tên hàm.
 - `tools/repo_graph.py` & `tools/repo_map.py`: Phân tích Python AST + `@router`/`@tool`, trình quét TypeScript nhận diện khoảng dòng & method class, xếp hạng PageRank.
 - `tools/workspace_hub.py` & `tools/git_files.py`: Radar 20+ dự án con trong `AI_Workspace` và lọc tệp siêu tốc tôn trọng `.gitignore`.
 - `tools/memory_db.py` & `tools/memory_store.py`: Bộ nhớ 3 tầng SQLite FTS5 kèm lệnh `curate` dọn bàn giao trùng lặp.
-- `skills/` (**13 kỹ năng lõi**): Tổng `144` tài liệu chuyên sâu được lập chỉ mục tại `reference-index.json`.
+- `skills/` (**13 kỹ năng lõi**): Tổng `145` tài liệu chuyên sâu được lập chỉ mục tại `reference-index.json`.

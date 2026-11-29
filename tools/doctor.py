@@ -110,7 +110,7 @@ def _check_memory_db(db_path: Path | None = None) -> dict[str, Any]:
     if not target.is_file():
         return {"ok": True, "path": str(target), "exists": False, "rows": 0}
     try:
-        with contextlib.closing(sqlite3.connect(f"file:{target}?mode=ro", uri=True, timeout=3.0)) as conn:
+        with contextlib.closing(sqlite3.connect(target.resolve().as_uri() + "?mode=ro", uri=True, timeout=3.0)) as conn:
             quick = conn.execute("PRAGMA quick_check").fetchone()
             status_txt = str(quick[0]) if quick else "unknown"
             total = conn.execute("SELECT COUNT(*) FROM memories").fetchone()[0]

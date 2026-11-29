@@ -37,6 +37,34 @@ SECRET_PATTERNS = (
 )
 
 
+def _run_git(root: Path, args: list[str]) -> subprocess.CompletedProcess[bytes] | None:
+    """G?i Git c? gi?i h?n th?i gian; b? ki?m tra ph? n?u Git kh?ng kh? d?ng."""
+    try:
+        return subprocess.run(["git", "-C", str(root), *args], capture_output=True,
+                              stdin=subprocess.DEVNULL, timeout=5, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+def _safe_source(path: Path, root: Path) -> bool:
+    """Ch?n n?i dung b? m?t v? li?n k?t; v?n cho ph?p ki?m tra t?n .env ri?ng."""
+    private = {".git", ".ssh", ".aws", ".azure", ".gnupg", ".codex", ".gemini"}
+    if not path.is_relative_to(root) or ".." in path.relative_to(root).parts:
+        return False
+    if any(p.casefold() in private or p.casefold().startswith(".env") for p in path.relative_to(root).parts):
+        return False
+    if path.name.casefold() in {"auth.json", "credentials.json", "credentials", "id_rsa", "id_ed25519"}:
+        return False
+    if path.suffix.casefold() in {".pem", ".key", ".p12", ".pfx"}:
+        return False
+    current = path
+    while current != root:
+        if current.is_symlink() or current.is_junction():
+            return False
+        current = current.parent
+    return True
+
+
 def _git_files(root: Path, changed_only: bool = False, base_ref: str = "HEAD") -> list[Path] | None:
     """Lấy danh sách tệp qua Git (tự loại bỏ mọi tệp bị chặn trong `.gitignore`); trả `None` nếu không phải kho Git."""
     if not (root / ".git").exists():
@@ -81,7 +109,7 @@ def _filter_git_rels(root: Path, rels: list[str]) -> list[Path]:
     items: list[Path] = []
     seen: set[str] = set()
     for raw in rels:
-        clean = raw.strip().replace("\\", "/")
+        clean = raw.replace("\\", "/")
         if not clean or clean in seen:
             continue
         seen.add(clean)
@@ -102,7 +130,7 @@ def iter_project_files(root: Path, changed_only: bool = False, base_ref: str = "
         return git_list
     found: list[Path] = []
     for dirpath, dirs, filenames in os.walk(root, topdown=True, followlinks=False):
-        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not Path(dirpath, d).is_symlink())
+        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not Path(dirpath, d).is_symlink() and not Path(dirpath, d).is_junction())
         base = Path(dirpath)
         for name in sorted(filenames):
             fp = base / name
@@ -187,8 +215,8 @@ def check_secrets_and_env(files: list[Path], root: Path) -> list[str]:
     errors: list[str] = []
     env_file = root / ".env"
     if env_file.is_file() and (root / ".git").exists():
-        proc = subprocess.run(["git", "-C", str(root), "check-ignore", "-q", ".env"], capture_output=True, check=False)
-        if proc.returncode != 0:
+        proc = _run_git(root, ["check-ignore", "-q", ".env"])
+        if proc is not None and proc.returncode != 0:
             errors.append(".env tồn tại nhưng chưa được chặn trong .gitignore")
 
     scan_exts = {".py", ".js", ".ts", ".tsx", ".json", ".yaml", ".yml", ".toml", ".ini", ".cpp", ".h"}
@@ -210,15 +238,15 @@ def check_git_crlf_hash_drift(files: list[Path], root: Path) -> list[str]:
     data_files = [p for p in files if p.suffix.lower() in {".jsonl", ".csv", ".tsv", ".yaml", ".yml"}]
     if not data_files:
         return []
-    head_check = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "HEAD"], capture_output=True, check=False)
-    if head_check.returncode != 0:
+    head_check = _run_git(root, ["rev-parse", "--verify", "HEAD"])
+    if head_check is None or head_check.returncode != 0:
         return []
 
     warnings: list[str] = []
     for path in data_files:
         rel = path.relative_to(root).as_posix()
-        show = subprocess.run(["git", "-C", str(root), "show", f"HEAD:{rel}"], capture_output=True, check=False)
-        if show.returncode != 0:
+        show = _run_git(root, ["show", f"HEAD:{rel}"])
+        if show is None or show.returncode != 0:
             continue
         disk_bytes = path.read_bytes()
         git_bytes = show.stdout
@@ -279,6 +307,7 @@ def run_preflight(
     """Thực thi trọn bộ kiểm tra tiền bàn giao trên thư mục dự án hoặc danh sách tệp đang sửa."""
     resolved = root.resolve()
     target_files = files if files is not None else iter_project_files(resolved, changed_only=changed_only, base_ref=base_ref)
+    target_files = [p for p in target_files if _safe_source(p, resolved)]
     py_errors, py_warnings = check_python_files(target_files, resolved, max_lines, require_types, max_func_lines=max_func_lines)
     ts_errors, ts_warnings = check_ts_line_limits(target_files, resolved, max_lines)
     sec_errors = check_secrets_and_env(target_files, resolved)

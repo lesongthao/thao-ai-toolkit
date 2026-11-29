@@ -2,9 +2,9 @@
 
 > Mức kiểm chứng: tài liệu tham khảo cho bản 2.3.0. Chạy `tk.py ui audit` trước khi bàn giao bất kỳ giao diện nào.
 
-## 1. Ba Bộ CSS Preset Dựng Sẵn (Cấm AI Tự Chế Màu Ngoài Hệ)
+## 1. Bốn Bộ CSS Preset Dựng Sẵn (Cấm AI Tự Chế Màu Ngoài Hệ)
 
-Thay vì viết lại token màu, viền và bảng biểu từ đầu, cài trực tiếp một trong ba tệp CSS chuẩn thương mại bằng `tk.py`:
+Thay vì viết lại token màu, viền và bảng biểu từ đầu, cài trực tiếp một trong bốn tệp CSS chuẩn thương mại bằng `tk.py`:
 
 ```powershell
 python -X utf8 -B tools/tk.py ui presets
@@ -16,6 +16,7 @@ python -X utf8 -B tools/tk.py ui install --preset linear-dark --dest src/rendere
 | `linear-dark` | [linear-dark.css](../assets/linear-dark.css) | App Desktop / Công cụ tốc độ cao (`fo4-jackpot-hunter`) | Nền than chì `#0b0d11`, viền mảnh `rgba(255,255,255,0.07)`, 1 màu nhấn `#3b82f6`, không glow |
 | `stripe-editorial` | [stripe-editorial.css](../assets/stripe-editorial.css) | Web sản phẩm, bảng tin, học viện (`thao-ai-academy`) | Nền `#f8fafc`, thẻ trắng phẳng `#ffffff`, bóng đổ siêu nhẹ `0.04` |
 | `industrial-ops` | [industrial-ops.css](../assets/industrial-ops.css) | Trung tâm Camera AI / Telemetry (`P-036`) | Bề mặt trung tính ISA-101; màu cảnh báo chỉ sáng lên qua `[data-alarm="warn"|"high"]` |
+| `showcase-concierge` | [showcase-concierge.css](../assets/showcase-concierge.css) | Web AI Concierge, Du lịch/Dịch vụ & Demo Hackathon (`FourAE`) | Nền sáng chiều sâu `#dde7ee`, Hero scrim + Floating Dock `-72px`, 1 CTA `#d94c1c`, xem thêm [Mẫu Concierge Showcase](concierge-showcase-demo-patterns.md) |
 
 ## 2. Neo Mẫu Thiết Kế Thực Tế Trước Khi Sinh Code
 

@@ -27,6 +27,7 @@ from tools.memory_store import (
 from tools.repo_map import build_repo_map, outline_file
 from tools.tk import main as tk_main
 from tools.workspace_hub import build_workspace_radar
+from tests.support import temporary_environment
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -51,6 +52,7 @@ class ToolkitV2HarnessTests(unittest.TestCase):
         self.proj = self.base / "repo_app"
         self.proj.mkdir()
         self.db_path = self.base / "home" / "memory.db"
+        self.enterContext(temporary_environment(THAO_TOOLKIT_HOME=str(self.db_path.parent)))
 
     def _init_git_repo(self, path: Path) -> None:
         subprocess.run(["git", "init"], cwd=str(path), capture_output=True, check=True)
@@ -233,7 +235,7 @@ class ToolkitV2HarnessTests(unittest.TestCase):
         self.assertEqual(validate_hooks_file(valid_hooks), [])
 
         (self.proj / "hello.py").write_text('def hi(name: str) -> str:\n    """Chào."""\n    return name\n', encoding="utf-8")
-        with patch.dict("os.environ", {"THAO_TOOLKIT_HOME": str(self.base / "home")}):
+        with temporary_environment(THAO_TOOLKIT_HOME=str(self.base / "home")):
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 rc_map = tk_main(["map", "--root", str(self.proj)])

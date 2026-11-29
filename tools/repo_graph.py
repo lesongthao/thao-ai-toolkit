@@ -7,6 +7,11 @@ import re
 from pathlib import Path
 from typing import Any
 
+try:
+    from .path_safety import is_sensitive
+except ImportError:
+    from path_safety import is_sensitive
+
 CODE_EXTS = {
     ".py", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".c", ".cpp", ".cc", ".h", ".hpp", ".ino", ".go", ".rs",
 }
@@ -28,12 +33,6 @@ C_SYM_RE = re.compile(
 GENERIC_IMPORT_RE = re.compile(
     r"""(?:import\s+[^'"]*?from\s+['"]([^'"]+)['"]|require\(\s*['"]([^'"]+)['"]\s*\)|#include\s+["<]([^">]+)[">])"""
 )
-
-
-def is_sensitive(path: Path) -> bool:
-    """Chặn đọc các tệp chứa bí mật môi trường hoặc khóa riêng tư."""
-    low = path.name.lower()
-    return low.startswith(".env") or low == "auth.json" or path.suffix.lower() in {".pem", ".key", ".p12", ".pfx"}
 
 
 def _py_sig(node: ast.FunctionDef | ast.AsyncFunctionDef) -> str:

@@ -32,6 +32,7 @@ PRESET_DESCRIPTIONS: dict[str, str] = {
     "linear-dark": "Than chì tối giản cho Desktop App / Công cụ vận hành tốc độ cao (Electron, Tauri).",
     "stripe-editorial": "Nền sáng sắc nét cho Web SaaS, Cổng tri thức và Học viện AI.",
     "industrial-ops": "Console trực ca ISA-101 trầm tĩnh cho hệ thống Camera AI, Telemetry và IoT.",
+    "showcase-concierge": "Giao diện sáng có chiều sâu với Hero, Dock tham số và Timeline cho AI Concierge & Demo sản phẩm.",
 }
 
 LINE_RULES: tuple[tuple[str, str, re.Pattern[str], str], ...] = (
@@ -165,7 +166,7 @@ def _discover_ui_files(target: Path) -> list[Path]:
                     if any(part in SKIP_DIRS for part in parts):
                         continue
                     fp = target / Path(*parts)
-                    if fp.suffix.lower() in UI_EXTENSIONS and fp.is_file() and not fp.is_symlink():
+                    if fp.suffix.lower() in UI_EXTENSIONS and fp.is_file() and _safe_ui_path(fp, target):
                         found.append(fp)
                 return sorted(found)
         except (OSError, subprocess.TimeoutExpired):
@@ -173,13 +174,23 @@ def _discover_ui_files(target: Path) -> list[Path]:
 
     files: list[Path] = []
     for dirpath, dirs, filenames in os.walk(target, topdown=True, followlinks=False):
-        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not Path(dirpath, d).is_symlink())
+        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and _safe_ui_path(Path(dirpath, d), target))
         base = Path(dirpath)
         for fname in sorted(filenames):
             fp = base / fname
-            if fp.suffix.lower() in UI_EXTENSIONS and fp.is_file() and not fp.is_symlink():
+            if fp.suffix.lower() in UI_EXTENSIONS and fp.is_file() and _safe_ui_path(fp, target):
                 files.append(fp)
     return files
+
+
+def _safe_ui_path(path: Path, root: Path) -> bool:
+    """Chặn liên kết và thư mục riêng tư trước khi đọc tệp giao diện."""
+    if not path.is_relative_to(root):
+        return False
+    parts = path.relative_to(root).parts
+    if ".." in parts or any(p.casefold().startswith(".env") or p.casefold() in {".ssh", ".aws", ".codex", ".gemini"} for p in parts):
+        return False
+    return not any(p.is_symlink() or p.is_junction() for p in (path, *path.parents) if p != root and p.is_relative_to(root))
 
 
 def _audit_line_rules(rel: str, ext: str, idx: int, line: str) -> list[dict[str, Any]]:
@@ -253,13 +264,17 @@ def audit_ui_file(path: Path, root: Path) -> list[dict[str, Any]]:
 
 def scan_ui_tree(target: Path, files: list[Path] | None = None) -> dict[str, Any]:
     """Quét toàn bộ tệp giao diện trong thư mục mục tiêu hoặc danh sách tệp chỉ định."""
-    target = target.resolve()
+    _reject_links(target)
+    target = target.expanduser().resolve()
+    if not target.exists():
+        raise FileNotFoundError(f"Đường dẫn UI không tồn tại: {target}")
     if target.is_file():
         ui_files, base = [target], target.parent
     else:
         base = target
         ui_files = [p for p in files if p.suffix.lower() in UI_EXTENSIONS] if files is not None else _discover_ui_files(target)
 
+    ui_files = [f for f in ui_files if _safe_ui_path(f, base)]
     findings: list[dict[str, Any]] = []
     for f in ui_files:
         findings.extend(audit_ui_file(f, base))
@@ -280,8 +295,9 @@ def install_preset(preset: str, dest: Path, apply: bool = False) -> dict[str, An
     """Cài tệp CSS preset thương mại vào dự án đích (mặc định dry-run khi `apply=False`)."""
     clean = preset.strip().lower()
     src = ASSETS_DIR / f"{clean}.css"
-    if not src.is_file():
+    if clean not in PRESET_DESCRIPTIONS or not src.is_file():
         raise ValueError(f"Không tìm thấy preset `{preset}`. Chọn một trong: {', '.join(PRESET_DESCRIPTIONS)}.")
+    _reject_links(dest)
     resolved_dest = dest.expanduser().resolve()
     target_file = (resolved_dest / f"{clean}.css") if (resolved_dest.is_dir() or resolved_dest.suffix.lower() != ".css") else resolved_dest
     if target_file.is_symlink() or resolved_dest.is_symlink():
@@ -290,6 +306,14 @@ def install_preset(preset: str, dest: Path, apply: bool = False) -> dict[str, An
         target_file.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, target_file)
     return {"ok": True, "mode": "apply" if apply else "dry-run", "preset": clean, "source": str(src), "dest": str(target_file)}
+
+
+def _reject_links(path: Path) -> None:
+    """Từ chối symlink/junction trước resolve khi quét hoặc ghi preset."""
+    expanded = path.expanduser().absolute()
+    for item in (expanded, *expanded.parents):
+        if item.is_symlink() or item.is_junction():
+            raise ValueError(f"Từ chối symlink/junction: {item}")
 
 
 def _build_parser() -> argparse.ArgumentParser:

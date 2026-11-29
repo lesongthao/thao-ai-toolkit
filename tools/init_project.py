@@ -10,10 +10,12 @@ from typing import Any
 
 try:
     from .common import configure_output, reject_symlinks
+    from .templates_concierge import build_concierge_demo_files
 except ImportError:
     from common import configure_output, reject_symlinks
+    from templates_concierge import build_concierge_demo_files
 
-TEMPLATES = ("python-cli", "fastapi-api", "web-ui", "esp32-iot")
+TEMPLATES = ("python-cli", "fastapi-api", "web-ui", "concierge-demo", "esp32-iot")
 
 
 def _slug(name: str) -> str:
@@ -147,6 +149,9 @@ def _template_files(template: str, title: str, pkg: str) -> dict[str, str]:
         return _python_cli_files(title, pkg)
     if template == "fastapi-api":
         return _fastapi_files(title, pkg)
+    if template == "concierge-demo":
+        common = _common_files(title, pkg, "python -X utf8 -B -m unittest discover -s tests -v")
+        return build_concierge_demo_files(title, common)
     return _web_or_iot_files(template, title, pkg)
 
 

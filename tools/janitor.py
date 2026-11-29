@@ -14,9 +14,11 @@ from typing import Any
 try:
     from .common import configure_output, inside, reject_symlinks
     from .deadcode_scan import scan_deadcode
+    from .path_safety import is_link, is_sensitive, project_root
 except ImportError:
     from common import configure_output, inside, reject_symlinks
     from deadcode_scan import scan_deadcode
+    from path_safety import is_link, is_sensitive, project_root
 
 SAFE_CACHE_DIRS = {
     "__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache", ".vite",
@@ -33,7 +35,7 @@ def _dir_stats(path: Path) -> tuple[int, int]:
     """Tính tổng dung lượng byte và số tệp bên trong thư mục (bỏ qua symlink)."""
     total_bytes, count = 0, 0
     for dirpath, dirs, filenames in os.walk(path, topdown=True, followlinks=False):
-        dirs[:] = [d for d in dirs if not Path(dirpath, d).is_symlink()]
+        dirs[:] = [d for d in dirs if not is_link(Path(dirpath, d))]
         base = Path(dirpath)
         for fname in filenames:
             fp = base / fname
@@ -68,8 +70,10 @@ def _is_safe_to_delete(target: Path, root: Path) -> tuple[bool, str]:
     if res_target == res_root or not inside(res_target, res_root):
         return False, "ngoài phạm vi thư mục gốc"
     rel_parts = res_target.relative_to(res_root).parts
-    if any(p in PROTECTED_DIRS or p.lower().startswith(".env") for p in rel_parts):
+    if is_sensitive(res_target) or any(p.casefold() in PROTECTED_DIRS for p in rel_parts):
         return False, "đường dẫn được bảo vệ"
+    if target.is_dir() and _has_protected_content(target):
+        return False, "chứa tệp riêng tư, kho Git hoặc liên kết cần giữ lại"
 
     git_root = _find_git_root(res_target, res_root)
     if git_root is not None:
@@ -86,6 +90,16 @@ def _is_safe_to_delete(target: Path, root: Path) -> tuple[bool, str]:
         except (OSError, subprocess.TimeoutExpired):
             return False, "lỗi gọi git ls-files"
     return True, "ok"
+
+
+def _has_protected_content(target: Path) -> bool:
+    """Chỉ xét tên và loại mục, không đọc nội dung riêng tư trong thư mục định xóa."""
+    for dirpath, dirs, files in os.walk(target, followlinks=False):
+        for name in (*dirs, *files):
+            item = Path(dirpath, name)
+            if is_link(item) or is_sensitive(item) or name.casefold() in PROTECTED_DIRS:
+                return True
+    return False
 
 
 def _project_last_active_ts(proj_dir: Path) -> float:
@@ -116,7 +130,7 @@ def scan_workspace_bloat(
     root_dir: str | Path, dormant_days: int = 14, min_dormant_bytes: int = 5 * 1024 * 1024
 ) -> dict[str, list[dict[str, Any]]]:
     """Quét nhanh toàn bộ bộ đệm (`cache`), thư mục bản dựng (`build`) và môi trường ngủ đông (`dormant`)."""
-    root = Path(root_dir).expanduser().resolve()
+    root = project_root(root_dir)
     now = time.time()
     cache_items: list[dict[str, Any]] = []
     build_items: list[dict[str, Any]] = []
@@ -128,7 +142,7 @@ def scan_workspace_bloat(
         kept_dirs: list[str] = []
         for d in sorted(dirs):
             dp = base / d
-            if d in PROTECTED_DIRS or dp.is_symlink():
+            if d.casefold() in PROTECTED_DIRS or is_link(dp) or is_sensitive(dp):
                 continue
             rel = dp.relative_to(root).as_posix()
             if d in SAFE_CACHE_DIRS:
@@ -234,7 +248,7 @@ def run_janitor(
     if apply and tier == "dormant" and not include_env:
         raise ValueError("Dọn môi trường ngủ đông (`.venv`/`node_modules`) yêu cầu bật thêm cờ `--include-env`.")
 
-    root = Path(root_dir).expanduser().resolve()
+    root = project_root(root_dir)
     bloat = scan_workspace_bloat(root, dormant_days=dormant_days, min_dormant_bytes=min_dormant_bytes) if tier != "deadcode" else {}
     tiers_out: dict[str, Any] = {}
     for k in ("cache", "build", "dormant"):

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import io
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -38,11 +39,11 @@ class CommercialUiTests(unittest.TestCase):
     """Kiểm chứng bộ lọc mùi AI Slop nâng cao, 3 CSS preset dựng sẵn và cổng `tk.py ui`."""
 
     def test_builtin_commercial_presets_pass_audit_zero_findings(self) -> None:
-        """Cả 3 bộ CSS preset thương mại phải tự đạt 0 lỗi và 0 cảnh báo trên `ui_slop_audit`."""
+        """Cả 4 bộ CSS preset thương mại phải tự đạt 0 lỗi và 0 cảnh báo trên `ui_slop_audit`."""
         assets_dir = ROOT / "skills" / "super-frontend-ui" / "assets"
         report = ui_audit.scan_ui_tree(assets_dir)
         self.assertTrue(report["ok"], msg=str(report))
-        self.assertEqual(report["scanned_files"], 3)
+        self.assertEqual(report["scanned_files"], 4)
         self.assertEqual(report["findings"], [])
 
     def test_ui_slop_catches_ai_microcopy_caps_nesting_and_css_anti_patterns(self) -> None:
@@ -118,18 +119,18 @@ class CommercialUiTests(unittest.TestCase):
         presets = ui_audit.list_presets()
         self.assertTrue(presets["ok"])
         names = {p["name"] for p in presets["presets"]}
-        self.assertEqual(names, {"linear-dark", "stripe-editorial", "industrial-ops"})
+        self.assertEqual(names, {"linear-dark", "stripe-editorial", "industrial-ops", "showcase-concierge"})
 
         with tempfile.TemporaryDirectory(prefix="thao-ui-preset-") as tmp:
             proj = Path(tmp)
             dest_css = proj / "src" / "tokens.css"
-            dry = ui_audit.install_preset("linear-dark", dest_css, apply=False)
+            dry = ui_audit.install_preset("showcase-concierge", dest_css, apply=False)
             self.assertEqual(dry["mode"], "dry-run")
             self.assertFalse(dest_css.exists())
 
             buf = io.StringIO()
             with redirect_stdout(buf):
-                rc_install = tk_main(["ui", "install", "--preset", "stripe-editorial", "--dest", str(dest_css), "--apply"])
+                rc_install = tk_main(["ui", "install", "--preset", "showcase-concierge", "--dest", str(dest_css), "--apply"])
                 rc_audit = tk_main(["ui", "audit", "--root", str(proj), "--json"])
             self.assertEqual(rc_install, 0)
             self.assertEqual(rc_audit, 0)
@@ -144,6 +145,24 @@ class CommercialUiTests(unittest.TestCase):
             self.assertTrue(chk["ok"], msg=str(chk))
             self.assertEqual(chk["error_count"], 0)
             self.assertEqual(chk["warning_count"], 0)
+
+    def test_init_project_concierge_demo_passes_strict_and_server_tests(self) -> None:
+        """Mẫu `concierge-demo` sinh từ `init_project.py` phải đạt `--strict` và vượt qua bộ test HTTP offline."""
+        with tempfile.TemporaryDirectory(prefix="thao-concierge-init-") as tmp:
+            demo_dir = Path(tmp) / "concierge_app"
+            init_project("concierge-demo", demo_dir, name="AI Trip Concierge", apply=True)
+            chk = run_unified_check(demo_dir, strict=True)
+            self.assertTrue(chk["ok"], msg=str(chk))
+            self.assertEqual(chk["error_count"], 0)
+            self.assertEqual(chk["warning_count"], 0)
+            proc = subprocess.run(
+                [sys.executable, "-X", "utf8", "-B", "-m", "unittest", "discover", "-s", "tests", "-v"],
+                cwd=str(demo_dir),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stdout + proc.stderr)
 
 
 if __name__ == "__main__":

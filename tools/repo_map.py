@@ -10,7 +10,8 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from .common import configure_output, inside, reject_symlinks
+    from .common import configure_output
+    from .path_safety import project_root, source_file
     from .git_files import discover_subrepos, list_project_files
     from .repo_graph import (
         CODE_EXTS, MAX_FILE_BYTES, analyze_file, compute_centrality,
@@ -18,7 +19,8 @@ try:
     )
     from .workspace_hub import build_workspace_radar
 except ImportError:
-    from common import configure_output, inside, reject_symlinks
+    from common import configure_output
+    from path_safety import project_root, source_file
     from git_files import discover_subrepos, list_project_files
     from repo_graph import (
         CODE_EXTS, MAX_FILE_BYTES, analyze_file, compute_centrality,
@@ -74,9 +76,7 @@ def build_repo_map(
     max_files: int = 80,
 ) -> dict[str, Any]:
     """Sinh bản đồ ký hiệu AST xếp hạng PageRank (hoặc Radar đa dự án nếu là không gian mẹ)."""
-    root = Path(root_dir).expanduser().resolve()
-    if not root.is_dir():
-        raise FileNotFoundError(f"Thư mục dự án không tồn tại: {root}")
+    root = project_root(root_dir)
     if not (root / ".git").exists() and len(discover_subrepos(root)) >= 2:
         return _umbrella_repo_map(root)
 
@@ -114,11 +114,8 @@ def build_repo_map(
 
 def outline_file(root_dir: str | Path, rel_path: str) -> dict[str, Any]:
     """Liệt kê toàn bộ class/method/hàm kèm dòng và tóm tắt docstring của 1 tệp lớn trước khi đọc chi tiết."""
-    root = Path(root_dir).expanduser().resolve()
-    target = (root / rel_path).resolve()
-    reject_symlinks(target)
-    if not inside(target, root) or not target.is_file() or is_sensitive(target):
-        raise ValueError(f"Đường dẫn tệp không hợp lệ hoặc bị từ chối: {rel_path}")
+    root = project_root(root_dir)
+    target = source_file(root, rel_path)
     _, line_cnt, _, syms = analyze_file(target)
     syms_sorted = sorted(syms, key=lambda s: int(s["start"]))
     lines = [f"# Outline: {rel_path} ({line_cnt}L, {len(syms_sorted)} ký hiệu)"]
@@ -130,11 +127,8 @@ def outline_file(root_dir: str | Path, rel_path: str) -> dict[str, Any]:
 
 def extract_symbol(root_dir: str | Path, rel_path: str, symbol_name: str) -> dict[str, Any]:
     """Đọc chính xác mã nguồn của 1 class/hàm cụ thể thay vì tải cả tệp dài."""
-    root = Path(root_dir).expanduser().resolve()
-    target = (root / rel_path).resolve()
-    reject_symlinks(target)
-    if not inside(target, root) or not target.is_file() or is_sensitive(target):
-        raise ValueError(f"Đường dẫn tệp không hợp lệ hoặc bị từ chối: {rel_path}")
+    root = project_root(root_dir)
+    target = source_file(root, rel_path)
     text = target.read_text(encoding="utf-8-sig", errors="replace")
     lines = text.splitlines()
     start_ln, end_ln = _locate_symbol_span(text, lines, target.suffix.lower(), symbol_name)
@@ -174,12 +168,13 @@ def _locate_symbol_span(text: str, lines: list[str], suffix: str, symbol_name: s
 
 def pack_files(root_dir: str | Path, rel_paths: list[str], max_chars: int = 24000) -> dict[str, Any]:
     """Đóng gói danh sách tệp chỉ định (an toàn, bỏ tệp bí mật) kèm ước lượng token."""
-    root = Path(root_dir).expanduser().resolve()
+    root = project_root(root_dir)
     chunks: list[str] = []
     used = 0
     for rel in rel_paths:
-        target = (root / rel).resolve()
-        if target.is_symlink() or not inside(target, root) or not target.is_file() or is_sensitive(target):
+        try:
+            target = source_file(root, rel)
+        except (OSError, ValueError):
             continue
         body = target.read_text(encoding="utf-8-sig", errors="replace")
         sec = f"=== FILE: {rel} ===\n{body.rstrip()}\n"

@@ -7,9 +7,11 @@ from typing import Any
 
 try:
     from .git_files import discover_workspace_projects, git_head_summary
+    from .path_safety import project_root
     from .memory_db import is_handoff_item, open_db, project_identity, row_to_dict, smart_clip
 except ImportError:
     from git_files import discover_workspace_projects, git_head_summary
+    from path_safety import project_root
     from memory_db import is_handoff_item, open_db, project_identity, row_to_dict, smart_clip
 
 import contextlib
@@ -45,9 +47,9 @@ def _latest_project_highlight(project_key: str, db_path: Path | None = None) -> 
 
 def build_workspace_radar(root_dir: str | Path, db_path: Path | None = None) -> dict[str, Any]:
     """Tạo bản đồ Radar toàn bộ dự án con trong thư mục mẹ (nhánh Git, tệp dirty và ký ức)."""
-    root = Path(root_dir).expanduser().resolve()
+    root = project_root(root_dir)
     projects = discover_workspace_projects(root)
-    mem_stats = _load_memory_stats(db_path)
+    mem_stats = _load_memory_stats(db_path) if projects else {}
 
     records: list[dict[str, Any]] = []
     for proj in projects:

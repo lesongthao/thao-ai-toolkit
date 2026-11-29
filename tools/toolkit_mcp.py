@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import copy
 import sqlite3
 import sys
 from typing import Any
@@ -12,6 +13,7 @@ try:
     from .diff_impact import analyze_diff_impact, compact_code_search
     from .init_project import TEMPLATES, init_project
     from .memory_store import VALID_KINDS, format_session_brief, save_handoff, save_memory, search_memories
+    from .mcp_validation import invalid_request, rpc_error, validate_arguments
     from .repo_map import build_repo_map, extract_symbol, outline_file, pack_files
     from .workspace_hub import build_workspace_radar
 except ImportError:
@@ -19,6 +21,7 @@ except ImportError:
     from diff_impact import analyze_diff_impact, compact_code_search
     from init_project import TEMPLATES, init_project
     from memory_store import VALID_KINDS, format_session_brief, save_handoff, save_memory, search_memories
+    from mcp_validation import invalid_request, rpc_error, validate_arguments
     from repo_map import build_repo_map, extract_symbol, outline_file, pack_files
     from workspace_hub import build_workspace_radar
 
@@ -89,7 +92,7 @@ TOOL_SCHEMAS: tuple[dict[str, Any], ...] = (
     },
     {
         "name": "project_init",
-        "description": "Khởi tạo khung dự án chuẩn (python-cli, fastapi-api, web-ui, esp32-iot); mặc định xem trước apply=false.",
+        "description": "Khởi tạo khung dự án chuẩn (python-cli, fastapi-api, web-ui, concierge-demo, esp32-iot); mặc định xem trước apply=false.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -106,7 +109,7 @@ TOOL_SCHEMAS: tuple[dict[str, Any], ...] = (
 
 def tool_definitions() -> list[dict[str, Any]]:
     """Trả danh sách 5 công cụ nội bộ không chồng lấn (chạy cục bộ <30ms)."""
-    return list(TOOL_SCHEMAS)
+    return copy.deepcopy(list(TOOL_SCHEMAS))
 
 
 def _handle_memory_call(name: str, args: dict[str, Any]) -> dict[str, Any]:
@@ -139,6 +142,7 @@ def _handle_memory_call(name: str, args: dict[str, Any]) -> dict[str, Any]:
 
 def dispatch_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
     """Định tuyến lời gọi công cụ MCP tới đúng hàm nghiệp vụ trong `tools/`."""
+    validate_arguments(name, args, TOOL_SCHEMAS)
     if name in {"memory_save", "memory_search"}:
         return _handle_memory_call(name, args)
     if name == "repo_map":
@@ -170,12 +174,16 @@ def dispatch_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
     raise ValueError(f"Công cụ không tồn tại: {name}")
 
 
-def handle_rpc(request: dict[str, Any]) -> dict[str, Any] | None:
+def handle_rpc(request: Any) -> dict[str, Any] | None:
     """Xử lý một yêu cầu JSON-RPC 2.0 chuẩn MCP Stdio."""
+    if invalid_request(request):
+        return rpc_error(None, -32600, "Yêu cầu JSON-RPC không hợp lệ.")
     method, req_id = request.get("method"), request.get("id")
-    params = request.get("params") if isinstance(request.get("params"), dict) else {}
     if method == "notifications/initialized" or req_id is None:
         return None
+    params = request.get("params", {})
+    if not isinstance(params, dict):
+        return rpc_error(req_id, -32602, "params phải là object JSON.")
     if method == "initialize":
         proto = str(params.get("protocolVersion") or "2024-11-05")
         return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": proto, "capabilities": {"tools": {}}, "serverInfo": SERVER_INFO}}
@@ -185,9 +193,9 @@ def handle_rpc(request: dict[str, Any]) -> dict[str, Any] | None:
         return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": tool_definitions()}}
     if method == "tools/call":
         try:
-            payload = dispatch_tool(str(params.get("name") or ""), params.get("arguments") if isinstance(params.get("arguments"), dict) else {})
-        except (OSError, ValueError, TypeError, sqlite3.Error, FileNotFoundError) as exc:
-            payload = {"ok": False, "error": str(exc)}
+            payload = dispatch_tool(str(params.get("name") or ""), params.get("arguments", {}))
+        except (OSError, ValueError, TypeError, SyntaxError, sqlite3.Error) as exc:
+            payload = {"ok": False, "error": exc.msg if isinstance(exc, SyntaxError) else str(exc)}
         return {"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False, indent=2)}], "isError": not bool(payload.get("ok", False))}}
     return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Phương thức không hỗ trợ: {method}"}}
 
@@ -207,11 +215,10 @@ def main() -> int:
             sys.stdout.write(json.dumps({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": str(exc)}}) + "\n")
             sys.stdout.flush()
             continue
-        if isinstance(req, dict):
-            resp = handle_rpc(req)
-            if resp is not None:
-                sys.stdout.write(json.dumps(resp, ensure_ascii=False) + "\n")
-                sys.stdout.flush()
+        resp = handle_rpc(req)
+        if resp is not None:
+            sys.stdout.write(json.dumps(resp, ensure_ascii=False) + "\n")
+            sys.stdout.flush()
     return 0
 
 

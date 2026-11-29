@@ -17,6 +17,7 @@ from tools.memory_hook import build_session_start_response
 from tools.memory_store import delete_memory, format_session_brief, list_projects, save_memory, search_memories
 from tools.repo_map import build_repo_map, extract_symbol, pack_files
 from tools.toolkit_mcp import handle_rpc
+from tests.support import temporary_environment
 
 
 class PracticalToolsTest(unittest.TestCase):
@@ -29,6 +30,7 @@ class PracticalToolsTest(unittest.TestCase):
         self.proj = self.root / "sample_app"
         self.proj.mkdir()
         self.db_path = self.root / "home" / "memory.db"
+        self.enterContext(temporary_environment(THAO_TOOLKIT_HOME=str(self.db_path.parent)))
 
     def test_memory_store_fts5_upsert_secret_guard_and_brief(self) -> None:
         first = save_memory(
@@ -131,7 +133,7 @@ class PracticalToolsTest(unittest.TestCase):
         self.assertIn("Chuẩn UTF-8", msg)
 
         (self.proj / "app.py").write_text("def ping() -> str:\n    return 'pong'\n", encoding="utf-8")
-        with patch.dict(os.environ, {"THAO_TOOLKIT_HOME": str(self.root / "home")}):
+        with temporary_environment(THAO_TOOLKIT_HOME=str(self.root / "home")):
             init_r = handle_rpc({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
             self.assertEqual(init_r["result"]["serverInfo"]["name"], "toolkit-memory")
             tools_r = handle_rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
