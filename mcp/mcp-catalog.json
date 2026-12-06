@@ -5,7 +5,7 @@
   "servers": {
     "toolkit-memory": {
       "name": "Toolkit Memory & Repo-Map MCP",
-      "repository": "local://2_Toolkit/tools/toolkit_mcp.py",
+      "repository": "tools/toolkit_mcp.py",
       "category": "Memory & Token Optimization",
       "description": "MCP nội bộ thuần Python 3.12 stdlib (<20ms): lưu/tìm SQLite FTS5, AST Repo-Map giảm token, project_check và project_init.",
       "command": "python",

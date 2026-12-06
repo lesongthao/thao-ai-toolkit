@@ -21,7 +21,7 @@ python -X utf8 -B tools/tk.py ui install --preset linear-dark --dest src/rendere
 ## 2. Neo Mẫu Thiết Kế Thực Tế Trước Khi Sinh Code
 
 Trước khi dựng hoặc đại tu màn hình mới:
-1. Nếu anh Thao cung cấp ảnh chụp màn hình tham chiếu (hoặc workspace đã đăng nhập plugin **Mobbin**), đo chính xác độ rộng cột, cỡ chữ H1/KPI/body, khoảng thở và số lớp viền từ mẫu đó.
+1. Nếu có ảnh chụp màn hình tham chiếu (hoặc workspace đã đăng nhập plugin **Mobbin**), đo chính xác độ rộng cột, cỡ chữ H1/KPI/body, khoảng thở và số lớp viền từ mẫu đó.
 2. Khi nâng cấp giao diện cũ (có dấu tích nhiều lớp CSS kiểu `v93`, `v15`, `v16`): xóa các luật `!important` vá chồng trước, gom biến màu về đúng 1 tệp `tokens.css`, rồi mới tinh chỉnh từng thành phần.
 
 ## 3. Danh Sách Tự Kiểm Tra Trực Quan 7 Điểm Trên Trình Duyệt (`1440x900`)

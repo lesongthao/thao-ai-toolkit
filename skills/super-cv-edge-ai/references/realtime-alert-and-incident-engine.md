@@ -63,4 +63,4 @@ class IntrusionAlertEngine:
 ## 3. Cơ Chế Phát Cảnh Báo Đa Kênh (Alert Dispatcher)
 1. **Giao diện Web/Dashboard:** Bắn sự kiện qua **WebSocket** với mã màu đỏ `bg-rose-50 border-rose-300` để nhấp nháy trên màn hình trực ca.
 2. **Thiết bị phần cứng (ESP32/Arduino):** Gửi bản tin MQTT kích hoạt relay đóng còi hú hoặc đèn chớp tại trạm bảo vệ.
-3. **Kênh di động:** Gửi ảnh chụp bằng chứng vi phạm kèm dấu thời gian *(Timestamp)* qua **Telegram Bot API** hoặc Webhook thông báo về điện thoại của anh Thao.
+3. **Kênh di động:** Gửi ảnh chụp bằng chứng vi phạm kèm dấu thời gian *(Timestamp)* qua **Telegram Bot API** hoặc Webhook thông báo về thiết bị của người vận hành.

@@ -28,7 +28,7 @@
 ---
 
 ## 3. Định Dạng Chuẩn Của Một Câu Trả Lời Kỹ Thuật
-1. **Kết quả:** Trả lời trực diện vào câu hỏi của anh Thao.
+1. **Kết quả:** Trả lời trực diện vào câu hỏi trọng tâm.
 2. **Bản chất:** Giải thích theo Feynman (nguyên lý hoạt động đằng sau).
 3. **Mã nguồn:** Module độc lập, khuyến nghị <= 400 dòng (chặn cứng > 600 dòng cho tệp logic, hàm <= 60 dòng), có type hints và comment tiếng Việt.
 4. **Kiểm chứng:** Chỉ rõ lệnh đã chạy và bằng chứng nghiệm thu (Unit test / Audit Passed).

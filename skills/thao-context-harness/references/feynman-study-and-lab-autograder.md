@@ -2,7 +2,7 @@
 
 > Nguồn tham chiếu: mô hình 10 chặng học tập trong `docs/ARCHITECTURE.md` (cấu trúc giảng dạy 5 góc nhìn).
 
-## 1. Khi anh Thao yêu cầu giải thích kiến thức mới hoặc xây bài giảng
+## 1. Khi cần giải thích kiến thức mới hoặc xây bài giảng
 Kích hoạt cấu trúc **5 góc nhìn tuần tự** (đã chứng minh hiệu quả từ dự án `thao-ai-academy`):
 1. **Ẩn dụ đời sống (*Feynman Analogy*):** Quy khái niệm trừu tượng (Embedding, RAG, ReAct, Conformal, Markov...) về hình ảnh thực tế quen thuộc trước khi đưa công thức.
 2. **Sơ đồ luồng 4 bước:** Vẽ `flowchart` tối đa 6–8 nút thấy ngay dữ liệu đi từ đâu → qua bước nào → ra kết quả gì.

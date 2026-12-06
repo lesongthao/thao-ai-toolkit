@@ -10,7 +10,7 @@
 
 Nguyên nhân số 1 khiến tài liệu dự án khó đọc là nhồi nhét cả hướng dẫn cài đặt, giải thích toán học lẫn bảng tham số API vào chung một mục. Trước khi viết bất kỳ tệp `.md` nào, hãy xếp nó vào đúng 1 trong 4 góc:
 
-| Góc tài liệu | Mục tiêu phục vụ người đọc | Giọng điệu & Cấu trúc chuẩn | Tệp điển hình trong dự án của anh Thao |
+| Góc tài liệu | Mục tiêu phục vụ người đọc | Giọng điệu & Cấu trúc chuẩn | Tệp điển hình trong dự án |
 | :--- | :--- | :--- | :--- |
 | **1. Tutorial** *(Bài học cầm tay chỉ việc)* | Giúp người mới chạy thành công lần đầu tiên trong 5 phút | Tuần tự từng bước chắc chắn chạy được, có đầu ra mẫu để đối chiếu, không lan man lý thuyết sâu | Mục `Quickstart` trong `README.md`, bài hướng dẫn Lab |
 | **2. How-To Guide** *(Cẩm nang tác vụ thực tế)* | Giải quyết một bài toán vận hành cụ thể | Đi thẳng vào điều kiện tiên quyết + chuỗi lệnh giải quyết sự cố (ví dụ: nạp OTA, đổi cổng COM, xoay khóa JWT) | `docs/RUNBOOK.md`, `docs/DEPLOY.md` |
@@ -33,7 +33,7 @@ Một tệp `README.md` xuất sắc phải giúp người đọc nắm được
 
 ---
 
-## 3. Biến Thể `README.md` Theo Từng Chuyên Ngành Của Anh Thao
+## 3. Biến Thể `README.md` Theo Từng Chuyên Ngành
 
 ### A. Dự án AI / Agentic RAG / Đánh giá mô hình (`rag`, `eval`)
 - Bắt buộc có bảng **Cấu hình Mô hình & Kho Vector** (Tên model sinh văn bản, model nhúng `gemini-embedding-001`, chiến lược chia đoạn *Chunking*, công thức trộn điểm *Hybrid RRF*).

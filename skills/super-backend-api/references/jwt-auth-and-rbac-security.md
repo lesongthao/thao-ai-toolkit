@@ -10,8 +10,8 @@
 
 - **JWT (JSON Web Token):** Giống như một **chiếc vòng đeo tay vào cổng sự kiện âm nhạc**:
   - Ban tổ chức ký tên đóng dấu chìm lên vòng tay (bằng chữ ký số bí mật `SECRET_KEY`).
-  - Trên vòng tay ghi rõ: *"Anh Thao - Quyền: Kỹ sư trưởng"*, *"Hạn dùng: Hết 24h hôm nay"*.
-  - Mỗi khi anh Thao đi qua cửa phòng kỹ thuật, bảo vệ chỉ cần soi dấu chìm trên vòng tay mà không cần phải gọi điện hỏi lại giám đốc!
+  - Trên vòng tay ghi rõ: *"Kỹ sư A - Quyền: Kỹ sư trưởng"*, *"Hạn dùng: Hết 24h hôm nay"*.
+  - Mỗi khi kỹ sư đi qua cửa phòng kỹ thuật, bảo vệ chỉ cần soi dấu chìm trên vòng tay mà không cần phải gọi điện hỏi lại giám đốc!
 - **RBAC (Role-Based Access Control):**
   - Nhân viên trực ca *(Operator)*: Chỉ được bấm nút mở barrier và xem camera.
   - Quản trị viên *(Admin)*: Được quyền xóa lịch sử xe, sửa cấu hình giá vé và quản lý tài khoản.

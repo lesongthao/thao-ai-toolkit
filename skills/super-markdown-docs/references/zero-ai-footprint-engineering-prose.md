@@ -2,7 +2,7 @@
 
 > Mức kiểm chứng: tài liệu tham khảo, chưa nghiệm thu trên môi trường đích. Kiểm nguồn, phiên bản và ví dụ trước khi dùng.
 
-> Nguồn tham chiếu: [Anthropic doc-coauthoring](https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/doc-coauthoring) · Quy chuẩn Chấp Bút Vô Hình của Lê Sông Thao
+> Nguồn tham chiếu: [Anthropic doc-coauthoring](https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/doc-coauthoring) · Quy chuẩn Chấp Bút Vô Hình (Zero AI Footprint)
 
 ---
 

@@ -29,7 +29,7 @@ $$
 
 ---
 
-## 3. Bốn Mẫu Bảng Kỹ Thuật Chuẩn Mực Theo Lĩnh Vực Của Anh Thao
+## 3. Bốn Mẫu Bảng Kỹ Thuật Chuẩn Mực Theo Lĩnh Vực
 
 ### Mẫu A — Bảng Đấu Nối Chân Vi Điều Khiển (*Hardware Pinout & Voltage Table*)
 Luôn căn phải cột số/điện áp (`---:`) và cảnh báo các chân đặc biệt của ESP32 (như chân chỉ đọc `GPIO 34–39` hoặc chân `ADC2` xung đột Wi-Fi):

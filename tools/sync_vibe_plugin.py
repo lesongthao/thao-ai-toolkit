@@ -70,7 +70,7 @@ def _write_plugin_metadata(plugin_dir: Path, toolkit_root: Path, skill_count: in
             "version": TOOLKIT_VERSION,
             "description": (
                 f"Bộ {skill_count} kỹ năng thực chiến, bộ nhớ phân tầng SQLite FTS5 tự tổng hợp đa dự án, "
-                "bản đồ PageRank Repo-Map và cổng kiểm tra Git 400/600 dòng cho Lê Sông Thao."
+                "bản đồ PageRank Repo-Map và cổng kiểm tra Git 400/600 dòng chuẩn kỹ thuật."
             ),
             "suggestedPrompts": [
                 "Chạy tk.py ws nếu mở thư mục tổng AI_Workspace hoặc tk.py map trong từng dự án con",

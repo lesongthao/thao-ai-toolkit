@@ -15,7 +15,7 @@
 - **`Recall` *(Độ bao phủ / Độ nhạy)*:**
   - Trong bãi đỗ xe thực tế có 100 chiếc xe đang đỗ, AI phát hiện được bao nhiêu chiếc? (Tránh bỏ sót xe).
 - **`mAP@50 (Mean Average Precision tại ngưỡng IoU 0.5)`:**
-  - Điểm tổng kết toàn diện của mô hình phát hiện vật thể (giống như điểm thi tốt nghiệp 9.6/10 trong đồ án của anh Thao).
+  - Điểm tổng kết toàn diện của mô hình phát hiện vật thể (tương tự điểm tổng hợp đa tiêu chí khi nghiệm thu hệ thống thị giác).
 
 ---
 

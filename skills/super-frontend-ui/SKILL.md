@@ -5,7 +5,7 @@ description: "Thiết kế & kiểm toán giao diện chuẩn thương mại: c�
 
 # Thiết Kế Giao Diện Chuẩn Thương Mại (`super-frontend-ui`)
 
-1. **Neo chuẩn thương mại & Cài CSS Preset thay vì tự pha màu:** Chốt 1 tác vụ trọng tâm, bám ảnh mẫu của anh Thao (hoặc chọn 1 trong 4 bộ token dựng sẵn `linear-dark`, `stripe-editorial`, `industrial-ops`, `showcase-concierge` bằng `tk.py ui install --preset ... --dest <tep.css> --apply`), và tuyệt đối không viết CSS vá đè nhiều tầng (`v15`/`v16` + `!important`).
+1. **Neo chuẩn thương mại & Cài CSS Preset thay vì tự pha màu:** Chốt 1 tác vụ trọng tâm, bám ảnh mẫu tham chiếu (hoặc chọn 1 trong 4 bộ token dựng sẵn `linear-dark`, `stripe-editorial`, `industrial-ops`, `showcase-concierge` bằng `tk.py ui install --preset ... --dest <tep.css> --apply`), và tuyệt đối không viết CSS vá đè nhiều tầng (`v15`/`v16` + `!important`).
 2. **Triệt "mùi chữ, dấu câu & hộp chồng hộp" (Anti-AI Microcopy & Flat Layout):**
    - Khóa phông tiếng Việt (`Plus Jakarta Sans` / `Be Vietnam Pro` / `Inter` + `JetBrains Mono` bật `tabular-nums`, nhúng `.woff2` offline cho Electron).
    - Viết chữ thường đầu câu (*Sentence case*), cấm dùng dấu gạch ngang dài (`—`, `–`), chuỗi dấu chấm nối (`·` / `•`), chuỗi rỗng `'---'`, ký tự Unicode giả icon (`☀ ↻ ▶ ⚡`) và cảnh báo IN HOA toàn bộ.

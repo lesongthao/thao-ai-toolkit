@@ -921,12 +921,6 @@
       "verified": false
     },
     {
-      "path": "skills/thao-context-harness/references/adhd-output-discipline.md",
-      "status": "needs_source",
-      "source_urls": [],
-      "verified": false
-    },
-    {
       "path": "skills/thao-context-harness/references/checkpoint-resume.md",
       "status": "needs_review",
       "source_urls": [
@@ -951,6 +945,12 @@
       "source_urls": [
         "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging"
       ],
+      "verified": false
+    },
+    {
+      "path": "skills/thao-context-harness/references/direct-output-discipline.md",
+      "status": "needs_source",
+      "source_urls": [],
       "verified": false
     },
     {

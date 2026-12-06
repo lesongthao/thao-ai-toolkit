@@ -16,13 +16,13 @@ description: "Quản lý ngữ cảnh, Radar không gian đa dự án (tk ws), p
 - **Bàn giao phiên duy nhất (`handoff` / `curate`):** Chạy `tk.py handoff --project <du_an> --summary "..." --next "..."` để tự gắn `branch@commit` và thay thế bản cũ; dùng `tk.py mem curate --project <du_an> [--apply]` khi cần dọn gọn các bản bàn giao cũ trùng lặp.
 
 ## 3. Chẩn Đoán 4 Bước, Cầu Dao 2 Lượt & Chế Độ Học Feynman
-1. **Đặc tả trước sửa lớn:** Xem [mẫu đặc tả](references/acceptance.md). Khi anh Thao muốn học sâu hoặc soạn tài liệu đào tạo, áp dụng [mô hình học 5 góc nhìn Feynman & Autograder](references/feynman-study-and-lab-autograder.md).
+1. **Đặc tả trước sửa lớn:** Xem [mẫu đặc tả](references/acceptance.md). Khi cần học sâu hoặc soạn tài liệu đào tạo, áp dụng [mô hình học 5 góc nhìn Feynman & Autograder](references/feynman-study-and-lab-autograder.md).
 2. **Chẩn đoán 4 bước:** Tái hiện → chạy `tk.py doctor --workspace <du_an>` kiểm tra môi trường/`hooks.json` → 1 giả thuyết kiểm chứng được → sửa tối thiểu kèm test hồi quy ([quy trình điều tra](references/diagnosis.md), [động cơ 4 bước](references/error-diagnosis-engine.md)).
 3. **Cầu dao 2 lượt (*2-Strike Rule*):** Sửa 2 lần liên tiếp không thêm bằng chứng thì dừng để rà lại dữ liệu thật ([dừng sửa & bàn giao](references/checkpoint-resume.md)).
 
 ## Tham khảo theo nhu cầu
 - [Mô hình học 5 góc nhìn Feynman & Autograder Lab](references/feynman-study-and-lab-autograder.md)
-- [Quy chuẩn đầu ra trực diện](references/adhd-output-discipline.md)
+- [Quy chuẩn đầu ra trực diện](references/direct-output-discipline.md)
 - [Quản lý ngân sách ngữ cảnh & lượt chạy](references/context-budget-tracker.md)
 - [Dừng sửa và bàn giao an toàn](references/checkpoint-resume.md)
 - [Mẫu đặc tả nghiệm thu](references/acceptance.md)

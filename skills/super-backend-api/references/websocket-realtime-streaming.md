@@ -11,7 +11,7 @@
 - **HTTP thông thường (Polling):** Giống như một đứa trẻ cứ 1 giây lại giật áo mẹ hỏi: *"Mẹ ơi có thư mới chưa? Có thư mới chưa? Có thư mới chưa?"* $\rightarrow$ Rất mệt cho mẹ (máy chủ bị nghẽn CPU vì hàng triệu câu hỏi vô ích).
 - **WebSocket:** Giống như một **đường dây điện thoại nóng đã nhấc máy sẵn**:
   - Hai bên giữ nguyên cuộc gọi mở liên tục.
-  - Khi nào có xe vào bãi hoặc cảm biến báo cháy $\rightarrow$ Máy chủ chỉ việc "nói vào mic" một câu là màn hình trình duyệt của anh Thao nhận được tin ngay lập tức!
+  - Khi nào có xe vào bãi hoặc cảm biến báo cháy $\rightarrow$ Máy chủ chỉ việc "nói vào mic" một câu là màn hình trình duyệt vận hành nhận được tin ngay lập tức!
 
 ---
 
